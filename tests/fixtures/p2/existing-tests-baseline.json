@@ -345,11 +345,11 @@
       "skips": 0
     },
     "ios-native-camera-localization.test.mjs": {
-      "sha256": "36a67128f729517fc980a2e5675b2b16776d95d586609920e28e112aac06d3d1",
+      "sha256": "095d8933c242eb4b2af9d24fc70b09bd0d180903a1198c1bb96a2674ef39aa6f",
       "tests": 5,
       "skips": 0,
       "previousSha256": "aa7e997e5fe2b06a8763b28dc6c1ddccdf4cf2aa9133385d84561fc05b84e5c0",
-      "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
     },
     "ios-native-development-language.test.mjs": {
       "sha256": "16a68519a1489d48541f2157956c2f5b5ca4653df4e39907a152a35a2e97c11a",
@@ -385,31 +385,31 @@
       "skips": 0
     },
     "localization-ac13-voiceover-release-requirement-decision.test.mjs": {
-      "sha256": "db8fdc388d8bdcaebea2c223f8839e3c778cb419801eab1d0ce21f56a350ce90",
+      "sha256": "8bf828d88ab5e05b4714bb94a12657d6b495d5ccfb58c1fe854903d8601e6649",
       "tests": 4,
       "skips": 0,
-      "updated_in": "D plan (PO 2026-11-01): index.html digest pin refreshed (initial players + first-launch Score 2); no assertion weakened",
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened",
       "previousSha256": "aea19a6ff59ac97986cc02e21ec3945f26a63c1e618f95e39c2d2114e8ca7093"
     },
     "localization-glossary-25-approval-decision.test.mjs": {
-      "sha256": "e2f9c17e60d861ddc2e54439282cb2404d34a5b3009dc4f40e0ef2df5b97a3ce",
+      "sha256": "3cda170cf145aa1b19d4c26e039dbfdb1868cce16709af5671c82d1a181065e3",
       "tests": 6,
       "skips": 0,
       "previousSha256": "58dbd6a3f4ed27d1254dad76b54d30fdaadb44bb1a1dff7ed83500a9b7b832b1",
-      "updated_in": "D plan (PO 2026-11-01): index.html digest pin refreshed (initial players + first-launch Score 2); no assertion weakened"
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
     },
     "localization-glossary-finalization-decision.test.mjs": {
-      "sha256": "e3a67478dcefe6c3b4835cb5fa395b2027451038b7cf0dbdfecbded9335674b2",
+      "sha256": "c63156261aceed66fe3eb1e69a39122273fdb6075284df2429b7e2a897327d36",
       "tests": 7,
       "skips": 0,
       "previousSha256": "96976400159700dc23d11ac78c30140defd7b6a8293105eca326c86c845c2559",
-      "updated_in": "D plan (PO 2026-11-01): index.html digest pin refreshed (initial players + first-launch Score 2); no assertion weakened"
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
     },
     "localization-ios-first-entry-language-decision.test.mjs": {
-      "sha256": "d6decbe3adfa55f8ab0ab4af494948b3c4be87bd9311d7ab297157c6d73ef925",
+      "sha256": "0a4358ff2fb1720e8f4a481bd8c23b44405a80b281f034b4f6264774e2567ee8",
       "tests": 4,
       "skips": 0,
-      "updated_in": "D plan (PO 2026-11-01): index.html digest pin refreshed (initial players + first-launch Score 2); no assertion weakened",
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened",
       "previousSha256": "513d3c59f2e070fefafbd4fae09960164173c22a6b7fe982e10cf31dd05cce83"
     },
     "localization-native-camera-decision.test.mjs": {
@@ -674,9 +674,10 @@
       "skips": 0
     },
     "physical-rc-identity.test.mjs": {
-      "sha256": "5d85fae8d039b93d0c61e4f5a9f347e313684705751a89e636ccb61cb5854c2f",
+      "sha256": "41495215a73183d112ce8812e464d2f59d744eb826c7a8df506e56e850c46c51",
       "tests": 4,
-      "skips": 0
+      "skips": 0,
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
     },
     "physical-ui-fix-settings-legal.test.mjs": {
       "sha256": "2c3c870f41be3388bf758168981dbb6b4d0c0681988a00fa8cefe0d378c38ba3",
@@ -906,6 +907,12 @@
       "sha256": "04bf54aeafbd2fce0ec065dc4f0de4658a4478a19928810601233df9a702782d",
       "tests": 0,
       "skips": 0
+    },
+    "polyscias-home-brand-gate1.test.mjs": {
+      "sha256": "d2aa603e417119bb4ca2a3ff3c979063d36166d8a8b399d9aa78f07625619487",
+      "tests": 6,
+      "skips": 0,
+      "updated_in": "Polyscias Gate 1 (PO 2026-11-13): new test (Home wordmark, other surfaces keep CueScore, SW precache, display names, RC check icon)"
     }
   }
 }

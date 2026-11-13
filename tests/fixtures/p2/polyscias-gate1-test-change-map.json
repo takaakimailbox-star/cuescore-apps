@@ -1,0 +1,61 @@
+{
+ "gate": "Polyscias rebrand Gate 1 (PO approved Home logo size A, 2026-11-13; local only, not committed): Home heading logo -> Polyscias wordmark PNG, production CFBundleDisplayName CueScore Apps -> Polyscias, separate check app (rc12) Score RC -> Polyscias RC with the private A-6 check icon; production AppIcon, Bundle IDs, IAP, storage unchanged. Test byte-pins / expected display names old->new. No assertion removed, skipped or weakened.",
+ "changedProductFiles": {
+  "index.html": {
+   "before": "8a54d44330635879fa9adb3914d3c812b415bb92fe9dbcc4ddb1158883a7a88c",
+   "after": "d220d1cbcabe9a0c760d730aee144f116390a599114dae6b55061ddbd42b87d1"
+  },
+  "sw.js": {
+   "before": "22046c1b500ab66800f1bebd1147b5994ac1422677f47d22c16901c149d8d6b9",
+   "after": "a8693023e510c03976d0df4f107373130b0639210daf89865190c054260d01c0"
+  },
+  "ios/App/App/Info.plist": {
+   "before": "12f1121ef0443d75062ca544af1b0ed5c5cbecc96b3b557bb4edf3b9057220c1",
+   "after": "fb3e7ff1919209f2fa0e03b9d9993eb0d242fab5cc12aaf15ea6f5c1f59a67fd"
+  },
+  "ios/App/App/Info-ScoreRC.plist": {
+   "before": "3d210557612b031f713c0a6cb10b7a3f79118677da9c545093cb6990a7b8c56a",
+   "after": "d88d48616c0c55645c1ca38914a6220baa23b770c5f69d212b74f58ab1a025de"
+  },
+  "ios/App/App/Assets.xcassets/AppIconRC.appiconset/AppIconRC-512@2x.png": {
+   "before": "1e9da867ea7fef4e37f2d261843b59581bb5a32b7d43d6fae4cd9c4c7080ee9b",
+   "after": "f5009eeac0be44730b0a778bdbe3ea2e1dd4a8f8b62f815b7324849a53974c30"
+  }
+ },
+ "addedProductFiles": {
+  "src/assets/logo/Polyscias_Wordmark_DeepGreen.png": {
+   "after": "6cd8e4e9d0ad1d129926f294c46b94876e26b55863ed6e17c84e819c1ebdb16c"
+  }
+ },
+ "changedTests": {
+  "ios-native-camera-localization.test.mjs": {
+   "before": "36a67128f729517fc980a2e5675b2b16776d95d586609920e28e112aac06d3d1",
+   "after": "095d8933c242eb4b2af9d24fc70b09bd0d180903a1198c1bb96a2674ef39aa6f"
+  },
+  "localization-ac13-voiceover-release-requirement-decision.test.mjs": {
+   "before": "db8fdc388d8bdcaebea2c223f8839e3c778cb419801eab1d0ce21f56a350ce90",
+   "after": "8bf828d88ab5e05b4714bb94a12657d6b495d5ccfb58c1fe854903d8601e6649"
+  },
+  "localization-glossary-25-approval-decision.test.mjs": {
+   "before": "e2f9c17e60d861ddc2e54439282cb2404d34a5b3009dc4f40e0ef2df5b97a3ce",
+   "after": "3cda170cf145aa1b19d4c26e039dbfdb1868cce16709af5671c82d1a181065e3"
+  },
+  "localization-glossary-finalization-decision.test.mjs": {
+   "before": "e3a67478dcefe6c3b4835cb5fa395b2027451038b7cf0dbdfecbded9335674b2",
+   "after": "c63156261aceed66fe3eb1e69a39122273fdb6075284df2429b7e2a897327d36"
+  },
+  "localization-ios-first-entry-language-decision.test.mjs": {
+   "before": "d6decbe3adfa55f8ab0ab4af494948b3c4be87bd9311d7ab297157c6d73ef925",
+   "after": "0a4358ff2fb1720e8f4a481bd8c23b44405a80b281f034b4f6264774e2567ee8"
+  },
+  "physical-rc-identity.test.mjs": {
+   "before": "5d85fae8d039b93d0c61e4f5a9f347e313684705751a89e636ccb61cb5854c2f",
+   "after": "41495215a73183d112ce8812e464d2f59d744eb826c7a8df506e56e850c46c51"
+  }
+ },
+ "addedTests": {
+  "polyscias-home-brand-gate1.test.mjs": {
+   "after": "d2aa603e417119bb4ca2a3ff3c979063d36166d8a8b399d9aa78f07625619487"
+  }
+ }
+}

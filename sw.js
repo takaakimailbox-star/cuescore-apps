@@ -56,6 +56,7 @@ const APP_SHELL = [
   "./src/assets/logo/CueScore_Logo_Horizontal_White.svg",
   "./src/assets/logo/CueScore_LogoMark_Black.svg",
   "./src/assets/logo/CueScore_LogoMark_White.svg",
+  "./src/assets/logo/Polyscias_Wordmark_DeepGreen.png",
   "./icons/cuescore-app-icon-180.png",
   "./icons/cuescore-app-icon-192.png",
   "./icons/cuescore-app-icon-512.png",
