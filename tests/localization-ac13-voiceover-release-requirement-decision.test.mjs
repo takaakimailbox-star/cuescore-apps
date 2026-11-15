@@ -79,7 +79,7 @@ test("product, catalog, Native and StoreKit files are byte-preserved", () => {
     "i18n-catalog-en-v1.js": "cb6e0d797835e13e7978ec9d5944bd9554a63c19cc13ca780a0ac190979a28ce",
     "i18n-catalog-zh-hans-v1.js": "1322bf99ba7288352e7db1dfaacc515dfd7028af92fd8adef92f4387b4c4f456",
     "monetization-v1.js": "9da40f6be8c3dd5c2bb2535325a6bc83a890ad16e38d649e44315222115f6c60",
-    "ios/App/App.xcodeproj/project.pbxproj": "a3deb33c833ea807da13af034f606198b8b13b19b89a6ba79119790a596b3675",
+    "ios/App/App.xcodeproj/project.pbxproj": "29cdd7a530014597403c0593d10457f7481cf41623a9de880a1b551f43eee9fe",
   };
   for (const [path, digest] of Object.entries(expected)) assert.equal(sha256(path), digest, path);
 });

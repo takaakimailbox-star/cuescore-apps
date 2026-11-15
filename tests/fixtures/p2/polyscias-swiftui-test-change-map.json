@@ -1,0 +1,60 @@
+{
+ "gate": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened",
+ "procedure": "Same as tests/fixtures/p2/polyscias-gate1-test-change-map.json (PO-approved commit c87887c): intentional product-file digest pins and the existing-test registry are refreshed old->new together with this map.",
+ "changedProductFiles": {
+  "ios/App/App.xcodeproj/project.pbxproj": {
+   "before": "a3deb33c833ea807da13af034f606198b8b13b19b89a6ba79119790a596b3675",
+   "after": "29cdd7a530014597403c0593d10457f7481cf41623a9de880a1b551f43eee9fe",
+   "reason": "adds PolysciasAppState/Design/AppRootView/PlayersView/HistoryView/SettingsView/MatchSetupView/ScoreView/CoreDomain to the App target sources; removes PolysciasNativeScreenView.swift (auto-conversion mirror) from Sources while keeping the file reference and file"
+  }
+ },
+ "unchangedPinsStillVerified": [
+  "index.html",
+  "i18n-catalog-ja-v1.js",
+  "i18n-catalog-en-v1.js",
+  "i18n-catalog-zh-hans-v1.js",
+  "monetization-v1.js",
+  "i18n-v1.js",
+  "sw.js",
+  "ios/App/App/Info.plist",
+  "ios/App/App/Info-ScoreRC.plist",
+  "docs/official/*"
+ ],
+ "tests": {
+  "tests/localization-ac13-voiceover-release-requirement-decision.test.mjs": {
+   "before": "8bf828d88ab5e05b4714bb94a12657d6b495d5ccfb58c1fe854903d8601e6649",
+   "after": "88b62600285ba72a6e0d0d31868899660bf224a330bfd4cba8f9b2706d14b6d9",
+   "assertionChange": "project.pbxproj digest pin old->new only; all other pins and assertions unchanged"
+  },
+  "tests/localization-ios-first-entry-language-decision.test.mjs": {
+   "before": "0a4358ff2fb1720e8f4a481bd8c23b44405a80b281f034b4f6264774e2567ee8",
+   "after": "b809c82cc8f83585e72b8f1eca7f533d915c886df7032d96e143ad52493a2400",
+   "assertionChange": "project.pbxproj digest pin old->new only; all other pins and assertions unchanged"
+  },
+  "tests/polyscias-swiftui-whole-app.test.mjs": {
+   "status": "rewritten for the new contract (was an uncommitted 2026-11-13 candidate test, not in the registry)",
+   "oldToNew": {
+    "the full visible app is hosted by one SwiftUI root (PolysciasNativeScreenView in Sources, webView.isUserInteractionEnabled = false, no host hiding)": "dedicated screens + Swift core compiled; mirror not in Sources but source preserved; legacy routes hide the SwiftUI host and enable the WebView scrollView (webView.isUserInteractionEnabled / accessibilityElementsHidden must NOT be set: the host is a subview of the WKWebView, so the old setting blocked every SwiftUI touch and hid SwiftUI from VoiceOver)",
+    "compatibility renderer uses native controls for all legacy element types": "each dedicated route has a SwiftUI screen; all other routes use the unchanged legacy WebView",
+    "the hidden compatibility engine preserves existing data ownership": "commands are allow-listed, reuse existing Web controls/functions, never write localStorage, read through activeCueScoreDataKeyV1(KEY) constants",
+    "all navigation, form, dialog, scoring and scrolling changes trigger a native refresh (__polysciasNativePerform/__polysciasNativeScroll)": "routes decided from engine state + open dialogs + hit test, unknown controls fall back to legacy; MutationObserver refresh kept (asserted by the Home gate test) plus legacy fallback timer",
+    "headless visual-audit routes exist only in Debug builds": "kept and extended (audit routes, legacy-only comparison mode, runtime oracle are DEBUG-only)",
+    "the bridge uses an allow-list and safe JSON strings": "kept (allowedTabs/allowedDisciplines/allowedCommands, JSONSerialization)",
+    "accessibility and native touch semantics remain present": "labels/identifiers on every dedicated screen, selected traits, isModal, Reduce Motion",
+    "StoreKit product and bundle settings are not changed by SwiftUI migration": "kept and widened to every new Swift file"
+   }
+  },
+  "tests/polyscias-swiftui-home-gate.test.mjs": {
+   "status": "unchanged content (uncommitted 2026-11-13 candidate test); registered in the existing-test baseline"
+  },
+  "tests/polyscias-swiftui-core-parity.test.mjs": {
+   "status": "new: fixture drift check against the shipped JavaScript + source anchors for the Swift ports"
+  }
+ },
+ "registryAdded": [
+  "polyscias-swiftui-home-gate.test.mjs",
+  "polyscias-swiftui-whole-app.test.mjs",
+  "polyscias-swiftui-core-parity.test.mjs"
+ ],
+ "nothingRemovedSkippedOrWeakened": true
+}

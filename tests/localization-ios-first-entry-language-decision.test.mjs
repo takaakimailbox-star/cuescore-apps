@@ -80,7 +80,7 @@ test("Official 108 v1.1, Official 130, Official 109, the resolver, catalogs, pro
     "i18n-catalog-en-v1.js": "cb6e0d797835e13e7978ec9d5944bd9554a63c19cc13ca780a0ac190979a28ce",
     "i18n-catalog-zh-hans-v1.js": "1322bf99ba7288352e7db1dfaacc515dfd7028af92fd8adef92f4387b4c4f456",
     "sw.js": "a8693023e510c03976d0df4f107373130b0639210daf89865190c054260d01c0",
-    "ios/App/App.xcodeproj/project.pbxproj": "a3deb33c833ea807da13af034f606198b8b13b19b89a6ba79119790a596b3675",
+    "ios/App/App.xcodeproj/project.pbxproj": "29cdd7a530014597403c0593d10457f7481cf41623a9de880a1b551f43eee9fe",
     "ios/App/App/Info.plist": "fb3e7ff1919209f2fa0e03b9d9993eb0d242fab5cc12aaf15ea6f5c1f59a67fd",
     "ios/App/App/Info-ScoreRC.plist": "d88d48616c0c55645c1ca38914a6220baa23b770c5f69d212b74f58ab1a025de"
 };

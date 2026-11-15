@@ -1,0 +1,1192 @@
+{
+ "generatedFrom": {
+  "recordAccess": "record-access-v1.js",
+  "playerOrder": "player-library-order-v1.js",
+  "indexFunctions": [
+   "recordDisciplineV2",
+   "filteredMatchRecordsV31",
+   "recordsForRegisteredPlayer",
+   "historicalPlayerProfileV1",
+   "normalizePlayerAvatarV2",
+   "playerAvatarSourceV2"
+  ],
+  "freeLimit": 20,
+  "identityLocale": "ja",
+  "sortLocale": "ja",
+  "timeZone": "Asia/Tokyo",
+  "note": "Engine-divergent date strings (for example day overflow such as 2026-02-31, where V8 and JavaScriptCore differ) are intentionally not part of the fixture."
+ },
+ "input": {
+  "players": [
+   {
+    "id": "p_main",
+    "name": "Score 1",
+    "isPrimary": true,
+    "memo": "",
+    "avatar": {
+     "type": "preset",
+     "id": "male_03"
+    }
+   },
+   {
+    "id": "p_two",
+    "name": "Score 2",
+    "memo": "",
+    "avatar": {
+     "type": "default",
+     "id": "default_silhouette"
+    }
+   },
+   {
+    "id": "p_alice",
+    "name": "Alice",
+    "memo": "left",
+    "avatar": {
+     "type": "preset",
+     "id": "female_10"
+    }
+   },
+   {
+    "id": "p_bob",
+    "name": "Bob",
+    "memo": "",
+    "avatar": {
+     "type": "photo",
+     "dataUrl": "data:image/png;base64,iVBORw0KGgo="
+    }
+   },
+   {
+    "id": "p_carol",
+    "name": "ＣＡＲＯＬ",
+    "memo": "",
+    "avatar": {
+     "type": "preset",
+     "id": "ball_cue"
+    }
+   },
+   {
+    "id": "p_dan",
+    "name": "Dan",
+    "memo": "",
+    "avatar": {
+     "type": "preset",
+     "id": "animal_11"
+    }
+   },
+   {
+    "id": "p_eve",
+    "name": "Eve",
+    "memo": "",
+    "avatar": {
+     "type": "preset",
+     "id": "flower_01"
+    }
+   }
+  ],
+  "records": [
+   {
+    "id": "g_1",
+    "gameType": "9ball",
+    "endedAt": "2026-11-01T10:00:00.000Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Score 2",
+      "score": 3,
+      "goal": 5,
+      "registeredPlayerId": "p_two"
+     }
+    }
+   },
+   {
+    "id": "g_2",
+    "gameType": "nineBall",
+    "endedAt": "2026-11-02T10:00:00Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "alice",
+      "score": 2,
+      "goal": 5
+     },
+     "2": {
+      "name": "Score 1",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_main"
+     }
+    }
+   },
+   {
+    "id": "g_3",
+    "gameType": "NINE-BALL",
+    "playedAt": "2026-11-03T09:30:00.000+09:00",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Bob",
+      "score": 7,
+      "goal": 7,
+      "registeredPlayerId": "p_bob"
+     },
+     "2": {
+      "name": "ALICE",
+      "score": 1,
+      "goal": 7
+     }
+    }
+   },
+   {
+    "id": "g_10",
+    "gameType": "10ball",
+    "endedAt": "2026-11-04T10:00:00.000Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 2",
+      "score": 6,
+      "goal": 6,
+      "registeredPlayerId": "p_two"
+     },
+     "2": {
+      "name": "Dan",
+      "score": 4,
+      "goal": 5
+     }
+    }
+   },
+   {
+    "id": "g_9",
+    "gameType": 10,
+    "endedAt": "2026-11-04T10:00:00.000Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Score 2",
+      "score": 2,
+      "goal": 6
+     },
+     "2": {
+      "name": "carol",
+      "score": 6,
+      "goal": 6
+     }
+    }
+   },
+   {
+    "id": "g_11",
+    "gameType": "14-1",
+    "endedAt": "2026-11-05",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 100,
+      "goal": 100,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Eve",
+      "score": 40,
+      "goal": 75,
+      "registeredPlayerId": "p_eve"
+     }
+    }
+   },
+   {
+    "id": "g_12",
+    "gameType": "3C",
+    "endedAt": 1762500000000,
+    "winner": 0,
+    "players": {
+     "1": {
+      "name": "Dan",
+      "score": 25,
+      "goal": 25
+     },
+     "2": {
+      "name": "Bob",
+      "score": 25,
+      "goal": 30,
+      "registeredPlayerId": "p_bob"
+     }
+    }
+   },
+   {
+    "id": "g_13",
+    "gameType": "carom",
+    "endedAt": "2026-11-06T08:00:00Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Eve",
+      "score": 10,
+      "goal": 25
+     },
+     "2": {
+      "name": "Score 1",
+      "score": 25,
+      "goal": 25,
+      "registeredPlayerId": "p_main"
+     }
+    }
+   },
+   {
+    "id": "g_14",
+    "gameType": "Ｒｏｔａｔｉｏｎ",
+    "endedAt": "2026-11-07T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 120,
+      "goal": 120,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Score 2",
+      "score": 90,
+      "goal": 120,
+      "registeredPlayerId": "p_two"
+     }
+    }
+   },
+   {
+    "id": "g_15",
+    "disciplineId": "jpa9",
+    "endedAt": "2026-11-08T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Alice",
+      "score": 38,
+      "goal": 38
+     },
+     "2": {
+      "name": "Bob",
+      "score": 20,
+      "goal": 31,
+      "registeredPlayerId": "p_bob"
+     }
+    }
+   },
+   {
+    "id": "g_16",
+    "ruleId": "jpa9ball",
+    "endedAt": "2026-11-09T08:00:00Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Score 2",
+      "score": 10,
+      "goal": 14,
+      "registeredPlayerId": "p_two"
+     },
+     "2": {
+      "name": "Score 1",
+      "score": 14,
+      "goal": 14,
+      "registeredPlayerId": "p_main"
+     }
+    }
+   },
+   {
+    "id": "g_17",
+    "gameType": "",
+    "disciplineId": "straightPool",
+    "endedAt": "2026-11-10T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 50,
+      "goal": 50,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Dan",
+      "score": 12,
+      "goal": 50
+     }
+    }
+   },
+   {
+    "id": "g_18",
+    "gameType": "rotation",
+    "endedAt": "not a date",
+    "playedAt": "2026-11-11T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 61,
+      "goal": 61,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Eve",
+      "score": 30,
+      "goal": 61
+     }
+    }
+   },
+   {
+    "id": "g_19",
+    "gameType": "rotation",
+    "endedAt": "not a date",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Alice",
+      "score": 30,
+      "goal": 61
+     },
+     "2": {
+      "name": "Score 2",
+      "score": 61,
+      "goal": 61,
+      "registeredPlayerId": "p_two"
+     }
+    }
+   },
+   {
+    "id": "g_20",
+    "gameType": "9ball",
+    "startedAt": "2026-10-01T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Bob",
+      "score": 1,
+      "goal": 5
+     }
+    }
+   },
+   {
+    "id": "g_21",
+    "gameType": "9ball",
+    "createdAt": "2026-09-01T08:00:00Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Dan",
+      "score": 1,
+      "goal": 5
+     },
+     "2": {
+      "name": "Eve",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_eve"
+     }
+    }
+   },
+   {
+    "matchId": "m_22",
+    "gameType": "9ball",
+    "endedAt": "2026-10-15T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Eve",
+      "score": 5,
+      "goal": 5
+     },
+     "2": {
+      "name": "Dan",
+      "score": 4,
+      "goal": 5
+     }
+    }
+   },
+   {
+    "id": "g_23",
+    "gameType": "10ball",
+    "endedAt": "2026-10-16T08:00:00Z",
+    "inProgress": true,
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 3,
+      "goal": 6,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Bob",
+      "score": 2,
+      "goal": 6
+     }
+    }
+   },
+   {
+    "id": "g_24",
+    "gameType": "10ball",
+    "endedAt": "2026-10-17T08:00:00Z",
+    "status": "in-progress",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Dan",
+      "score": 3,
+      "goal": 6
+     },
+     "2": {
+      "name": "Score 2",
+      "score": 2,
+      "goal": 6
+     }
+    }
+   },
+   {
+    "id": "g_25",
+    "gameType": "10ball",
+    "endedAt": "2026-10-18T08:00:00Z",
+    "completed": false,
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Alice",
+      "score": 3,
+      "goal": 6
+     },
+     "2": {
+      "name": "Eve",
+      "score": 2,
+      "goal": 6
+     }
+    }
+   },
+   {
+    "id": "g_26",
+    "gameType": "rotation",
+    "endedAt": "2026-10-19T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 2",
+      "score": 120,
+      "goal": 120,
+      "registeredPlayerId": ""
+     },
+     "2": {
+      "name": "Dan",
+      "score": 1,
+      "goal": 120
+     }
+    }
+   },
+   {
+    "id": "g_27",
+    "gameType": "rotation",
+    "endedAt": "2026-10-20T08:00:00",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "score 2",
+      "score": 120,
+      "goal": 120
+     },
+     "2": {
+      "name": "Eve",
+      "score": 1,
+      "goal": 90
+     }
+    }
+   },
+   {
+    "id": "g_28",
+    "gameType": "jpa9",
+    "endedAt": "2026/10/21 08:00",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Bob",
+      "score": 20,
+      "goal": 25
+     },
+     "2": {
+      "name": "Alice",
+      "score": 25,
+      "goal": 25
+     }
+    }
+   },
+   {
+    "id": "g_29",
+    "gameType": "14-1",
+    "endedAt": "2026-10-22T08:00:00.123Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Dan",
+      "score": 75,
+      "goal": 75
+     },
+     "2": {
+      "name": "Score 1",
+      "score": 70,
+      "goal": 75,
+      "registeredPlayerId": "p_main"
+     }
+    }
+   },
+   {
+    "id": "g_30",
+    "gameType": "3cushion",
+    "endedAt": "2026-10-23T08:00:00Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 20,
+      "goal": 30,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Bob",
+      "score": 30,
+      "goal": 30,
+      "registeredPlayerId": "p_bob"
+     }
+    }
+   },
+   {
+    "id": "g_31",
+    "gameType": "9ball",
+    "endedAt": "2026-10-24T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 1",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_main"
+     },
+     "2": {
+      "name": "Alice",
+      "score": 0,
+      "goal": 5
+     }
+    }
+   },
+   {
+    "id": "g_32",
+    "gameType": "9ball",
+    "endedAt": "2026-10-25T08:00:00Z",
+    "winner": 2,
+    "players": {
+     "1": {
+      "name": "Eve",
+      "score": "3",
+      "goal": "5"
+     },
+     "2": {
+      "name": "Score 1",
+      "score": "5",
+      "goal": "5",
+      "registeredPlayerId": "p_main"
+     }
+    }
+   },
+   {
+    "id": "g_33",
+    "gameType": "9ball",
+    "endedAt": "2026-10-26T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 2",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_two"
+     },
+     "2": {
+      "name": "Eve",
+      "score": 2,
+      "goal": 5
+     }
+    }
+   },
+   {
+    "id": "a_33",
+    "gameType": "9ball",
+    "endedAt": "2026-10-26T08:00:00Z",
+    "winner": 1,
+    "players": {
+     "1": {
+      "name": "Score 2",
+      "score": 5,
+      "goal": 5,
+      "registeredPlayerId": "p_two"
+     },
+     "2": {
+      "name": "Eve",
+      "score": 3,
+      "goal": 5
+     }
+    }
+   }
+  ],
+  "dateValues": [
+   "2026-11-01T10:00:00.000Z",
+   "2026-11-02T10:00:00Z",
+   "2026-11-03T09:30:00.000+09:00",
+   "2026-11-05",
+   1762500000000,
+   "2026-10-20T08:00:00",
+   "2026/10/21 08:00",
+   "2026-10-22T08:00:00.123Z",
+   "not a date",
+   "",
+   null,
+   "2026-11-14T24:00:00Z",
+   "2026-11"
+  ],
+  "searchQueries": [
+   "",
+   "score",
+   "SCORE 1",
+   " ali ",
+   "ｃａｒｏｌ",
+   "zzz",
+   "e"
+  ]
+ },
+ "expected": {
+  "dateTimes": [
+   1793527200000,
+   1793613600000,
+   1793665800000,
+   1793836800000,
+   1762500000000,
+   1792450800000,
+   1792537200000,
+   1792656000123,
+   null,
+   null,
+   0,
+   1794700800000,
+   1793491200000
+  ],
+  "disciplines": [
+   "9ball",
+   "9ball",
+   "9ball",
+   "10ball",
+   "10ball",
+   "straightPool",
+   "threeCushion",
+   "threeCushion",
+   "rotation",
+   "jpa9",
+   "jpa9",
+   "straightPool",
+   "rotation",
+   "rotation",
+   "9ball",
+   "9ball",
+   "9ball",
+   "10ball",
+   "10ball",
+   "10ball",
+   "rotation",
+   "rotation",
+   "jpa9",
+   "straightPool",
+   "threeCushion",
+   "9ball",
+   "9ball",
+   "9ball",
+   "9ball"
+  ],
+  "eligible": {
+   "free": [
+    "g_17",
+    "g_16",
+    "g_15",
+    "g_14",
+    "g_13",
+    "g_11",
+    "g_10",
+    "g_9",
+    "g_3",
+    "g_2",
+    "g_1",
+    "g_33",
+    "a_33",
+    "g_32",
+    "g_31",
+    "g_30",
+    "g_29",
+    "g_28",
+    "g_27",
+    "g_26"
+   ],
+   "pro": [
+    "g_1",
+    "g_2",
+    "g_3",
+    "g_10",
+    "g_9",
+    "g_11",
+    "g_12",
+    "g_13",
+    "g_14",
+    "g_15",
+    "g_16",
+    "g_17",
+    "g_18",
+    "g_19",
+    "g_20",
+    "g_21",
+    "m_22",
+    "g_23",
+    "g_24",
+    "g_25",
+    "g_26",
+    "g_27",
+    "g_28",
+    "g_29",
+    "g_30",
+    "g_31",
+    "g_32",
+    "g_33",
+    "a_33"
+   ]
+  },
+  "history": {
+   "free": {
+    "all": [
+     "g_17",
+     "g_16",
+     "g_15",
+     "g_14",
+     "g_13",
+     "g_11",
+     "g_10",
+     "g_9",
+     "g_3",
+     "g_2",
+     "g_1",
+     "a_33",
+     "g_33",
+     "g_32",
+     "g_31",
+     "g_30",
+     "g_29",
+     "g_28",
+     "g_27",
+     "g_26"
+    ],
+    "9ball": [
+     "g_3",
+     "g_2",
+     "g_1",
+     "a_33",
+     "g_33",
+     "g_32",
+     "g_31"
+    ],
+    "10ball": [
+     "g_10",
+     "g_9"
+    ],
+    "rotation": [
+     "g_14",
+     "g_27",
+     "g_26"
+    ],
+    "straightPool": [
+     "g_17",
+     "g_11",
+     "g_29"
+    ],
+    "jpa9": [
+     "g_16",
+     "g_15",
+     "g_28"
+    ],
+    "threeCushion": [
+     "g_13",
+     "g_30"
+    ]
+   },
+   "pro": {
+    "all": [
+     "g_17",
+     "g_16",
+     "g_15",
+     "g_14",
+     "g_13",
+     "g_11",
+     "g_10",
+     "g_9",
+     "g_3",
+     "g_2",
+     "g_1",
+     "a_33",
+     "g_33",
+     "g_32",
+     "g_31",
+     "g_30",
+     "g_29",
+     "g_28",
+     "g_27",
+     "g_26",
+     "g_25",
+     "g_24",
+     "g_23",
+     "m_22",
+     "g_12",
+     "g_18",
+     "g_19",
+     "g_20",
+     "g_21"
+    ],
+    "9ball": [
+     "g_3",
+     "g_2",
+     "g_1",
+     "a_33",
+     "g_33",
+     "g_32",
+     "g_31",
+     "m_22",
+     "g_20",
+     "g_21"
+    ],
+    "10ball": [
+     "g_10",
+     "g_9",
+     "g_25",
+     "g_24",
+     "g_23"
+    ],
+    "rotation": [
+     "g_14",
+     "g_27",
+     "g_26",
+     "g_18",
+     "g_19"
+    ],
+    "straightPool": [
+     "g_17",
+     "g_11",
+     "g_29"
+    ],
+    "jpa9": [
+     "g_16",
+     "g_15",
+     "g_28"
+    ],
+    "threeCushion": [
+     "g_13",
+     "g_30",
+     "g_12"
+    ]
+   }
+  },
+  "playerOrder": {
+   "free": {
+    "order": [
+     "p_main",
+     "p_dan",
+     "p_two",
+     "p_alice",
+     "p_bob",
+     "p_eve",
+     "p_carol"
+    ],
+    "latest": {
+     "p_main": 1794297600000,
+     "p_two": 1794211200000,
+     "p_alice": 1794124800000,
+     "p_bob": 1794124800000,
+     "p_carol": 0,
+     "p_dan": 1794297600000,
+     "p_eve": 1793952000000
+    }
+   },
+   "pro": {
+    "order": [
+     "p_main",
+     "p_dan",
+     "p_two",
+     "p_alice",
+     "p_bob",
+     "p_eve",
+     "p_carol"
+    ],
+    "latest": {
+     "p_main": 1794297600000,
+     "p_two": 1794211200000,
+     "p_alice": 1794124800000,
+     "p_bob": 1794124800000,
+     "p_carol": 0,
+     "p_dan": 1794297600000,
+     "p_eve": 1793952000000
+    }
+   }
+  },
+  "profiles": [
+   [
+    "p_main",
+    "p_two"
+   ],
+   [
+    "p_alice",
+    "p_main"
+   ],
+   [
+    "p_bob",
+    "p_alice"
+   ],
+   [
+    "p_two",
+    "p_dan"
+   ],
+   [
+    "p_two",
+    null
+   ],
+   [
+    "p_main",
+    "p_eve"
+   ],
+   [
+    "p_dan",
+    "p_bob"
+   ],
+   [
+    "p_eve",
+    "p_main"
+   ],
+   [
+    "p_main",
+    "p_two"
+   ],
+   [
+    "p_alice",
+    "p_bob"
+   ],
+   [
+    "p_two",
+    "p_main"
+   ],
+   [
+    "p_main",
+    "p_dan"
+   ],
+   [
+    "p_main",
+    "p_eve"
+   ],
+   [
+    "p_alice",
+    "p_two"
+   ],
+   [
+    "p_main",
+    "p_bob"
+   ],
+   [
+    "p_dan",
+    "p_eve"
+   ],
+   [
+    "p_eve",
+    "p_dan"
+   ],
+   [
+    "p_main",
+    "p_bob"
+   ],
+   [
+    "p_dan",
+    "p_two"
+   ],
+   [
+    "p_alice",
+    "p_eve"
+   ],
+   [
+    "p_two",
+    "p_dan"
+   ],
+   [
+    "p_two",
+    "p_eve"
+   ],
+   [
+    "p_bob",
+    "p_alice"
+   ],
+   [
+    "p_dan",
+    "p_main"
+   ],
+   [
+    "p_main",
+    "p_bob"
+   ],
+   [
+    "p_main",
+    "p_alice"
+   ],
+   [
+    "p_eve",
+    "p_main"
+   ],
+   [
+    "p_two",
+    "p_eve"
+   ],
+   [
+    "p_two",
+    "p_eve"
+   ]
+  ],
+  "raceLabels": [
+   "Race to 5",
+   "Race to 5",
+   "Race to 7",
+   "Race 6/5",
+   "Race to 6",
+   "Race 100/75",
+   "Race 25/30",
+   "Race to 25",
+   "Race to 120",
+   "Race 38/31",
+   "Race to 14",
+   "Race to 50",
+   "Race to 61",
+   "Race to 61",
+   "Race to 5",
+   "Race to 5",
+   "Race to 5",
+   "Race to 6",
+   "Race to 6",
+   "Race to 6",
+   "Race to 120",
+   "Race 120/90",
+   "Race to 25",
+   "Race to 75",
+   "Race to 30",
+   "Race to 5",
+   "Race to 5",
+   "Race to 5",
+   "Race to 5"
+  ],
+  "search": {
+   "": [
+    "p_main",
+    "p_two",
+    "p_alice",
+    "p_bob",
+    "p_carol",
+    "p_dan",
+    "p_eve"
+   ],
+   "score": [
+    "p_main",
+    "p_two"
+   ],
+   "SCORE 1": [
+    "p_main"
+   ],
+   " ali ": [
+    "p_alice"
+   ],
+   "ｃａｒｏｌ": [
+    "p_carol"
+   ],
+   "zzz": [],
+   "e": [
+    "p_main",
+    "p_two",
+    "p_alice",
+    "p_eve"
+   ]
+  },
+  "avatarSources": {
+   "p_main": "assets/icons/avatar/male/avatar_male_03.png",
+   "p_two": "assets/icons/avatar/default/avatar_default_silhouette.png",
+   "p_alice": "assets/icons/avatar/female/avatar_female_10.png",
+   "p_bob": "data:image/png;base64,iVBORw0KGgo=",
+   "p_carol": "assets/icons/avatar/ball/avatar_ball_cue.png",
+   "p_dan": "assets/icons/avatar/default/avatar_default_silhouette.png",
+   "p_eve": "assets/icons/avatar/flower/avatar_flower_01.png"
+  },
+  "presetAvatarSources": {
+   "male_01": "assets/icons/avatar/male/avatar_male_01.png",
+   "male_02": "assets/icons/avatar/male/avatar_male_02.png",
+   "male_03": "assets/icons/avatar/male/avatar_male_03.png",
+   "male_04": "assets/icons/avatar/male/avatar_male_04.png",
+   "male_05": "assets/icons/avatar/male/avatar_male_05.png",
+   "male_06": "assets/icons/avatar/male/avatar_male_06.png",
+   "male_07": "assets/icons/avatar/male/avatar_male_07.png",
+   "male_08": "assets/icons/avatar/male/avatar_male_08.png",
+   "male_09": "assets/icons/avatar/male/avatar_male_09.png",
+   "male_10": "assets/icons/avatar/male/avatar_male_10.png",
+   "female_01": "assets/icons/avatar/female/avatar_female_01.png",
+   "female_02": "assets/icons/avatar/female/avatar_female_02.png",
+   "female_03": "assets/icons/avatar/female/avatar_female_03.png",
+   "female_04": "assets/icons/avatar/female/avatar_female_04.png",
+   "female_05": "assets/icons/avatar/female/avatar_female_05.png",
+   "female_06": "assets/icons/avatar/female/avatar_female_06.png",
+   "female_07": "assets/icons/avatar/female/avatar_female_07.png",
+   "female_08": "assets/icons/avatar/female/avatar_female_08.png",
+   "female_09": "assets/icons/avatar/female/avatar_female_09.png",
+   "female_10": "assets/icons/avatar/female/avatar_female_10.png",
+   "animal_01": "assets/icons/avatar/animal/avatar_animal_01.png",
+   "animal_02": "assets/icons/avatar/animal/avatar_animal_02.png",
+   "animal_03": "assets/icons/avatar/animal/avatar_animal_03.png",
+   "animal_04": "assets/icons/avatar/animal/avatar_animal_04.png",
+   "animal_05": "assets/icons/avatar/animal/avatar_animal_05.png",
+   "animal_06": "assets/icons/avatar/animal/avatar_animal_06.png",
+   "animal_07": "assets/icons/avatar/animal/avatar_animal_07.png",
+   "animal_08": "assets/icons/avatar/animal/avatar_animal_08.png",
+   "animal_09": "assets/icons/avatar/animal/avatar_animal_09.png",
+   "animal_10": "assets/icons/avatar/animal/avatar_animal_10.png",
+   "flower_01": "assets/icons/avatar/flower/avatar_flower_01.png",
+   "flower_02": "assets/icons/avatar/flower/avatar_flower_02.png",
+   "flower_03": "assets/icons/avatar/flower/avatar_flower_03.png",
+   "flower_04": "assets/icons/avatar/flower/avatar_flower_04.png",
+   "flower_05": "assets/icons/avatar/flower/avatar_flower_05.png",
+   "flower_06": "assets/icons/avatar/flower/avatar_flower_06.png",
+   "flower_07": "assets/icons/avatar/flower/avatar_flower_07.png",
+   "flower_08": "assets/icons/avatar/flower/avatar_flower_08.png",
+   "flower_09": "assets/icons/avatar/flower/avatar_flower_09.png",
+   "flower_10": "assets/icons/avatar/flower/avatar_flower_10.png",
+   "ball_cue": "assets/icons/avatar/ball/avatar_ball_cue.png",
+   "ball_01": "assets/icons/avatar/ball/avatar_ball_01.png",
+   "ball_02": "assets/icons/avatar/ball/avatar_ball_02.png",
+   "ball_03": "assets/icons/avatar/ball/avatar_ball_03.png",
+   "ball_04": "assets/icons/avatar/ball/avatar_ball_04.png",
+   "ball_05": "assets/icons/avatar/ball/avatar_ball_05.png",
+   "ball_06": "assets/icons/avatar/ball/avatar_ball_06.png",
+   "ball_07": "assets/icons/avatar/ball/avatar_ball_07.png",
+   "ball_08": "assets/icons/avatar/ball/avatar_ball_08.png",
+   "ball_09": "assets/icons/avatar/ball/avatar_ball_09.png",
+   "ball_10": "assets/icons/avatar/ball/avatar_ball_10.png",
+   "ball_11": "assets/icons/avatar/ball/avatar_ball_11.png",
+   "ball_12": "assets/icons/avatar/ball/avatar_ball_12.png",
+   "ball_13": "assets/icons/avatar/ball/avatar_ball_13.png",
+   "ball_14": "assets/icons/avatar/ball/avatar_ball_14.png",
+   "ball_15": "assets/icons/avatar/ball/avatar_ball_15.png"
+  }
+ }
+}
