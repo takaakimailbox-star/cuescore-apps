@@ -282,7 +282,7 @@ struct PolysciasProBadge: View {
 // The bundled SVGs set `font-weight="800"`; the asset-catalog SVG renderer ignores it and draws
 // thin numerals, while the shipped Web screens draw them heavy. Non-Home screens therefore draw the
 // same geometry natively (viewBox 100: ring r=43 / stroke 5, dashes, text baseline and size from the
-// SVG). The approved Home keeps its existing asset rendering unchanged.
+// SVG). Home also uses this drawing so its numerals match the other dedicated SwiftUI screens.
 struct PolysciasDisciplineIcon: View {
     let discipline: String
     var size: CGFloat

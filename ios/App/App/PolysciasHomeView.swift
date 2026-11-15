@@ -200,18 +200,15 @@ struct PolysciasHomeView: View {
             onDiscipline(discipline.id)
         } label: {
             HStack(spacing: 12) {
-                Image(discipline.assetName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 46, height: 46)
-                    .accessibilityHidden(true)
+                PolysciasDisciplineIcon(discipline: discipline.id, size: 46)
 
                 Text(discipline.name)
                     .font(.headline.weight(.bold))
                     .foregroundStyle(Color.primary)
-                    .lineLimit(2)
+                    .lineLimit(1)
                     .multilineTextAlignment(.leading)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.5)
+                    .allowsTightening(true)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, 12)
