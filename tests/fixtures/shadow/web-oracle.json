@@ -1,0 +1,6507 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T00:00:00+09:00",
+  "oracle": {
+    "file": "index.html",
+    "sha256": "d220d1cbcabe9a0c760d730aee144f116390a599114dae6b55061ddbd42b87d1",
+    "owner": "Web",
+    "swiftWritesProductStorage": false
+  },
+  "gameplay": [
+    {
+      "id": "9-ball-score-safety-foul-undo-save-resume",
+      "discipline": "nineBall",
+      "goals": [
+        3,
+        3
+      ],
+      "operations": [
+        {
+          "kind": "pocket",
+          "value": 1
+        },
+        {
+          "kind": "safety"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "foul"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "pocket",
+          "value": 9
+        },
+        {
+          "kind": "undo"
+        },
+        {
+          "kind": "persistRestore"
+        }
+      ],
+      "trace": [
+        {
+          "step": "initial",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [],
+            "journal": [],
+            "undoDepth": 0
+          }
+        },
+        {
+          "step": "1:pocket(1)",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 1
+          }
+        },
+        {
+          "step": "2:safety",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "3:switch",
+          "state": {
+            "discipline": "nineBall",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "4:foul",
+          "state": {
+            "discipline": "nineBall",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": 1,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              }
+            ],
+            "undoDepth": 4
+          }
+        },
+        {
+          "step": "5:switch",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 2,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": 1,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 5
+          }
+        },
+        {
+          "step": "6:pocket(9)",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 2,
+            "scores": [
+              1,
+              0
+            ],
+            "rackScores": [
+              1,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              9
+            ],
+            "rackEnded": true,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 1,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount",
+              "TurnChange",
+              "Shot",
+              "RackEnd"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "RackEnd"
+              }
+            ],
+            "undoDepth": 6
+          }
+        },
+        {
+          "step": "7:undo",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 2,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": 1,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 5
+          }
+        },
+        {
+          "step": "8:persistRestore",
+          "state": {
+            "discipline": "nineBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 2,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": 1,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 5
+          }
+        }
+      ],
+      "saved": {
+        "schemaVersion": 1,
+        "stateFieldCount": 73,
+        "persistedUndoDepth": 5,
+        "readAccepted": true,
+        "restoredEqual": true
+      }
+    },
+    {
+      "id": "10-ball-early-spot-foul-undo-save-resume",
+      "discipline": "tenBall",
+      "goals": [
+        3,
+        3
+      ],
+      "operations": [
+        {
+          "kind": "pocket",
+          "value": 10
+        },
+        {
+          "kind": "pocket",
+          "value": 1
+        },
+        {
+          "kind": "foul"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "undo"
+        },
+        {
+          "kind": "persistRestore"
+        }
+      ],
+      "trace": [
+        {
+          "step": "initial",
+          "state": {
+            "discipline": "tenBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [],
+            "journal": [],
+            "undoDepth": 0
+          }
+        },
+        {
+          "step": "1:pocket(10)",
+          "state": {
+            "discipline": "tenBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 1,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "SpotBall"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "SpotBall"
+              }
+            ],
+            "undoDepth": 1
+          }
+        },
+        {
+          "step": "2:pocket(1)",
+          "state": {
+            "discipline": "tenBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              2,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 1,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "SpotBall",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "SpotBall"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "3:foul",
+          "state": {
+            "discipline": "tenBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": 2,
+            "rackResultCount": 0,
+            "spotEventCount": 1,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "SpotBall",
+              "Shot",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "SpotBall"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "4:switch",
+          "state": {
+            "discipline": "tenBall",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": 2,
+            "rackResultCount": 0,
+            "spotEventCount": 1,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "SpotBall",
+              "Shot",
+              "Foul",
+              "FoulCount",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "SpotBall"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 4
+          }
+        },
+        {
+          "step": "5:undo",
+          "state": {
+            "discipline": "tenBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": 2,
+            "rackResultCount": 0,
+            "spotEventCount": 1,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "SpotBall",
+              "Shot",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "SpotBall"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "6:persistRestore",
+          "state": {
+            "discipline": "tenBall",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              3,
+              3
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": 2,
+            "rackResultCount": 0,
+            "spotEventCount": 1,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "SpotBall",
+              "Shot",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "SpotBall"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 3
+          }
+        }
+      ],
+      "saved": {
+        "schemaVersion": 1,
+        "stateFieldCount": 73,
+        "persistedUndoDepth": 3,
+        "readAccepted": true,
+        "restoredEqual": true
+      }
+    },
+    {
+      "id": "rotation-ball-number-safety-foul-undo-save-resume",
+      "discipline": "rotation",
+      "goals": [
+        120,
+        120
+      ],
+      "operations": [
+        {
+          "kind": "pocket",
+          "value": 1
+        },
+        {
+          "kind": "pocket",
+          "value": 5
+        },
+        {
+          "kind": "safety"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "foul"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "undo"
+        },
+        {
+          "kind": "persistRestore"
+        }
+      ],
+      "trace": [
+        {
+          "step": "initial",
+          "state": {
+            "discipline": "rotation",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [],
+            "journal": [],
+            "undoDepth": 0
+          }
+        },
+        {
+          "step": "1:pocket(1)",
+          "state": {
+            "discipline": "rotation",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              1,
+              0
+            ],
+            "rackScores": [
+              1,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 1
+          }
+        },
+        {
+          "step": "2:pocket(5)",
+          "state": {
+            "discipline": "rotation",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              6,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "3:safety",
+          "state": {
+            "discipline": "rotation",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Safety"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "4:switch",
+          "state": {
+            "discipline": "rotation",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Safety",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 4
+          }
+        },
+        {
+          "step": "5:foul",
+          "state": {
+            "discipline": "rotation",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              }
+            ],
+            "undoDepth": 5
+          }
+        },
+        {
+          "step": "6:switch",
+          "state": {
+            "discipline": "rotation",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 2,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 6
+          }
+        },
+        {
+          "step": "7:undo",
+          "state": {
+            "discipline": "rotation",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 5
+          }
+        },
+        {
+          "step": "8:persistRestore",
+          "state": {
+            "discipline": "rotation",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              120,
+              120
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              1
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              1
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Safety",
+              "TurnChange",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 5
+          }
+        }
+      ],
+      "saved": {
+        "schemaVersion": 1,
+        "stateFieldCount": 73,
+        "persistedUndoDepth": 5,
+        "readAccepted": true,
+        "restoredEqual": true
+      }
+    },
+    {
+      "id": "14-1-rerack-foul-undo-save-resume",
+      "discipline": "straightPool",
+      "goals": [
+        100,
+        100
+      ],
+      "operations": [
+        {
+          "kind": "pocket",
+          "value": 1
+        },
+        {
+          "kind": "pocket",
+          "value": 2
+        },
+        {
+          "kind": "pocket",
+          "value": 3
+        },
+        {
+          "kind": "pocket",
+          "value": 4
+        },
+        {
+          "kind": "pocket",
+          "value": 5
+        },
+        {
+          "kind": "pocket",
+          "value": 6
+        },
+        {
+          "kind": "pocket",
+          "value": 7
+        },
+        {
+          "kind": "pocket",
+          "value": 8
+        },
+        {
+          "kind": "pocket",
+          "value": 9
+        },
+        {
+          "kind": "pocket",
+          "value": 10
+        },
+        {
+          "kind": "pocket",
+          "value": 11
+        },
+        {
+          "kind": "pocket",
+          "value": 12
+        },
+        {
+          "kind": "pocket",
+          "value": 13
+        },
+        {
+          "kind": "pocket",
+          "value": 14
+        },
+        {
+          "kind": "foul"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "undo"
+        },
+        {
+          "kind": "persistRestore"
+        }
+      ],
+      "trace": [
+        {
+          "step": "initial",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [],
+            "journal": [],
+            "undoDepth": 0
+          }
+        },
+        {
+          "step": "1:pocket(1)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              1,
+              0
+            ],
+            "rackScores": [
+              1,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 1
+          }
+        },
+        {
+          "step": "2:pocket(2)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              0
+            ],
+            "rackScores": [
+              2,
+              0
+            ],
+            "currentRun": [
+              2,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "3:pocket(3)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              3,
+              0
+            ],
+            "rackScores": [
+              3,
+              0
+            ],
+            "currentRun": [
+              3,
+              0
+            ],
+            "maxRun": [
+              3,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "4:pocket(4)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              4,
+              0
+            ],
+            "rackScores": [
+              4,
+              0
+            ],
+            "currentRun": [
+              4,
+              0
+            ],
+            "maxRun": [
+              4,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 4
+          }
+        },
+        {
+          "step": "5:pocket(5)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              5,
+              0
+            ],
+            "rackScores": [
+              5,
+              0
+            ],
+            "currentRun": [
+              5,
+              0
+            ],
+            "maxRun": [
+              5,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 5
+          }
+        },
+        {
+          "step": "6:pocket(6)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              6,
+              0
+            ],
+            "rackScores": [
+              6,
+              0
+            ],
+            "currentRun": [
+              6,
+              0
+            ],
+            "maxRun": [
+              6,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 6
+          }
+        },
+        {
+          "step": "7:pocket(7)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              7,
+              0
+            ],
+            "rackScores": [
+              7,
+              0
+            ],
+            "currentRun": [
+              7,
+              0
+            ],
+            "maxRun": [
+              7,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 7
+          }
+        },
+        {
+          "step": "8:pocket(8)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              8,
+              0
+            ],
+            "rackScores": [
+              8,
+              0
+            ],
+            "currentRun": [
+              8,
+              0
+            ],
+            "maxRun": [
+              8,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 8
+          }
+        },
+        {
+          "step": "9:pocket(9)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              9,
+              0
+            ],
+            "rackScores": [
+              9,
+              0
+            ],
+            "currentRun": [
+              9,
+              0
+            ],
+            "maxRun": [
+              9,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 9
+          }
+        },
+        {
+          "step": "10:pocket(10)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              10,
+              0
+            ],
+            "rackScores": [
+              10,
+              0
+            ],
+            "currentRun": [
+              10,
+              0
+            ],
+            "maxRun": [
+              10,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 10
+          }
+        },
+        {
+          "step": "11:pocket(11)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              11,
+              0
+            ],
+            "rackScores": [
+              11,
+              0
+            ],
+            "currentRun": [
+              11,
+              0
+            ],
+            "maxRun": [
+              11,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 11
+          }
+        },
+        {
+          "step": "12:pocket(12)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              12,
+              0
+            ],
+            "rackScores": [
+              12,
+              0
+            ],
+            "currentRun": [
+              12,
+              0
+            ],
+            "maxRun": [
+              12,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 12
+          }
+        },
+        {
+          "step": "13:pocket(13)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              13,
+              0
+            ],
+            "rackScores": [
+              13,
+              0
+            ],
+            "currentRun": [
+              13,
+              0
+            ],
+            "maxRun": [
+              13,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 13
+          }
+        },
+        {
+          "step": "14:pocket(14)",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 2,
+            "inning": 1,
+            "scores": [
+              14,
+              0
+            ],
+            "rackScores": [
+              14,
+              0
+            ],
+            "currentRun": [
+              14,
+              0
+            ],
+            "maxRun": [
+              14,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 2,
+            "rerackEventCount": 1,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Rerack"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Rerack"
+              }
+            ],
+            "undoDepth": 14
+          }
+        },
+        {
+          "step": "15:foul",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 2,
+            "inning": 1,
+            "scores": [
+              13,
+              0
+            ],
+            "rackScores": [
+              14,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              14,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 2,
+            "rerackEventCount": 1,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Rerack",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Rerack"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              }
+            ],
+            "undoDepth": 15
+          }
+        },
+        {
+          "step": "16:switch",
+          "state": {
+            "discipline": "straightPool",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 2,
+            "inning": 1,
+            "scores": [
+              13,
+              0
+            ],
+            "rackScores": [
+              14,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              14,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 2,
+            "rerackEventCount": 1,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Rerack",
+              "Foul",
+              "FoulCount",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Rerack"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 16
+          }
+        },
+        {
+          "step": "17:undo",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 2,
+            "inning": 1,
+            "scores": [
+              13,
+              0
+            ],
+            "rackScores": [
+              14,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              14,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 2,
+            "rerackEventCount": 1,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Rerack",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Rerack"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 15
+          }
+        },
+        {
+          "step": "18:persistRestore",
+          "state": {
+            "discipline": "straightPool",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              100,
+              100
+            ],
+            "rack": 2,
+            "inning": 1,
+            "scores": [
+              13,
+              0
+            ],
+            "rackScores": [
+              14,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              14,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              1,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              1,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 2,
+            "rerackEventCount": 1,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Shot",
+              "Rerack",
+              "Foul",
+              "FoulCount"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Rerack"
+              },
+              {
+                "status": "active",
+                "type": "Foul"
+              },
+              {
+                "status": "active",
+                "type": "FoulCount"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 15
+          }
+        }
+      ],
+      "saved": {
+        "schemaVersion": 1,
+        "stateFieldCount": 73,
+        "persistedUndoDepth": 15,
+        "readAccepted": true,
+        "restoredEqual": true
+      }
+    },
+    {
+      "id": "jpa9-dead-ball-nine-undo-save-resume",
+      "discipline": "jpa9Ball",
+      "goals": [
+        38,
+        38
+      ],
+      "operations": [
+        {
+          "kind": "pocket",
+          "value": 1
+        },
+        {
+          "kind": "jpaDead"
+        },
+        {
+          "kind": "pocket",
+          "value": 9
+        },
+        {
+          "kind": "undo"
+        },
+        {
+          "kind": "safety"
+        },
+        {
+          "kind": "switch"
+        },
+        {
+          "kind": "persistRestore"
+        }
+      ],
+      "trace": [
+        {
+          "step": "initial",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [],
+            "journal": [],
+            "undoDepth": 0
+          }
+        },
+        {
+          "step": "1:pocket(1)",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              1,
+              0
+            ],
+            "rackScores": [
+              1,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 1
+          }
+        },
+        {
+          "step": "2:jpaDead",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [
+              1
+            ],
+            "deadEventCount": 1,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "DeadBall"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "DeadBall"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "3:pocket(9)",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              0
+            ],
+            "rackScores": [
+              2,
+              0
+            ],
+            "currentRun": [
+              2,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1,
+              9
+            ],
+            "rackEnded": true,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [
+              1
+            ],
+            "deadEventCount": 1,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "DeadBall",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "DeadBall"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "4:undo",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [
+              1
+            ],
+            "deadEventCount": 1,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "DeadBall"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "DeadBall"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "5:safety",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": true,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [
+              1
+            ],
+            "deadEventCount": 1,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "DeadBall",
+              "Safety"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "DeadBall"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "6:switch",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [
+              1
+            ],
+            "deadEventCount": 1,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "DeadBall",
+              "Safety",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "DeadBall"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 4
+          }
+        },
+        {
+          "step": "7:persistRestore",
+          "state": {
+            "discipline": "jpa9Ball",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              38,
+              38
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              1,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [
+              1
+            ],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [
+              1
+            ],
+            "deadEventCount": 1,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [
+              "Shot",
+              "DeadBall",
+              "Safety",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "DeadBall"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              },
+              {
+                "status": "active",
+                "type": "Safety"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 4
+          }
+        }
+      ],
+      "saved": {
+        "schemaVersion": 1,
+        "stateFieldCount": 73,
+        "persistedUndoDepth": 4,
+        "readAccepted": true,
+        "restoredEqual": true
+      }
+    },
+    {
+      "id": "3-cushion-run-inning-undo-save-resume",
+      "discipline": "threeCushion",
+      "goals": [
+        25,
+        25
+      ],
+      "operations": [
+        {
+          "kind": "carom"
+        },
+        {
+          "kind": "carom"
+        },
+        {
+          "kind": "caromSwitch"
+        },
+        {
+          "kind": "carom"
+        },
+        {
+          "kind": "undo"
+        },
+        {
+          "kind": "persistRestore"
+        }
+      ],
+      "trace": [
+        {
+          "step": "initial",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              0,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              0,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              0,
+              0
+            ],
+            "threeInningRowCount": 0,
+            "eventTypes": [],
+            "journal": [],
+            "undoDepth": 0
+          }
+        },
+        {
+          "step": "1:carom",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              1,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              1,
+              0
+            ],
+            "maxRun": [
+              1,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 1,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              1,
+              0
+            ],
+            "threeInningRowCount": 1,
+            "eventTypes": [
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 1
+          }
+        },
+        {
+          "step": "2:carom",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 1,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              2,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 2,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              0,
+              0
+            ],
+            "threeHighRun": [
+              2,
+              0
+            ],
+            "threeInningRowCount": 1,
+            "eventTypes": [
+              "Shot",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 2
+          }
+        },
+        {
+          "step": "3:caromSwitch",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              1,
+              0
+            ],
+            "threeHighRun": [
+              2,
+              0
+            ],
+            "threeInningRowCount": 1,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "4:carom",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              1
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              1
+            ],
+            "maxRun": [
+              2,
+              1
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 1,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              1,
+              0
+            ],
+            "threeHighRun": [
+              2,
+              1
+            ],
+            "threeInningRowCount": 1,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "TurnChange",
+              "Shot"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              }
+            ],
+            "undoDepth": 4
+          }
+        },
+        {
+          "step": "5:undo",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              1,
+              0
+            ],
+            "threeHighRun": [
+              2,
+              0
+            ],
+            "threeInningRowCount": 1,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 3
+          }
+        },
+        {
+          "step": "6:persistRestore",
+          "state": {
+            "discipline": "threeCushion",
+            "current": 2,
+            "startingPlayer": 1,
+            "goals": [
+              25,
+              25
+            ],
+            "rack": 1,
+            "inning": 1,
+            "scores": [
+              2,
+              0
+            ],
+            "rackScores": [
+              0,
+              0
+            ],
+            "currentRun": [
+              0,
+              0
+            ],
+            "maxRun": [
+              2,
+              0
+            ],
+            "safety": [
+              0,
+              0
+            ],
+            "fouls": [
+              0,
+              0
+            ],
+            "misses": [
+              0,
+              0
+            ],
+            "usedBalls": [],
+            "rackEnded": false,
+            "foulLocked": false,
+            "nextBreakPlayer": 1,
+            "consecutiveFouls": [
+              0,
+              0
+            ],
+            "ballInHandFor": null,
+            "rackResultCount": 0,
+            "spotEventCount": 0,
+            "rackCycle": 1,
+            "rerackEventCount": 0,
+            "deadBalls": [],
+            "deadEventCount": 0,
+            "threeCurrentRun": 0,
+            "threeCurrentInning": 1,
+            "threeCompletedTurns": [
+              1,
+              0
+            ],
+            "threeHighRun": [
+              2,
+              0
+            ],
+            "threeInningRowCount": 1,
+            "eventTypes": [
+              "Shot",
+              "Shot",
+              "TurnChange"
+            ],
+            "journal": [
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "Shot"
+              },
+              {
+                "status": "active",
+                "type": "TurnChange"
+              },
+              {
+                "status": "audit",
+                "type": "Undo"
+              }
+            ],
+            "undoDepth": 3
+          }
+        }
+      ],
+      "saved": {
+        "schemaVersion": 1,
+        "stateFieldCount": 73,
+        "persistedUndoDepth": 3,
+        "readAccepted": true,
+        "restoredEqual": true
+      }
+    }
+  ],
+  "contracts": {
+    "backupMatrix": [
+      {
+        "id": "schema1",
+        "valid": true,
+        "migrated": {
+          "schemaVersion": 2,
+          "players": 1,
+          "records": 1,
+          "hasCategories": false,
+          "hasSeasons": false
+        },
+        "error": null
+      },
+      {
+        "id": "schema2",
+        "valid": true,
+        "migrated": {
+          "schemaVersion": 2,
+          "players": 1,
+          "records": 1,
+          "hasCategories": true,
+          "hasSeasons": true
+        },
+        "error": null
+      },
+      {
+        "id": "legacy",
+        "valid": true,
+        "migrated": {
+          "schemaVersion": 2,
+          "players": 1,
+          "records": 1,
+          "hasCategories": false,
+          "hasSeasons": false
+        },
+        "error": null
+      },
+      {
+        "id": "unknownSchema",
+        "valid": false,
+        "migrated": null,
+        "error": "Unsupported or invalid CueScore backup."
+      },
+      {
+        "id": "duplicatePlayers",
+        "valid": true,
+        "migrated": null,
+        "error": "Backup player IDs are duplicated."
+      },
+      {
+        "id": "duplicateRecords",
+        "valid": false,
+        "migrated": null,
+        "error": "Unsupported or invalid CueScore backup."
+      }
+    ],
+    "transactionSuccess": [
+      "[{\"id\":\"p1\"}]",
+      "[{\"id\":\"m1\"}]",
+      "[]",
+      "[]"
+    ],
+    "rollbackError": {
+      "rollbackVerified": true,
+      "dataUnchanged": false,
+      "quota": true
+    },
+    "transactionAfterRollback": [
+      "[]",
+      "[]",
+      "[]",
+      "[]"
+    ],
+    "inProgressMatrix": {
+      "valid": {
+        "accepted": true,
+        "remains": true
+      },
+      "unknownSchema": {
+        "accepted": false,
+        "remains": false
+      },
+      "unknownDiscipline": {
+        "accepted": false,
+        "remains": false
+      },
+      "finished": {
+        "accepted": false,
+        "remains": false
+      },
+      "saved": {
+        "accepted": false,
+        "remains": false
+      },
+      "missingSession": {
+        "accepted": false,
+        "remains": false
+      },
+      "malformedJson": {
+        "accepted": false,
+        "remains": false
+      }
+    },
+    "persistWriteFailure": {
+      "threw": false,
+      "previousBytesKept": true
+    },
+    "undoBounds": {
+      "runtime": 300,
+      "persisted": 50
+    },
+    "malformedJsonRejected": true
+  },
+  "entitlementMatrix": {
+    "free": {
+      "isPro": false,
+      "backup": false,
+      "csvExport": false,
+      "productId": false
+    },
+    "pro": {
+      "isPro": true,
+      "backup": true,
+      "csvExport": false,
+      "productId": false
+    }
+  }
+}

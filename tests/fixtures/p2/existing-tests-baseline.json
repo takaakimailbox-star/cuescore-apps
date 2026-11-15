@@ -931,6 +931,12 @@
       "tests": 4,
       "skips": 0,
       "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened: new test (see polyscias-swiftui-test-change-map.json)"
+    },
+    "polyscias-shadow-harness.test.mjs": {
+      "sha256": "25386df85e431ed5172a9deb0425d481db7fe4671837ae2bef76d5fcbb8f9a3d",
+      "tests": 9,
+      "skips": 0,
+      "updated_in": "Polyscias D3 score/save/restore shadow gate (2026-11-15, isolated repo, uncommitted): Web-oracle fixture + isolated Swift shadow harness (not in the App target). New test registered; no existing test, pin or assertion changed: new test (see polyscias-shadow-harness-test-change-map.json)"
     }
   }
 }

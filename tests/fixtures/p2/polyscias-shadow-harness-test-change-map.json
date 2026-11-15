@@ -1,0 +1,25 @@
+{
+ "gate": "Polyscias D3 score/save/restore shadow gate (2026-11-15, isolated repo, uncommitted): Web-oracle fixture + isolated Swift shadow harness (not in the App target). New test registered; no existing test, pin or assertion changed",
+ "procedure": "Same as tests/fixtures/p2/polyscias-swiftui-test-change-map.json (PO-approved commit 34a6c3f): a new test is added to the existing-test registry together with this map.",
+ "changedProductFiles": {},
+ "unchangedProductFilesVerified": [
+  "index.html",
+  "ios/App/App.xcodeproj/project.pbxproj",
+  "ios/App/App/*.swift",
+  "monetization-v1.js",
+  "ios/App/App/Info.plist"
+ ],
+ "tests": {
+  "tests/polyscias-shadow-harness.test.mjs": {
+   "status": "new",
+   "sha256": "25386df85e431ed5172a9deb0425d481db7fe4671837ae2bef76d5fcbb8f9a3d",
+   "tests": 9,
+   "covers": "Web-oracle pin to index.html, six-discipline traces and save/resume proof, 73-field classification with machine-checked harness status, in-progress rejection matrix (incl. corrupted bytes via the app reader and write failure), Backup/rollback/entitlement boundaries, harness isolation from the App target"
+  }
+ },
+ "registryAdded": [
+  "polyscias-shadow-harness.test.mjs"
+ ],
+ "existingEntriesChanged": [],
+ "nothingRemovedSkippedOrWeakened": true
+}

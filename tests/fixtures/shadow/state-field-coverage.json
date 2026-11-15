@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "source": "index.html snapshot() / cueScore.inProgressMatch.v1 schema 1",
+  "fields": {
+    "compared": [
+      "activeGameTypeV1",
+      "jpa9SkillLevelsV1",
+      "deadBallsV1",
+      "jpaLastPocketV1",
+      "jpaDeadEventsV1",
+      "nineBallSettingsV1",
+      "nineBallStateV1",
+      "tenBallSettingsV1",
+      "tenBallStateV1",
+      "rotationStateV1",
+      "straightPoolSettingsV1",
+      "straightPoolStateV1",
+      "threeCushionSettingsV1",
+      "threeCushionStateV1",
+      "current",
+      "startingPlayer",
+      "goals",
+      "rack",
+      "inning",
+      "scores",
+      "rackScores",
+      "breakCount",
+      "currentRun",
+      "maxRun",
+      "safety",
+      "fouls",
+      "misses",
+      "usedBalls",
+      "rows",
+      "rackEnded",
+      "foulLocked",
+      "forceNewRow",
+      "gameEnded",
+      "gameSetDismissed",
+      "reviewMode",
+      "nextBreakPlayer",
+      "currentGameRecordSaved",
+      "playerNames",
+      "selectedRegisteredPlayer",
+      "currentMatchCategoryV38",
+      "currentMatchSeasonV38",
+      "recordingModeV611",
+      "analysisEventsV60",
+      "analysisEventSequenceV60",
+      "commonEventsV7",
+      "commonEventSequenceV7",
+      "commonEventJournalV72",
+      "commonEventJournalSequenceV72",
+      "commonEventIdentitySequenceV72",
+      "undoOperationSequenceV72",
+      "pendingBreakPlayerV61",
+      "pendingBreakRackV61",
+      "pendingBreakResultV695",
+      "pendingBreakPushOutV695",
+      "pendingBreakBallsV696",
+      "pendingBreakNoInV702",
+      "pendingBreakPreFoulV1",
+      "pendingBreakScratchV696",
+      "pendingBreakIllegalV696",
+      "pendingSafetyV62",
+      "pendingFoulV63",
+      "turnLockReasonV62",
+      "pushOutStateV730",
+      "pushOutInputBallsV730",
+      "pushOutInputScratchV730",
+      "breakUndoRestoreV697",
+      "pendingBreakStartsNextRackV1",
+      "rackBreakPromptQueuedV1"
+    ],
+    "normalized": [
+      "currentGameRecordIdV100",
+      "currentGameSessionIdV104",
+      "currentGameStartedAt"
+    ],
+    "intentionalNonTarget": [
+      "currentGameReflectionV840",
+      "currentPlayerReflectionsV841"
+    ]
+  },
+  "harness": {
+    "statusLegend": {
+      "full": "the field value is compared at every trace step (pair objects {1,2} as [p1,p2])",
+      "partial": "only the listed projection of the field is compared",
+      "notYet": "comparison target that this harness does not compare yet (D3 Gate not PASS while any remain)"
+    },
+    "compared": {
+      "activeGameTypeV1": {
+        "status": "full",
+        "traceKeys": [
+          "discipline"
+        ]
+      },
+      "jpa9SkillLevelsV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "deadBallsV1": {
+        "status": "partial",
+        "traceKeys": [
+          "deadBalls"
+        ],
+        "note": "sorted values; insertion order not compared"
+      },
+      "jpaLastPocketV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "jpaDeadEventsV1": {
+        "status": "partial",
+        "traceKeys": [
+          "deadEventCount"
+        ],
+        "note": "event count only; event contents not compared"
+      },
+      "nineBallSettingsV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "nineBallStateV1": {
+        "status": "partial",
+        "traceKeys": [
+          "consecutiveFouls",
+          "ballInHandFor",
+          "rackResultCount"
+        ],
+        "note": "while 9-Ball is active; initialBreaker and rackResults contents not compared"
+      },
+      "tenBallSettingsV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "tenBallStateV1": {
+        "status": "partial",
+        "traceKeys": [
+          "consecutiveFouls",
+          "ballInHandFor",
+          "rackResultCount",
+          "spotEventCount"
+        ],
+        "note": "while 10-Ball is active; initialBreaker, rackResults/spotEvents contents not compared"
+      },
+      "rotationStateV1": {
+        "status": "partial",
+        "traceKeys": [
+          "consecutiveFouls"
+        ],
+        "note": "consecutiveFouls only"
+      },
+      "straightPoolSettingsV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "straightPoolStateV1": {
+        "status": "partial",
+        "traceKeys": [
+          "consecutiveFouls",
+          "rackCycle",
+          "rerackEventCount"
+        ],
+        "note": "openingBreaker, phase, spot/opening-break events not compared"
+      },
+      "threeCushionSettingsV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "threeCushionStateV1": {
+        "status": "partial",
+        "traceKeys": [
+          "threeCurrentRun",
+          "threeCurrentInning",
+          "threeCompletedTurns",
+          "threeHighRun",
+          "threeInningRowCount"
+        ],
+        "note": "innings row contents and startingPlayer not compared"
+      },
+      "current": {
+        "status": "full",
+        "traceKeys": [
+          "current"
+        ]
+      },
+      "startingPlayer": {
+        "status": "full",
+        "traceKeys": [
+          "startingPlayer"
+        ]
+      },
+      "goals": {
+        "status": "full",
+        "traceKeys": [
+          "goals"
+        ]
+      },
+      "rack": {
+        "status": "full",
+        "traceKeys": [
+          "rack"
+        ]
+      },
+      "inning": {
+        "status": "full",
+        "traceKeys": [
+          "inning"
+        ]
+      },
+      "scores": {
+        "status": "full",
+        "traceKeys": [
+          "scores"
+        ]
+      },
+      "rackScores": {
+        "status": "full",
+        "traceKeys": [
+          "rackScores"
+        ]
+      },
+      "breakCount": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "currentRun": {
+        "status": "full",
+        "traceKeys": [
+          "currentRun"
+        ]
+      },
+      "maxRun": {
+        "status": "full",
+        "traceKeys": [
+          "maxRun"
+        ]
+      },
+      "safety": {
+        "status": "full",
+        "traceKeys": [
+          "safety"
+        ]
+      },
+      "fouls": {
+        "status": "full",
+        "traceKeys": [
+          "fouls"
+        ]
+      },
+      "misses": {
+        "status": "full",
+        "traceKeys": [
+          "misses"
+        ]
+      },
+      "usedBalls": {
+        "status": "partial",
+        "traceKeys": [
+          "usedBalls"
+        ],
+        "note": "sorted values; insertion order not compared"
+      },
+      "rows": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "rackEnded": {
+        "status": "full",
+        "traceKeys": [
+          "rackEnded"
+        ]
+      },
+      "foulLocked": {
+        "status": "full",
+        "traceKeys": [
+          "foulLocked"
+        ]
+      },
+      "forceNewRow": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "gameEnded": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "gameSetDismissed": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "reviewMode": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "nextBreakPlayer": {
+        "status": "full",
+        "traceKeys": [
+          "nextBreakPlayer"
+        ]
+      },
+      "currentGameRecordSaved": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "playerNames": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "selectedRegisteredPlayer": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "currentMatchCategoryV38": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "currentMatchSeasonV38": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "recordingModeV611": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "analysisEventsV60": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "analysisEventSequenceV60": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "commonEventsV7": {
+        "status": "partial",
+        "traceKeys": [
+          "eventTypes"
+        ],
+        "note": "event types in order; ids, payloads and timestamps not compared"
+      },
+      "commonEventSequenceV7": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "commonEventJournalV72": {
+        "status": "partial",
+        "traceKeys": [
+          "journal"
+        ],
+        "note": "status and event type in order; journal ids/sequences not compared"
+      },
+      "commonEventJournalSequenceV72": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "commonEventIdentitySequenceV72": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "undoOperationSequenceV72": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakPlayerV61": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakRackV61": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakResultV695": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakPushOutV695": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakBallsV696": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakNoInV702": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakPreFoulV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakScratchV696": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakIllegalV696": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingSafetyV62": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingFoulV63": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "turnLockReasonV62": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pushOutStateV730": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pushOutInputBallsV730": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pushOutInputScratchV730": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "breakUndoRestoreV697": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "pendingBreakStartsNextRackV1": {
+        "status": "notYet",
+        "traceKeys": []
+      },
+      "rackBreakPromptQueuedV1": {
+        "status": "notYet",
+        "traceKeys": []
+      }
+    },
+    "wrapperTraceKeys": {
+      "undoDepth": "runtime undoHistory length (wrapper field, not one of the 73)"
+    }
+  },
+  "reclassifiedFromSchema1": {
+    "fromNormalizedToCompared": [
+      "currentGameRecordSaved",
+      "playerNames",
+      "selectedRegisteredPlayer",
+      "currentMatchCategoryV38",
+      "currentMatchSeasonV38",
+      "recordingModeV611",
+      "pendingBreakPlayerV61",
+      "pendingBreakRackV61",
+      "pendingBreakResultV695",
+      "pendingBreakPushOutV695",
+      "pendingBreakBallsV696",
+      "pendingBreakNoInV702",
+      "pendingBreakPreFoulV1",
+      "pendingBreakScratchV696",
+      "pendingBreakIllegalV696",
+      "pushOutStateV730",
+      "pushOutInputBallsV730",
+      "pushOutInputScratchV730",
+      "breakUndoRestoreV697",
+      "pendingBreakStartsNextRackV1",
+      "rackBreakPromptQueuedV1"
+    ],
+    "reason": "D3 spec §4.4 normalizes only meaningless time, UUID and session-ID differences; break/push-out/pending flow, record-saved flag, players, category/season and recording mode change scoring or the completed record, so they are comparison targets (status notYet)."
+  }
+}
