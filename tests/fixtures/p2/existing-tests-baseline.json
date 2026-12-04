@@ -358,11 +358,11 @@
       "previousSha256": "95d78fea763e1ed1bbc47cfda2fd1051669e0788b08c3270107135d767411b30"
     },
     "ios27-scene-lifecycle.test.mjs": {
-      "sha256": "9da03908f47205989448bb424c224fea2ec9beeb57ad13aaabc065fe35ca78e4",
+      "sha256": "5bd57b0be153d270a056f8d5f5e3851fac433aec17317f79226fe082dce233c0",
       "tests": 4,
       "skips": 0,
-      "previousSha256": "efcbfa1377efa30f469ce1c148ca5874dfa9744c327ebc58e38fae77800a55d8",
-      "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
+      "previousSha256": "9da03908f47205989448bb424c224fea2ec9beeb57ad13aaabc065fe35ca78e4",
+      "updated_in": "Polyscias iOS integration 2026-12-04. Main storyboard: CueScoreBridgeViewController -> the initial view controller must resolve to PolysciasNativeHostViewController. URL forwarding checks retained."
     },
     "jpa9-dead-ball-ui-implementation.test.mjs": {
       "sha256": "b7d824298e1640b1291d4e715bf163ead429236eac64be491cf18aa730316085",
@@ -385,11 +385,11 @@
       "skips": 0
     },
     "localization-ac13-voiceover-release-requirement-decision.test.mjs": {
-      "sha256": "88b62600285ba72a6e0d0d31868899660bf224a330bfd4cba8f9b2706d14b6d9",
+      "sha256": "9d8ffe5494abaef4b1d403db1527de04c7f9816976c4742088a6157a753ae4d7",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened (see polyscias-swiftui-test-change-map.json)",
-      "previousSha256": "8bf828d88ab5e05b4714bb94a12657d6b495d5ccfb58c1fe854903d8601e6649"
+      "updated_in": "Polyscias iOS integration 2026-12-04. project.pbxproj SHA-256: 29cdd7a5 -> 358a9dca after the audited 35 native file registrations. Other five pins retained.",
+      "previousSha256": "88b62600285ba72a6e0d0d31868899660bf224a330bfd4cba8f9b2706d14b6d9"
     },
     "localization-glossary-25-approval-decision.test.mjs": {
       "sha256": "3cda170cf145aa1b19d4c26e039dbfdb1868cce16709af5671c82d1a181065e3",
@@ -406,11 +406,11 @@
       "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
     },
     "localization-ios-first-entry-language-decision.test.mjs": {
-      "sha256": "b809c82cc8f83585e72b8f1eca7f533d915c886df7032d96e143ad52493a2400",
+      "sha256": "8f42b2ea71a3dd2e5c5f04abff1896b2d3a7294f919053bfc181aa76d6b1fae8",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened (see polyscias-swiftui-test-change-map.json)",
-      "previousSha256": "0a4358ff2fb1720e8f4a481bd8c23b44405a80b281f034b4f6264774e2567ee8"
+      "updated_in": "Polyscias iOS integration 2026-12-04. project.pbxproj SHA-256: 29cdd7a5 -> 358a9dca after the audited 35 native file registrations. Other twelve pins retained.",
+      "previousSha256": "b809c82cc8f83585e72b8f1eca7f533d915c886df7032d96e143ad52493a2400"
     },
     "localization-native-camera-decision.test.mjs": {
       "sha256": "884f5c803b97b9245566ee7dd6107e24a7af0f75fd6d4f9778424604f7b7e82a",
@@ -927,10 +927,11 @@
       "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened: new test (see polyscias-swiftui-test-change-map.json)"
     },
     "polyscias-swiftui-core-parity.test.mjs": {
-      "sha256": "add47b45a0ad6d07aa93f18c817936d59999d4f44561a6cd0d9fa1c7e76be002",
+      "sha256": "7cf84545ed26b9b41152abd1ea67b155e4ac2b44e9077d5d2dd68361a467591f",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened: new test (see polyscias-swiftui-test-change-map.json)"
+      "updated_in": "Polyscias iOS integration 2026-12-04. Native 14-1 [25,50,75,100,125,150] -> [30,60,90]; Rotation [61,90,120,150,180,240,300] -> [61,120,180,300]. Web presets retained.",
+      "previousSha256": "add47b45a0ad6d07aa93f18c817936d59999d4f44561a6cd0d9fa1c7e76be002"
     },
     "polyscias-shadow-harness.test.mjs": {
       "sha256": "25386df85e431ed5172a9deb0425d481db7fe4671837ae2bef76d5fcbb8f9a3d",

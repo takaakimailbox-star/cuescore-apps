@@ -25,12 +25,17 @@ test("AppDelegate returns the matching scene configuration", () => {
   assert.doesNotMatch(appDelegate, /var window: UIWindow\?/);
 });
 
-test("SceneDelegate preserves the storyboard bridge and Capacitor URL forwarding", () => {
+test("the storyboard opens the native host and SceneDelegate forwards Capacitor URLs", () => {
   assert.match(sceneDelegate, /class SceneDelegate: UIResponder, UIWindowSceneDelegate/);
   assert.match(sceneDelegate, /var window: UIWindow\?/);
   assert.match(sceneDelegate, /guard scene is UIWindowScene else \{ return \}/);
   assert.match(sceneDelegate, /ApplicationDelegateProxy\.shared\.application/);
-  assert.match(storyboard, /customClass="CueScoreBridgeViewController"/);
+  const initialID = storyboard.match(/<document\b[^>]*\binitialViewController="([^"]+)"/)?.[1];
+  assert.ok(initialID, "Main storyboard declares an initial view controller");
+  const controllers = storyboard.match(/<viewController\b[^>]*>/g) ?? [];
+  const initialController = controllers.find(tag => tag.includes(` id="${initialID}"`));
+  assert.ok(initialController, "initial view controller exists in the storyboard");
+  assert.match(initialController, /\bcustomClass="PolysciasNativeHostViewController"/);
 });
 
 test("SceneDelegate is compiled without changing release identity or device family", () => {

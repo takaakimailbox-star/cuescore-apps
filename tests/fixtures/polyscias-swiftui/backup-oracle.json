@@ -1,0 +1,4163 @@
+{
+ "schemaVersion": 1,
+ "oracle": {
+  "kind": "public Build99 e755 backup / restore / delete (real Settings suite paths)",
+  "indexSha256": "8a54d44330635879fa9adb3914d3c812b415bb92fe9dbcc4ddb1158883a7a88c",
+  "browser": "HeadlessChrome/151.0.7922.34",
+  "timezone": "Asia/Tokyo",
+  "now": 1800000000000,
+  "lang": "en"
+ },
+ "validate": {
+  "validV2": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "legacyV1NoLists": {
+   "input": {
+    "format": "rotation-scoreboard-backup",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ]
+   },
+   "valid": true,
+   "migrated": {
+    "format": "rotation-scoreboard-backup",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "schemaVersion": 2
+   },
+   "error": null
+  },
+  "wrongFormat": {
+   "input": {
+    "format": "other",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "playersNotArray": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": {},
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "recordsNotArray": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": "x",
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "schema3": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 3,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "schema0": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 0,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "schemaString2": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": "2",
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "schema15": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 1.5,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "schemaNull": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": null,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "categoriesNotArray": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": {},
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "seasonsNull": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": null
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": null
+   },
+   "error": null
+  },
+  "recordMissingP2": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "players": {
+       "1": {
+        "name": "A"
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "recordArray": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     [
+      1
+     ]
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "playerArray": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     [
+      1
+     ]
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "playerNull": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     null
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "duplicateRecordIds": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "idVsMatchIdDuplicate": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "x",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "matchId": "x"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "sharedMalformed": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "not-a-uuid"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "sharedDuplicateCase": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3F2C1B9A-8D7E-4A6B-9C5D-1E2F3A4B5C6D"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "playerBlankId": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "  ",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": null,
+   "error": "TypeError:Backup player identity is incomplete."
+  },
+  "playerNoId": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "name": "A"
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "duplicatePlayerIds": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p1",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": null,
+   "error": "TypeError:Backup player IDs are duplicated."
+  },
+  "matchIdOnly": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "matchId": "m-7"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "matchId": "m-7",
+      "id": "m-7",
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "blankRecordId": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "  ",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": null,
+   "error": "TypeError:Backup match identity is incomplete."
+  },
+  "registeredNumeric": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "registeredPlayerId": 12
+       },
+       "2": {
+        "name": "B",
+        "registeredPlayerId": " p2 "
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "registeredPlayerId": "12"
+       },
+       "2": {
+        "name": "B",
+        "registeredPlayerId": "p2"
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "normalizeDefaults": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r9",
+      "players": {
+       "1": {
+        "name": "A"
+       },
+       "2": {
+        "name": "B"
+       }
+      },
+      "recordSchemaVersion": "x",
+      "gameType": ""
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r9",
+      "players": {
+       "1": {
+        "name": "A"
+       },
+       "2": {
+        "name": "B"
+       }
+      },
+      "recordSchemaVersion": 1,
+      "gameType": "rotation",
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "playersNormalize": {
+   "input": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "isPrimary": true,
+      "race": 120,
+      "avatarId": "male_01"
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "preset",
+       "id": "animal_03"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p3",
+      "name": "C",
+      "avatar": {
+       "type": "photo",
+       "dataUrl": "data:image/png;base64,AAAA"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "valid": true,
+   "migrated": {
+    "format": "cuescore-apps-backup",
+    "appName": "CueScore Apps",
+    "schemaVersion": 2,
+    "appVersion": "1.4",
+    "gameType": "rotation",
+    "exportedAt": "2026-06-01T00:00:00.000Z",
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "preset",
+       "id": "animal_03"
+      },
+      "memo": ""
+     },
+     {
+      "id": "p3",
+      "name": "C",
+      "avatar": {
+       "type": "photo",
+       "dataUrl": "data:image/png;base64,AAAA"
+      },
+      "memo": ""
+     }
+    ],
+    "matchRecords": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "recordSchemaVersion": 1,
+      "createdByAppVersion": "legacy"
+     }
+    ],
+    "matchCategories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     }
+    ],
+    "matchSeasons": []
+   },
+   "error": null
+  },
+  "notObject": {
+   "input": [
+    1,
+    2
+   ],
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "nullValue": {
+   "input": null,
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  },
+  "stringValue": {
+   "input": "backup",
+   "valid": false,
+   "migrated": null,
+   "error": "TypeError:Unsupported or invalid CueScore backup."
+  }
+ },
+ "export": {
+  "text": "{\n  \"format\": \"cuescore-apps-backup\",\n  \"appName\": \"CueScore Apps\",\n  \"schemaVersion\": 2,\n  \"appVersion\": \"1.4\",\n  \"gameType\": \"rotation\",\n  \"exportedAt\": \"2027-01-15T08:00:00.000Z\",\n  \"players\": [\n    {\n      \"id\": \"p1\",\n      \"name\": \"A\",\n      \"avatar\": {\n        \"type\": \"default\",\n        \"id\": \"default_silhouette\"\n      },\n      \"memo\": \"\",\n      \"isPrimary\": true\n    },\n    {\n      \"id\": \"p2\",\n      \"name\": \"B\",\n      \"avatar\": {\n        \"type\": \"default\",\n        \"id\": \"default_silhouette\"\n      },\n      \"memo\": \"\"\n    }\n  ],\n  \"matchRecords\": [\n    {\n      \"id\": \"r1\",\n      \"gameType\": \"rotation\",\n      \"endedAt\": \"2026-05-01T10:00:00.000Z\",\n      \"result\": \"win\",\n      \"winner\": 1,\n      \"players\": {\n        \"1\": {\n          \"name\": \"A\",\n          \"score\": 3\n        },\n        \"2\": {\n          \"name\": \"B\",\n          \"score\": 1\n        }\n      }\n    },\n    {\n      \"id\": \"r2\",\n      \"gameType\": \"rotation\",\n      \"endedAt\": \"2026-05-01T10:00:00.000Z\",\n      \"result\": \"win\",\n      \"winner\": 1,\n      \"players\": {\n        \"1\": {\n          \"name\": \"B\",\n          \"score\": 3\n        },\n        \"2\": {\n          \"name\": \"A\",\n          \"score\": 1\n        }\n      },\n      \"sharedMatchId\": \"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"\n    },\n    {\n      \"gameType\": \"rotation\",\n      \"endedAt\": \"2026-05-01T10:00:00.000Z\",\n      \"result\": \"win\",\n      \"winner\": 1,\n      \"players\": {\n        \"1\": {\n          \"name\": \"A\",\n          \"score\": 3\n        },\n        \"2\": {\n          \"name\": \"B\",\n          \"score\": 1\n        }\n      },\n      \"startedAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"matchCategories\": [\n    {\n      \"id\": \"category_free\",\n      \"name\": \"フリー\",\n      \"locked\": true\n    },\n    \"Club\"\n  ],\n  \"matchSeasons\": [\n    \"2026\"\n  ]\n}",
+  "name": "CueScore_Apps_v1.0_Backup_20270115_1700.json",
+  "players": "2 players",
+  "records": "3 matches",
+  "message": "Exported — players: 2, matches: 3, categories: 2, seasons: 1"
+ },
+ "restore": [
+  {
+   "name": "mergeOverlap",
+   "mode": "merge",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A changed\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p3\",\"name\":\"C\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"name\":\"NoId\"},{\"id\":\"P4\",\"name\":\"D\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":2,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r3\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"C\",\"score\":1}}},{\"id\":\"r4\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"sharedMatchId\":\"3F2C1B9A-8D7E-4A6B-9C5D-1E2F3A4B5C6D\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"C\",\"score\":3},\"2\":{\"name\":\"D\",\"score\":1}},\"startedAt\":\"2026-02-01T00:00:00.000Z\"}],\"matchCategories\":[\"club\",{\"id\":\"category_free\",\"name\":\"x\"},{\"id\":\"category_new\",\"name\":\"New\"}],\"matchSeasons\":[\"2026 \",\"2027\"]}",
+   "reloaded": false,
+   "events": [
+    {
+     "type": "alert",
+     "text": "An error occurred during restore. The current data has not been changed.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n4 players\nMatch history\n5 matches\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "mergeOverlapClean",
+   "mode": "merge",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A changed\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p3\",\"name\":\"C\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"name\":\"NoId\"},{\"id\":\"P4\",\"name\":\"D\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":2,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r3\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"C\",\"score\":1}}},{\"id\":\"r4\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"sharedMatchId\":\"3F2C1B9A-8D7E-4A6B-9C5D-1E2F3A4B5C6D\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"C\",\"score\":3},\"2\":{\"name\":\"D\",\"score\":1}},\"matchId\":\"m5\"}],\"matchCategories\":[\"club\",{\"id\":\"category_free\",\"name\":\"x\"},{\"id\":\"category_new\",\"name\":\"New\"},{\"name\":\" Spaced  Name \"}],\"matchSeasons\":[\"2026 \",\"2027\",{\"key\":7}]}",
+   "reloaded": true,
+   "events": [
+    {
+     "type": "alert",
+     "text": "Added and merged.\nPlayers added: 2\nMatches added: 2\nCategories added: 2\nSeasons added: 2",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p3\",\"name\":\"C\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"P4\",\"name\":\"D\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"},{\"id\":\"r3\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"C\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"C\",\"score\":3},\"2\":{\"name\":\"D\",\"score\":1}},\"matchId\":\"m5\",\"id\":\"m5\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\",{\"id\":\"category_new\",\"name\":\"New\"},{\"name\":\" Spaced  Name \"}]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\",\"2027\",{\"key\":7}]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p3\",\"name\":\"C\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"P4\",\"name\":\"D\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"},{\"id\":\"r3\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"C\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"C\",\"score\":3},\"2\":{\"name\":\"D\",\"score\":1}},\"matchId\":\"m5\",\"id\":\"m5\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"Free\",\"locked\":true},{\"id\":\"category_new\",\"name\":\"New\",\"locked\":false},{\"id\":\"category_ea51490b-dd57-431b-bc45-88e06d0cc9e2\",\"name\":\"Spaced  Name\",\"locked\":false},{\"id\":\"category_tournament\",\"name\":\"大会\",\"locked\":false},{\"id\":\"category_other\",\"name\":\"その他\",\"locked\":false}]",
+    "rotationScoreboard.matchSeasons.v1": "[]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n4 players\nMatch history\n4 matches\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "mergeIntoEmpty",
+   "mode": "merge",
+   "current": {
+    "players": [],
+    "records": [],
+    "categories": null,
+    "seasons": null
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}],\"matchSeasons\":[]}",
+   "reloaded": true,
+   "events": [
+    {
+     "type": "alert",
+     "text": "Added and merged.\nPlayers added: 2\nMatches added: 1\nCategories added: 1\nSeasons added: 0",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}]",
+      "rotationScoreboard.matchSeasons.v1": "[]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"Free\",\"locked\":true},{\"id\":\"category_tournament\",\"name\":\"大会\",\"locked\":false},{\"id\":\"category_other\",\"name\":\"その他\",\"locked\":false}]",
+    "rotationScoreboard.matchSeasons.v1": "[]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n2 players\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "mergeLegacyV1",
+   "mode": "merge",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"rotation-scoreboard-backup\",\"players\":[{\"id\":\"p9\",\"name\":\"Z\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r9\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"Z\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}}}]}",
+   "reloaded": true,
+   "events": [
+    {
+     "type": "alert",
+     "text": "Added and merged.\nPlayers added: 1\nMatches added: 1\nCategories added: 0\nSeasons added: 0",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p9\",\"name\":\"Z\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"},{\"id\":\"r9\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"Z\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p9\",\"name\":\"Z\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"},{\"id\":\"r9\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"Z\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"Free\",\"locked\":true},{\"id\":\"category_tournament\",\"name\":\"大会\",\"locked\":false},{\"id\":\"category_other\",\"name\":\"その他\",\"locked\":false}]",
+    "rotationScoreboard.matchSeasons.v1": "[]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n未同期\nRegistered players\n1 player\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "mergeLocalSharedConflict",
+   "mode": "merge",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}],\"matchSeasons\":[]}",
+   "reloaded": false,
+   "events": [
+    {
+     "type": "alert",
+     "text": "An error occurred during restore. The current data has not been changed.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n2 players\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "replaceFull",
+   "mode": "replace",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p5\",\"name\":\"E\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p6\",\"name\":\"F\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true}],\"matchRecords\":[{\"id\":\"r5\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"E\",\"score\":3},\"2\":{\"name\":\"F\",\"score\":1}}}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}],\"matchSeasons\":[\"S1\"]}",
+   "reloaded": true,
+   "events": [
+    {
+     "type": "confirm",
+     "text": "The current saved data will be replaced.\n\nContents to import:\nRegistered players: 2\nMatch history: 1\nMatch categories: 1\nSeasons: 1\n\nRestore?",
+     "answer": true
+    },
+    {
+     "type": "alert",
+     "text": "Restored.\nRegistered players: 2\nMatch history: 1\nMatch categories: 1\nSeasons: 1\n\nThe cloud was not overwritten automatically and is waiting for you to choose how to save.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p5\",\"name\":\"E\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p6\",\"name\":\"F\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r5\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"E\",\"score\":3},\"2\":{\"name\":\"F\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}]",
+      "rotationScoreboard.matchSeasons.v1": "[\"S1\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p5\",\"name\":\"E\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p6\",\"name\":\"F\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r5\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"E\",\"score\":3},\"2\":{\"name\":\"F\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"Free\",\"locked\":true},{\"id\":\"category_tournament\",\"name\":\"大会\",\"locked\":false},{\"id\":\"category_other\",\"name\":\"その他\",\"locked\":false}]",
+    "rotationScoreboard.matchSeasons.v1": "[]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n2 players\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "replaceLegacyKeepsLists",
+   "mode": "replace",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"rotation-scoreboard-backup\",\"players\":[{\"id\":\"p9\",\"name\":\"Z\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r9\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"Z\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}}}]}",
+   "reloaded": true,
+   "events": [
+    {
+     "type": "confirm",
+     "text": "The current saved data will be replaced.\n\nContents to import:\nRegistered players: 1\nMatch history: 1\nMatch categories: 2\nSeasons: 1\n* This is an old format, so match categories and seasons keep the current device data.\n\nRestore?",
+     "answer": true
+    },
+    {
+     "type": "alert",
+     "text": "Restored.\nRegistered players: 1\nMatch history: 1\nMatch categories: 2\nSeasons: 1\n\nThe cloud was not overwritten automatically and is waiting for you to choose how to save.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p9\",\"name\":\"Z\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r9\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"Z\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p9\",\"name\":\"Z\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r9\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"Z\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"Free\",\"locked\":true},{\"id\":\"category_tournament\",\"name\":\"大会\",\"locked\":false},{\"id\":\"category_other\",\"name\":\"その他\",\"locked\":false}]",
+    "rotationScoreboard.matchSeasons.v1": "[]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n未同期\nRegistered players\n1 player\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "replaceCancelled",
+   "mode": "replace",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}],\"matchSeasons\":[]}",
+   "reloaded": false,
+   "events": [
+    {
+     "type": "confirm",
+     "text": "The current saved data will be replaced.\n\nContents to import:\nRegistered players: 2\nMatch history: 1\nMatch categories: 1\nSeasons: 0\n\nRestore?",
+     "answer": false
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n2 players\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "replaceMigrationError",
+   "mode": "replace",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"cuescore-apps-backup\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"  \",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}],\"matchSeasons\":[]}",
+   "reloaded": false,
+   "events": [
+    {
+     "type": "alert",
+     "text": "This backup could not be safely converted to the current format, so the restore was stopped. The current data has not been changed.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n1 player\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "selectInvalidJson",
+   "mode": "merge",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{not json",
+   "reloaded": false,
+   "events": [
+    {
+     "type": "alert",
+     "text": "Could not read the backup file. The JSON file may be corrupted.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n1 player\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  },
+  {
+   "name": "selectInvalidBackup",
+   "mode": "merge",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "raw": "{\"format\":\"other\",\"appName\":\"CueScore Apps\",\"schemaVersion\":2,\"appVersion\":\"1.4\",\"gameType\":\"rotation\",\"exportedAt\":\"2026-06-01T00:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true}],\"matchSeasons\":[]}",
+   "reloaded": false,
+   "events": [
+    {
+     "type": "alert",
+     "text": "This backup file is not in a format that CueScore Apps can restore.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   },
+   "summary": {
+    "summary": "Created\n2026/06/01 09:00\nRegistered players\n1 player\nMatch history\n1 match\nFile name\nbackup.json",
+    "selectedHidden": false
+   }
+  }
+ ],
+ "delete": [
+  {
+   "name": "records",
+   "button": "suiteDeleteRecords",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "confirm",
+     "text": "Delete all match history (2 matches)?\n\nThey will be removed from history, analysis, rankings and VS totals.\nThis cannot be undone.",
+     "answer": true
+    },
+    {
+     "type": "alert",
+     "text": "Deleted 2 matches from history.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": [
+       {
+        "key": "rotationScoreboard.beforeDelete.1800000000000",
+        "value": "{\"schemaVersion\":\"1.0-RC59\",\"reason\":\"delete-all-match-records\",\"createdAt\":\"2027-01-15T08:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"],\"matchSeasons\":[\"2026\"],\"deletedRecordCount\":2}"
+       }
+      ]
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": [
+     {
+      "key": "rotationScoreboard.beforeDelete.1800000000000",
+      "value": "{\"schemaVersion\":\"1.0-RC59\",\"reason\":\"delete-all-match-records\",\"createdAt\":\"2027-01-15T08:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"],\"matchSeasons\":[\"2026\"],\"deletedRecordCount\":2}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "recordsCancelled",
+   "button": "suiteDeleteRecords",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "confirm",
+     "text": "Delete all match history (2 matches)?\n\nThey will be removed from history, analysis, rankings and VS totals.\nThis cannot be undone.",
+     "answer": false
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   }
+  },
+  {
+   "name": "recordsEmpty",
+   "button": "suiteDeleteRecords",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "alert",
+     "text": "There is no match history to delete.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+      "rotationScoreboard.matchRecords.v1": "[]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   }
+  },
+  {
+   "name": "players",
+   "button": "suiteDeletePlayers",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "confirm",
+     "text": "Delete all players (2)?\n\nPast match history is kept.\nThis cannot be undone.",
+     "answer": true
+    },
+    {
+     "type": "alert",
+     "text": "Deleted 2 players. Past match history is kept.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": [
+       {
+        "key": "rotationScoreboard.beforeDelete.1800000000000",
+        "value": "{\"schemaVersion\":\"1.0-RC59\",\"reason\":\"delete-all-players\",\"createdAt\":\"2027-01-15T08:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"],\"matchSeasons\":[\"2026\"],\"deletedPlayerCount\":2}"
+       }
+      ]
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": [
+     {
+      "key": "rotationScoreboard.beforeDelete.1800000000000",
+      "value": "{\"schemaVersion\":\"1.0-RC59\",\"reason\":\"delete-all-players\",\"createdAt\":\"2027-01-15T08:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"],\"matchSeasons\":[\"2026\"],\"deletedPlayerCount\":2}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "playersEmpty",
+   "button": "suiteDeletePlayers",
+   "current": {
+    "players": [],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "alert",
+     "text": "There are no players to delete.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[]",
+      "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+      "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+      "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+      "backups": []
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   }
+  },
+  {
+   "name": "all",
+   "button": "suiteDeleteAll",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "confirm",
+     "text": "All registered players and match history will be deleted.\nThis cannot be undone.\n\nContinue?",
+     "answer": true
+    },
+    {
+     "type": "confirm",
+     "text": "Final confirmation.\nDo you really want to delete all data?",
+     "answer": true
+    },
+    {
+     "type": "alert",
+     "text": "Deleted all data.",
+     "storage": {
+      "rotationScoreboard.players.v1": "[]",
+      "rotationScoreboard.matchRecords.v1": "[]",
+      "rotationScoreboard.matchCategories.v1": null,
+      "rotationScoreboard.matchSeasons.v1": null,
+      "backups": [
+       {
+        "key": "rotationScoreboard.beforeDelete.1800000000000",
+        "value": "{\"schemaVersion\":\"1.0-RC59\",\"reason\":\"delete-all-local-data\",\"createdAt\":\"2027-01-15T08:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"],\"matchSeasons\":[\"2026\"]}"
+       }
+      ]
+     }
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[]",
+    "rotationScoreboard.matchRecords.v1": "[]",
+    "rotationScoreboard.matchCategories.v1": null,
+    "rotationScoreboard.matchSeasons.v1": null,
+    "backups": [
+     {
+      "key": "rotationScoreboard.beforeDelete.1800000000000",
+      "value": "{\"schemaVersion\":\"1.0-RC59\",\"reason\":\"delete-all-local-data\",\"createdAt\":\"2027-01-15T08:00:00.000Z\",\"players\":[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}],\"matchRecords\":[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\",\"recordSchemaVersion\":1,\"createdByAppVersion\":\"legacy\"}],\"matchCategories\":[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"],\"matchSeasons\":[\"2026\"]}"
+     }
+    ]
+   }
+  },
+  {
+   "name": "allSecondCancelled",
+   "button": "suiteDeleteAll",
+   "current": {
+    "players": [
+     {
+      "id": "p1",
+      "name": "A",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": "",
+      "isPrimary": true
+     },
+     {
+      "id": "p2",
+      "name": "B",
+      "avatar": {
+       "type": "default",
+       "id": "default_silhouette"
+      },
+      "memo": ""
+     }
+    ],
+    "records": [
+     {
+      "id": "r1",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "B",
+        "score": 3
+       },
+       "2": {
+        "name": "A",
+        "score": 1
+       }
+      },
+      "sharedMatchId": "3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d"
+     },
+     {
+      "gameType": "rotation",
+      "endedAt": "2026-05-01T10:00:00.000Z",
+      "result": "win",
+      "winner": 1,
+      "players": {
+       "1": {
+        "name": "A",
+        "score": 3
+       },
+       "2": {
+        "name": "B",
+        "score": 1
+       }
+      },
+      "startedAt": "2026-01-01T00:00:00.000Z"
+     }
+    ],
+    "categories": [
+     {
+      "id": "category_free",
+      "name": "フリー",
+      "locked": true
+     },
+     "Club"
+    ],
+    "seasons": [
+     "2026"
+    ]
+   },
+   "events": [
+    {
+     "type": "confirm",
+     "text": "All registered players and match history will be deleted.\nThis cannot be undone.\n\nContinue?",
+     "answer": true
+    },
+    {
+     "type": "confirm",
+     "text": "Final confirmation.\nDo you really want to delete all data?",
+     "answer": false
+    }
+   ],
+   "storage": {
+    "rotationScoreboard.players.v1": "[{\"id\":\"p1\",\"name\":\"A\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\",\"isPrimary\":true},{\"id\":\"p2\",\"name\":\"B\",\"avatar\":{\"type\":\"default\",\"id\":\"default_silhouette\"},\"memo\":\"\"}]",
+    "rotationScoreboard.matchRecords.v1": "[{\"id\":\"r1\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}}},{\"id\":\"r2\",\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"B\",\"score\":3},\"2\":{\"name\":\"A\",\"score\":1}},\"sharedMatchId\":\"3f2c1b9a-8d7e-4a6b-9c5d-1e2f3a4b5c6d\"},{\"gameType\":\"rotation\",\"endedAt\":\"2026-05-01T10:00:00.000Z\",\"result\":\"win\",\"winner\":1,\"players\":{\"1\":{\"name\":\"A\",\"score\":3},\"2\":{\"name\":\"B\",\"score\":1}},\"startedAt\":\"2026-01-01T00:00:00.000Z\"}]",
+    "rotationScoreboard.matchCategories.v1": "[{\"id\":\"category_free\",\"name\":\"フリー\",\"locked\":true},\"Club\"]",
+    "rotationScoreboard.matchSeasons.v1": "[\"2026\"]",
+    "backups": []
+   }
+  }
+ ]
+}

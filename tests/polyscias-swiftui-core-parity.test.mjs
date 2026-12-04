@@ -34,12 +34,12 @@ test("fixture covers the Free limit, every discipline and every identity path", 
   assert.ok(Object.keys(expected.presetAvatarSources).length >= 55, "every preset avatar");
 });
 
-test("the inline expressions mirrored by the Swift ports are still the shipped ones", () => {
+test("shipped Web expressions and adopted native race presets match their specifications", () => {
   const src = read("index.html");
   assert.ok(src.includes("const raceLabelV2 = goal1V2 === goal2V2 ? `Race to ${goal1V2}` : `Race ${goal1V2}/${goal2V2}`;"), "history race label");
   assert.ok(src.includes(".filter(row => !query || row.player.name.toLocaleLowerCase(CueScoreDomainV1.IDENTITY_LOCALE).includes(query))"), "player search");
   assert.ok(src.includes("const query = (el(\"playerLibrarySearch\")?.value || \"\").trim().toLocaleLowerCase(CueScoreDomainV1.IDENTITY_LOCALE);"), "player search query");
-  /* Race-to sheet presets (openRacePickerV1) mirrored by PolysciasRaceOptions */
+  /* The Web race picker retains its original presets. */
   for (const anchor of [
     "Array.from({length:10},(_,index)=>index+1).map(value=>`<button type=\"button\" data-race-value=\"${value}\">${value}</button>`)",
     "[25,50,75,100,125,150].map(value=>",
@@ -50,8 +50,9 @@ test("the inline expressions mirrored by the Swift ports are still the shipped o
   assert.match(src, /JPA9_SL_TARGETS\s*=\s*Object\.freeze\(\{1:14,2:19,3:25,4:31,5:38,6:46,7:55,8:65,9:75\}\)|JPA9_SL_TARGETS\s*=\s*\{1:14,2:19,3:25,4:31,5:38,6:46,7:55,8:65,9:75\}/);
   const swift = read("ios/PolysciasCore/Sources/PolysciasCore/PolysciasCoreDomain.swift");
   assert.match(swift, /\[1: 14, 2: 19, 3: 25, 4: 31, 5: 38, 6: 46, 7: 55, 8: 65, 9: 75\]/);
-  assert.match(swift, /case \.straightPool: return \[25, 50, 75, 100, 125, 150\]/);
-  assert.match(swift, /case \.rotation: return \[61, 90, 120, 150, 180, 240, 300\]/);
+  // SCORE-PO-REVIEW-20261130-2358 adopted separate native presets for these disciplines.
+  assert.match(swift, /case \.straightPool: return \[30, 60, 90\]/);
+  assert.match(swift, /case \.rotation: return \[61, 120, 180, 300\]/);
   assert.match(swift, /case \.threeCushion: return Array\(7\.\.\.40\)/);
   assert.match(swift, /case \.nineBall, \.tenBall: return Array\(1\.\.\.10\)/);
 });

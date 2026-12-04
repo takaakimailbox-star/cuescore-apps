@@ -122,14 +122,43 @@ final class PolysciasCoreParityTests: XCTestCase {
         }
         XCTAssertEqual(PolysciasAvatar(type: "preset", id: "male_99").source, PolysciasAvatar.defaultSource)
     }
+
+    /// SCORE-PO-REVIEW-20261130-2358 item 8: male_11...14 / female_11...14 are presets next to the unchanged 01...10; 15 is not.
+    func testAddedAvatarPresets() {
+        for category in ["male", "female"] {
+            for number in 11...14 {
+                let id = "\(category)_\(number)"
+                XCTAssertEqual(PolysciasAvatar(type: "preset", id: id).source, "assets/icons/avatar/\(category)/avatar_\(id).png", id)
+                XCTAssertEqual(PolysciasPlayerLibrary.presetSources[id], "assets/icons/avatar/\(category)/avatar_\(id).png", id)
+                XCTAssertEqual(PolysciasPlayerLibrary.normalizeAvatar(.object(["type": .string("preset"), "id": .string(id)])),
+                               .object(["type": .string("preset"), "id": .string(id)]), id)
+            }
+            XCTAssertEqual(PolysciasAvatar(type: "preset", id: "\(category)_15").source, PolysciasAvatar.defaultSource)
+            XCTAssertEqual(PolysciasPlayerLibrary.presetCategories.first { $0.category == category }?.ids,
+                           (1...14).map { "\(category)_" + String(format: "%02d", $0) })
+        }
+        // Existing ids keep their sources and labels.
+        XCTAssertEqual(PolysciasPlayerLibrary.presetSources["male_01"], "assets/icons/avatar/male/avatar_male_01.png")
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabelKeys["female_04"], "p3.9ec6316a")
+        // Labels: female_11 reuses the catalog's ベリーショート; the other seven come in ja / en / zh-Hans.
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabelKeys["female_11"], "p3.9ec6316a")
+        let echo: (String, [String: String]) -> String = { key, _ in key }
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabel("male_11", language: "ja", t: echo), "スキンヘッド")
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabel("male_14", language: "en", t: echo), "White hair, glasses")
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabel("female_13", language: "zh-Hans", t: echo), "侧麻花辫")
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabel("female_12", language: "fr", t: echo), "おだんご")   // other languages: ja
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabel("male_01", language: "en", t: echo), "p3.58dd9da2")
+        XCTAssertEqual(PolysciasPlayerLibrary.presetLabel("male_12", t: echo), "ひとつ結び")
+    }
 }
 
 /// Behaviour that the fixture does not express directly (pure Swift unit tests).
 final class PolysciasCoreUnitTests: XCTestCase {
     func testRaceOptionsPerDiscipline() {
         XCTAssertEqual(PolysciasRaceOptions.options(for: .nineBall, currentValue: 5).map(\.value), (1...10).map(String.init) + ["other"])
-        XCTAssertEqual(PolysciasRaceOptions.options(for: .rotation, currentValue: 120).map(\.value), ["61", "90", "120", "150", "180", "240", "300", "other"])
-        XCTAssertEqual(PolysciasRaceOptions.options(for: .straightPool, currentValue: 50).map(\.value), ["25", "50", "75", "100", "125", "150", "other"])
+        // SCORE-PO-REVIEW-20261130-2358 items 2 / 3: Rotation 61 / 120 / 180 / 300 / other, 14-1 30 / 60 / 90 / other.
+        XCTAssertEqual(PolysciasRaceOptions.options(for: .rotation, currentValue: 61).map(\.value), ["61", "120", "180", "300", "other"])
+        XCTAssertEqual(PolysciasRaceOptions.options(for: .straightPool, currentValue: 30).map(\.value), ["30", "60", "90", "other"])
         XCTAssertEqual(PolysciasRaceOptions.options(for: .threeCushion, currentValue: 25).count, 35)
         let jpa = PolysciasRaceOptions.options(for: .jpa9, currentValue: 38)
         XCTAssertEqual(jpa.map(\.label), (1...9).map { "SL \($0)" })
@@ -138,9 +167,36 @@ final class PolysciasCoreUnitTests: XCTestCase {
 
     func testRaceOptionsInjectCustomValueInOrder() {
         XCTAssertEqual(PolysciasRaceOptions.options(for: .nineBall, currentValue: 13).map(\.value), (1...10).map(String.init) + ["13", "other"])
-        XCTAssertEqual(PolysciasRaceOptions.options(for: .rotation, currentValue: 100).map(\.value), ["61", "90", "100", "120", "150", "180", "240", "300", "other"])
-        XCTAssertEqual(PolysciasRaceOptions.options(for: .straightPool, currentValue: 10).map(\.value), ["10", "25", "50", "75", "100", "125", "150", "other"])
+        XCTAssertEqual(PolysciasRaceOptions.options(for: .rotation, currentValue: 100).map(\.value), ["61", "100", "120", "180", "300", "other"])
+        XCTAssertEqual(PolysciasRaceOptions.options(for: .rotation, currentValue: 90).map(\.value), ["61", "90", "120", "180", "300", "other"])   // an old preset stays selectable as the current value
+        XCTAssertEqual(PolysciasRaceOptions.options(for: .straightPool, currentValue: 10).map(\.value), ["10", "30", "60", "90", "other"])
+        XCTAssertEqual(PolysciasRaceOptions.options(for: .straightPool, currentValue: 50).map(\.value), ["30", "50", "60", "90", "other"])
         XCTAssertEqual(PolysciasRaceOptions.options(for: .nineBall, currentValue: 0).map(\.value), (1...10).map(String.init) + ["other"])
+    }
+
+    /// SCORE-PO-REVIEW-20261130-2358 item 1: first values (smallest preset) and the kept Race to per discipline / slot.
+    func testRaceMemoryFirstValuesAndStorage() {
+        XCTAssertEqual(PolysciasRaceMemory.initialValue("rotation"), 61)
+        XCTAssertEqual(PolysciasRaceMemory.initialValue("straightPool"), 30)
+        XCTAssertEqual(PolysciasRaceMemory.initialValue("9ball"), 1)
+        XCTAssertEqual(PolysciasRaceMemory.initialValue("10ball"), 1)
+        XCTAssertEqual(PolysciasRaceMemory.initialValue("threeCushion"), 7)
+        XCTAssertEqual(PolysciasRaceMemory.initialValue("jpa9"), 1)
+        XCTAssertNil(PolysciasRaceMemory.initialValue("unknown"))
+        // Round trip, including an "other" value outside the presets.
+        let kept: [String: [String: Int]] = ["rotation": ["1": 120, "2": 250], "straightPool": ["1": 60], "9ball": ["2": 13], "threeCushion": ["1": 25, "2": 30]]
+        let text = PolysciasRaceMemory.encode(kept)
+        XCTAssertEqual(PolysciasRaceMemory.decode(text), kept)
+        XCTAssertEqual(PolysciasRaceMemory.encode(["jpa9": ["1": 5], "rotation": ["3": 61]]), "{}")
+        // Invalid entries are ignored, never repaired: out of range, not whole, not a number, unknown discipline / slot, JPA (own key).
+        let messy = #"{"rotation":{"1":0,"2":120.5},"9ball":{"1":101,"2":"5"},"10ball":{"1":7,"3":9},"jpa9":{"1":5},"straightPool":{"1":1000},"threeCushion":{"2":100}}"#
+        XCTAssertEqual(PolysciasRaceMemory.decode(messy), ["10ball": ["1": 7], "straightPool": ["1": 1000], "threeCushion": ["2": 100]])
+        XCTAssertEqual(PolysciasRaceMemory.decode(nil), [:])
+        XCTAssertEqual(PolysciasRaceMemory.decode("not json"), [:])
+        XCTAssertEqual(PolysciasRaceMemory.decode("[]"), [:])
+        XCTAssertTrue(PolysciasRaceMemory.isValid(1000, "rotation"))
+        XCTAssertFalse(PolysciasRaceMemory.isValid(1001, "rotation"))
+        XCTAssertFalse(PolysciasRaceMemory.isValid(101, "threeCushion"))
     }
 
     func testStableSortKeepsInputOrderForTies() {

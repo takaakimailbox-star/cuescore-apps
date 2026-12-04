@@ -1,0 +1,1103 @@
+{
+ "generatedFrom": {
+  "indexSha256": "d220d1cbcabe9a0c760d730aee144f116390a599114dae6b55061ddbd42b87d1",
+  "readInProgressMatchV1Sha256": "d76d3c7a19a91fad3d8ebc7331a2a414c086a30363fb48af0cb0e16ffb2c5c3f",
+  "peekInProgressMatchV1Sha256": "0a5cd59d40ffd7fdb526b70105774c52c54063a901b75d8459118bcb39205f91",
+  "key": "cueScore.inProgressMatch.v1"
+ },
+ "note": "Expected results of the shipped Build 99 reader. removedByWeb records the Web side effect; the Swift port never removes.",
+ "cases": [
+  {
+   "name": "absent",
+   "raw": null,
+   "read": {
+    "accepted": false,
+    "removedByWeb": false,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "empty string",
+   "raw": "",
+   "read": {
+    "accepted": false,
+    "removedByWeb": false,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "valid with wrapper (Gate B form)",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "valid legacy (no wrapper fields)",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-18T01:02:03.000Z\",\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-18T01:02:03.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline rotation",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"rotation\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "rotation",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline nineBall",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline tenBall",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"tenBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "tenBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline straightPool",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"straightPool\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "straightPool",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline jpa9Ball",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"jpa9Ball\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "jpa9Ball",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline threeCushion",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"threeCushion\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "threeCushion",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "discipline unknown",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"snooker\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "discipline missing",
+   "raw": "{\"schemaVersion\":1,\"state\":{\"currentGameSessionIdV104\":\"s-1\"}}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "discipline as number",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":1,\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema string 1",
+   "raw": "{\"schemaVersion\":\"1\",\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema string padded",
+   "raw": "{\"schemaVersion\":\" 1 \\n\",\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema string 1.0",
+   "raw": "{\"schemaVersion\":\"1.0\",\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema string 0x1",
+   "raw": "{\"schemaVersion\":\"0x1\",\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema string 1e0",
+   "raw": "{\"schemaVersion\":\"1e0\",\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema true",
+   "raw": "{\"schemaVersion\":true,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema [1]",
+   "raw": "{\"schemaVersion\":[1],\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema [\"1\"]",
+   "raw": "{\"schemaVersion\":[\"1\"],\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "schema 2",
+   "raw": "{\"schemaVersion\":2,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema 0",
+   "raw": "{\"schemaVersion\":0,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema null",
+   "raw": "{\"schemaVersion\":null,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema missing",
+   "raw": "{\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}}}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema []",
+   "raw": "{\"schemaVersion\":[],\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema abc",
+   "raw": "{\"schemaVersion\":\"abc\",\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema false",
+   "raw": "{\"schemaVersion\":false,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema object",
+   "raw": "{\"schemaVersion\":{\"v\":1},\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "schema 1.5",
+   "raw": "{\"schemaVersion\":1.5,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "state missing",
+   "raw": "{\"schemaVersion\":1}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "state null",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":null,\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "state array",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":[1,2],\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "state string",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":\"x\",\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "session empty string",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "session 0",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":0,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "session number 7",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":7,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "7",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session true",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":true,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": null,
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session object",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":{\"a\":1},\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": null,
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session null",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":null,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "session number literal 100000000000000000000",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":100000000000000000000,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "100000000000000000000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 99999999999999999999",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":99999999999999999999,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "100000000000000000000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 9223372036854775807",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":9223372036854775807,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "9223372036854776000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 9223372036854775808",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":9223372036854775808,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "9223372036854776000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 18446744073709551615",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":18446744073709551615,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "18446744073709552000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 18446744073709551616",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":18446744073709551616,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "18446744073709552000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 9007199254740993",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":9007199254740993,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "9007199254740992",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 9007199254740992",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":9007199254740992,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "9007199254740992",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 1e20",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":1e20,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "100000000000000000000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 1e21",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":1e21,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "1e+21",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 123456789012345678901",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":123456789012345678901,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "123456789012345680000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 12345678901234567890123",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":12345678901234567890123,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "1.2345678901234568e+22",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 1.5",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":1.5,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "1.5",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 0.1",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":0.1,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "0.1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 123.456",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":123.456,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "123.456",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 0.000001",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":0.000001,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "0.000001",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 1e-7",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":1e-7,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "1e-7",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 2.5e-7",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":2.5e-7,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "2.5e-7",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal -5",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":-5,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "-5",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal -100000000000000000000",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":-100000000000000000000,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "-100000000000000000000",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 1e300",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":1e300,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "1e+300",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "session number literal 5e-324",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"state\":{\"currentGameSessionIdV104\":5e-324,\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "5e-324",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "gameEnded true",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":true,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "gameEnded 1",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":1,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "gameEnded string",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":\"no\",\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "gameEnded 0",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":0,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "gameEnded empty string",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":\"\",\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": "2026-11-19T09:30:00.000Z"
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "record saved true",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":true,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "record saved []",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":[],\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "savedAt missing",
+   "raw": "{\"schemaVersion\":1,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}}}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "savedAt number",
+   "raw": "{\"schemaVersion\":1,\"savedAt\":1763544600000,\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"nineBall\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": true,
+    "removedByWeb": false,
+    "discipline": "nineBall",
+    "sessionId": "s-1",
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": true
+   }
+  },
+  {
+   "name": "damaged json",
+   "raw": "{",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "json null",
+   "raw": "null",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "json number",
+   "raw": "1",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "json string",
+   "raw": "\"x\"",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "json array",
+   "raw": "[1]",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "whitespace only",
+   "raw": "   ",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  },
+  {
+   "name": "unknown schema 2 with valid state",
+   "raw": "{\"schemaVersion\":2,\"savedAt\":\"2026-11-19T09:30:00.000Z\",\"revision\":8,\"writerId\":\"w1\",\"sessionId\":\"s-1\",\"eventCount\":8,\"state\":{\"currentGameSessionIdV104\":\"s-1\",\"activeGameTypeV1\":\"rotation\",\"gameEnded\":false,\"currentGameRecordSaved\":false,\"scores\":{\"1\":3,\"2\":3}},\"undoHistory\":[]}",
+   "read": {
+    "accepted": false,
+    "removedByWeb": true,
+    "discipline": null,
+    "sessionId": null,
+    "savedAt": null
+   },
+   "peek": {
+    "accepted": false
+   }
+  }
+ ]
+}

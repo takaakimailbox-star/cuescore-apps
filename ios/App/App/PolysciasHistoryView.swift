@@ -12,9 +12,26 @@ struct PolysciasHistoryView: View {
     let onOpen: (String) -> Void
     let onReceive: () -> Void
     let onProLimit: () -> Void
+    /// The list position kept by the flow (restored after a match detail / the Pro screen, as the public global history).
+    var savedOffset: CGFloat = 0
+    var onScroll: (CGFloat) -> Void = { _ in }
+    /// Gate4 Review07: the rows already shown by Load More, kept by the flow while this list is not rendered (a match detail, the Pro screen,
+    /// the receiver) and given back when it is shown again, so the restored position still has its rows (R6: Back from the 500th row came
+    /// back with 100 rows). As the public `recordsRenderLimitV154`, a count is used only for the same list (filter + record count).
+    var savedRenderLimit: (key: String, limit: Int)? = nil
+    var onRenderLimit: (String, Int) -> Void = { _, _ in }
 
-    @State private var renderLimit = 100
+    private struct ShownLimit: Equatable { var key: String; var limit: Int }
+    @State private var shownLimit: ShownLimit? = nil
     private static let batch = 100
+    /// Gate4 Review08: the 10 pt gap between rows, carried by each row (below its card) instead of the lazy stack's spacing.
+    private static let rowGap: CGFloat = 10
+
+    private func limit(for key: String) -> Int {
+        if let shown = shownLimit, shown.key == key { return shown.limit }
+        if let saved = savedRenderLimit, saved.key == key { return saved.limit }
+        return Self.batch
+    }
 
     private var visibleRecords: [PolysciasRecordSummary] {
         let eligible = PolysciasRecordPolicy.eligibleRecords(records, isPro: payload.isPro)
@@ -23,6 +40,10 @@ struct PolysciasHistoryView: View {
 
     var body: some View {
         let list = visibleRecords
+        let listKey = "\(payload.selectedDiscipline)|\(list.count)"
+        let renderLimit = limit(for: listKey)
+        let showsMore = !list.isEmpty && list.count > renderLimit
+        let endsWithRow = !list.isEmpty && !showsMore && !(payload.hiddenPastCount > 0 && payload.labels.hiddenPastTitle != nil)
         VStack(spacing: 0) {
             header
             disciplineChips
@@ -37,8 +58,11 @@ struct PolysciasHistoryView: View {
             }
             .padding(.horizontal, 17)
             .padding(.top, 12)
-            ScrollView {
-                LazyVStack(spacing: 10) {
+            PolysciasRestorableScroll(key: payload.selectedDiscipline, saved: savedOffset, onScroll: onScroll) {
+                // Gate4 Review08: no stack spacing; every row is one 72 pt item (62 pt card + its 10 pt gap below). A list re-created at a
+                // restored deep offset (Back from a detail) estimates the rows above it, and with stack spacing that estimate was one gap
+                // taller than the measured list (R7: content 36,036 vs 36,026 pt, same offset, the 500th row 10 pt lower). Same look as before.
+                LazyVStack(spacing: 0) {
                     if list.isEmpty {
                         Text(records.isEmpty || PolysciasRecordPolicy.eligibleRecords(records, isPro: payload.isPro).isEmpty
                              ? "\(payload.labels.emptyLine1)\n\(payload.labels.emptyLine2)"
@@ -53,10 +77,13 @@ struct PolysciasHistoryView: View {
                     } else {
                         ForEach(Array(list.prefix(renderLimit).enumerated()), id: \.offset) { _, record in
                             card(record)
+                                .padding(.bottom, Self.rowGap)
                         }
                         if list.count > renderLimit {
                             Button {
-                                renderLimit += Self.batch
+                                let next = renderLimit + Self.batch
+                                shownLimit = ShownLimit(key: listKey, limit: next)
+                                onRenderLimit(listKey, next)
                             } label: {
                                 Text(polysciasFill(payload.labels.loadMoreTemplate, String(min(Self.batch, list.count - renderLimit))))
                                     .font(.system(size: 14, weight: .bold))
@@ -71,11 +98,12 @@ struct PolysciasHistoryView: View {
                     }
                     if payload.hiddenPastCount > 0, let title = payload.labels.hiddenPastTitle {
                         hiddenPastNotice(title: title)
+                            .padding(.top, list.isEmpty || showsMore ? Self.rowGap : 0)   // after a row, its own gap is above
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
-                .padding(.bottom, 24)
+                .padding(.bottom, endsWithRow ? 24 - Self.rowGap : 24)   // the last row's gap + 14 = the same 24 pt below it
                 .frame(maxWidth: 520)
                 .frame(maxWidth: .infinity)
             }
@@ -83,7 +111,7 @@ struct PolysciasHistoryView: View {
             PolysciasTabBar(labels: tabLabels, selected: "history", onTab: onTab)
         }
         .background(PolysciasTheme.background.ignoresSafeArea())
-        .onChange(of: payload.selectedDiscipline) { _ in renderLimit = Self.batch }
+        .onChange(of: payload.selectedDiscipline) { _ in shownLimit = nil }
         .accessibilityIdentifier("polyscias.history")
     }
 

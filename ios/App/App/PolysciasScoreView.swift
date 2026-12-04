@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Dedicated SwiftUI score screen for the rack disciplines and 3 Cushion main board, plus the
 /// break-result sheet. All scoring stays in the existing engine: every tap is sent to the same
@@ -10,6 +11,11 @@ struct PolysciasScoreView: View {
     let onBall: (Int) -> Void
     let onAction: (String) -> Void
     let onBreak: (String, Int?) -> Void
+    /// Shot clock dock (public shotclock-v1: appended to the bottom of `.pro-log-wrap`; the log keeps the rest of the card). nil while OFF.
+    var shotClock: PolysciasShotClockModel? = nil
+    /// SCORE-PO-REVIEW-20261130-2358 item 6: where the next pocketed ball goes (nil: no dot - 3 Cushion, after the game, balls locked).
+    var nextInput: PolysciasNextInput? = nil
+    @State private var logWidth: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 0) {
@@ -17,12 +23,18 @@ struct PolysciasScoreView: View {
             scoreboard
                 .padding(.horizontal, 12)
                 .padding(.top, 6)
-            if let status = payload.status {
-                statusRow(status).padding(.horizontal, 12).padding(.top, 8)
+            if let board = payload.threeCushion {
+                threeCushionBoard(board)
+                    .padding(.horizontal, 12)
+                    .padding(.top, 8)
+            } else {
+                if let status = payload.status {
+                    statusRow(status).padding(.horizontal, 12).padding(.top, 8)
+                }
+                logView
+                    .padding(.horizontal, 12)
+                    .padding(.top, 8)
             }
-            logView
-                .padding(.horizontal, 12)
-                .padding(.top, 8)
             dock
         }
         .background(PolysciasTheme.background.ignoresSafeArea())
@@ -37,6 +49,25 @@ struct PolysciasScoreView: View {
     }
 
     private func color(_ number: Int) -> String? { payload.ballColors[String(number)] }
+
+    /// Gate4 Review06: the public discipline accent (index.html GAME_DISCIPLINE_VISUALS_V1, set as --cue-discipline-accent on
+    /// .pro-game-screen and .break-result-overlay-v61; Rotation is also the fallback). The active player panel and the selected break
+    /// player use it for the border and a 5 % mix with white for the background (color-mix in srgb); the turn and break arrows use it as
+    /// their colour. Sizes, widths, text colours and every control are unchanged.
+    private var accentRGB: (Double, Double, Double) {
+        switch payload.discipline {
+        case "9ball", "jpa9": return (0xF4, 0xB4, 0x00)
+        case "10ball": return (0x00, 0x57, 0xB8)
+        case "straightPool": return (0x0A, 0x7D, 0x2C)
+        case "threeCushion": return (0x6F, 0x6F, 0x6F)
+        default: return (0x9A, 0x3F, 0x0A)   // rotation
+        }
+    }
+    private var accent: Color { let c = accentRGB; return Color(red: c.0 / 255, green: c.1 / 255, blue: c.2 / 255) }
+    private var accentTint: Color {
+        let c = accentRGB
+        return Color(red: (c.0 * 0.05 + 255 * 0.95) / 255, green: (c.1 * 0.05 + 255 * 0.95) / 255, blue: (c.2 * 0.05 + 255 * 0.95) / 255)
+    }
 
     // MARK: Header
 
@@ -83,7 +114,7 @@ struct PolysciasScoreView: View {
         .overlay {
             Image(systemName: payload.turnArrowToward == 2 ? "arrow.right" : "arrow.left")
                 .font(.system(size: 13, weight: .heavy))
-                .foregroundColor(Color(red: 214 / 255, green: 160 / 255, blue: 0))
+                .foregroundColor(accent)
                 .frame(width: 28, height: 28)
                 .background(Color.white)
                 .clipShape(Circle())
@@ -116,11 +147,11 @@ struct PolysciasScoreView: View {
         .padding(.vertical, 10)
         .padding(.horizontal, 8)
         .frame(maxWidth: .infinity, minHeight: 112)
-        .background(player.active ? Color(red: 255 / 255, green: 250 / 255, blue: 234 / 255) : Color.white)
+        .background(player.active ? accentTint : Color.white)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(player.active ? PolysciasTheme.gold : PolysciasTheme.cardLine, lineWidth: player.active ? 2 : 1)
+                .stroke(player.active ? accent : PolysciasTheme.cardLine, lineWidth: player.active ? 2 : 1)
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(player.name), \(player.score), \(player.goalLabel) \(player.goal)")
@@ -151,21 +182,52 @@ struct PolysciasScoreView: View {
 
     // MARK: Log
 
-    private var logView: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    ForEach(Array(payload.log.enumerated()), id: \.offset) { index, row in
-                        if index == 0 || payload.log[index - 1].rack != row.rack {
-                            rackDivider(row.rack)
-                        }
-                        logRow(row).id(index)
-                    }
-                }
-                .padding(.vertical, 4)
+    /// SCORE-PO-REVIEW-20261130-2358 items 4 / 6: the engine's rows in the shared pocket history style (PolysciasPocketHistoryRows), plus,
+    /// while a ball can be entered, the next-input dot on the current player's side of the current inning - after that side's last item, or
+    /// alone in a new row when the next ball starts one. The dot is display only: the payload, record, score and history are unchanged.
+    private var pocketRows: [PolysciasPocketRow] {
+        var rows = payload.log.map { row in
+            PolysciasPocketRow(rack: row.rack, label: row.label, p1: row.p1.map(Self.pocketItem), p2: row.p2.map(Self.pocketItem), active: row.active)
+        }
+        if let next = nextInput {
+            if next.newRow || rows.isEmpty {
+                rows.append(PolysciasPocketRow(rack: next.rack, label: next.label, p1: next.side == 1 ? [.nextInput] : [], p2: next.side == 2 ? [.nextInput] : [], active: false))
+            } else if next.side == 2 {
+                rows[rows.count - 1].p2.append(.nextInput)
+            } else {
+                rows[rows.count - 1].p1.append(.nextInput)
             }
-            .onAppear { proxy.scrollTo(payload.log.count - 1, anchor: .bottom) }
-            .onChange(of: payload.log.count) { count in proxy.scrollTo(count - 1, anchor: .bottom) }
+        }
+        return rows
+    }
+
+    static func pocketItem(_ item: PolysciasScorePayload.LogItem) -> PolysciasPocketItem {
+        switch item.kind {
+        case "ball": return .ball(item.number ?? 1)
+        case "dead": return .dead(item.number ?? 1)
+        default: return .symbol(item.symbol ?? "")
+        }
+    }
+
+    private var logView: some View {
+        let rows = pocketRows
+        return VStack(spacing: 0) {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        PolysciasPocketHistoryRows(rows: rows, ballColors: payload.ballColors, width: logWidth)
+                    }
+                    .padding(.vertical, 4)
+                }
+                .background(GeometryReader { geo in Color.clear.preference(key: PolysciasPocketWidthKey.self, value: geo.size.width) })
+                .onPreferenceChange(PolysciasPocketWidthKey.self) { logWidth = $0 }
+                .onAppear { proxy.scrollTo(rows.count - 1, anchor: .bottom) }
+                .onChange(of: rows.count) { count in proxy.scrollTo(count - 1, anchor: .bottom) }
+                // A wrapped last row (or the dot moving to a new line) keeps the latest input in view.
+                .onChange(of: rows.last) { _ in proxy.scrollTo(rows.count - 1, anchor: .bottom) }
+            }
+            .frame(maxHeight: .infinity)
+            if let clock = shotClock { PolysciasShotClockDock(model: clock) }
         }
         .frame(maxHeight: .infinity)
         .background(Color.white)
@@ -174,60 +236,62 @@ struct PolysciasScoreView: View {
         .accessibilityIdentifier("polyscias.score.log")
     }
 
-    private func rackDivider(_ rack: Int) -> some View {
-        HStack(spacing: 8) {
-            Rectangle().fill(PolysciasTheme.line).frame(height: 1)
-            Text("\(rack)").font(.system(size: 10, weight: .heavy)).foregroundColor(PolysciasTheme.muted)
-            Rectangle().fill(PolysciasTheme.line).frame(height: 1)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 4)
-        .accessibilityLabel("Rack \(rack)")
-    }
+    // MARK: 3 Cushion board
 
-    private func logRow(_ row: PolysciasScorePayload.LogRow) -> some View {
-        HStack(spacing: 6) {
-            logCell(row.p1).frame(maxWidth: .infinity, alignment: .trailing)
-            Text(row.label)
-                .font(.system(size: 10, weight: .heavy))
-                .foregroundColor(PolysciasTheme.muted)
-                .frame(minWidth: 28)
-            logCell(row.p2).frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 3)
-        .background(row.active ? Color(red: 250 / 255, green: 250 / 255, blue: 246 / 255) : Color.clear)
-    }
-
-    private func logCell(_ items: [PolysciasScorePayload.LogItem]) -> some View {
-        HStack(spacing: 3) {
-            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                switch item.kind {
-                case "ball", "dead":
-                    PolysciasBallView(number: item.number ?? 1, diameter: 22, colorHex: color(item.number ?? 1), dead: item.kind == "dead")
-                default:
-                    symbol(item.symbol ?? "")
-                }
+    /// The public 3 Cushion board: the run in play above the innings table (name | INN | name), the current inning circled.
+    private func threeCushionBoard(_ board: PolysciasScorePayload.ThreeCushionBoard) -> some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 0) {
+                Text(board.runLabel)
+                    .font(.system(size: 11, weight: .heavy))
+                    .foregroundColor(PolysciasTheme.ink)
+                Text(board.runValue)
+                    .font(.system(size: 26, weight: .heavy, design: .rounded))
+                    .foregroundColor(PolysciasTheme.ink)
+                    .monospacedDigit()
             }
+            .padding(.top, 6)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("polyscias.score.threeCushion.run")
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        threeCushionRow(board.head.first ?? "", board.head.count > 1 ? board.head[1] : "", board.head.last ?? "", current: false, header: true)
+                        ForEach(Array(board.rows.enumerated()), id: \.offset) { index, row in
+                            threeCushionRow(row.p1, row.inning, row.p2, current: row.current, header: false).id(index)
+                        }
+                    }
+                    .padding(.horizontal, 18)
+                }
+                .onAppear { proxy.scrollTo(board.rows.count - 1, anchor: .bottom) }
+                .onChange(of: board.rows.count) { count in proxy.scrollTo(count - 1, anchor: .bottom) }
+            }
+            .frame(maxHeight: .infinity)
+            if let clock = shotClock { PolysciasShotClockDock(model: clock) }
         }
-        .frame(minHeight: 24)
+        .frame(maxHeight: .infinity)
+        .background(Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(PolysciasTheme.cardLine, lineWidth: 1))
+        .accessibilityIdentifier("polyscias.score.threeCushion")
     }
 
-    @ViewBuilder
-    private func symbol(_ value: String) -> some View {
-        if value == "/" {
-            Text("/").font(.system(size: 14, weight: .bold)).foregroundColor(PolysciasTheme.muted).accessibilityHidden(true)
-        } else {
-            let isSafety = value == "S"
-            let isBreak = value == "B"
-            Text(isSafety ? "s" : value)
-                .font(.system(size: value.count > 1 ? 10 : 12, weight: .heavy))
-                .foregroundColor(isSafety || isBreak ? PolysciasTheme.ink : Color(red: 200 / 255, green: 40 / 255, blue: 40 / 255))
-                .padding(.horizontal, value.count > 1 ? 5 : 0)
-                .frame(minWidth: 20, minHeight: 20)
-                .background(isSafety ? PolysciasTheme.softFill : isBreak ? Color(red: 255 / 255, green: 244 / 255, blue: 214 / 255) : Color(red: 253 / 255, green: 234 / 255, blue: 234 / 255))
-                .clipShape(Capsule())
+    private func threeCushionRow(_ p1: String, _ inning: String, _ p2: String, current: Bool, header: Bool) -> some View {
+        HStack(spacing: 0) {
+            Text(p1).frame(maxWidth: .infinity)
+            Text(inning)
+                .font(.system(size: header ? 13 : 15, weight: header ? .bold : .medium))
+                .frame(width: 34, height: 34)
+                .overlay(Circle().stroke(current ? PolysciasTheme.ink : Color.clear, lineWidth: 2))
+                .frame(width: 54)
+            Text(p2).frame(maxWidth: .infinity)
         }
+        .font(.system(size: header ? 13 : 15, weight: header ? .bold : .regular))
+        .foregroundColor(PolysciasTheme.ink)
+        .lineLimit(1)
+        .frame(minHeight: 43)
+        .overlay(Rectangle().fill(PolysciasTheme.line).frame(height: 1), alignment: .bottom)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Dock
@@ -255,14 +319,23 @@ struct PolysciasScoreView: View {
                 ForEach(payload.actions) { action in
                     Button { onAction(action.id) } label: {
                         VStack(spacing: 4) {
-                            Image(systemName: icon(action.id))
-                                .font(.system(size: 18, weight: .semibold))
-                                .accessibilityHidden(true)
+                            if let strong = action.strong, !strong.isEmpty {
+                                Text(strong)
+                                    .font(.system(size: 22, weight: .heavy))
+                                    .lineLimit(1)
+                                    .accessibilityHidden(true)
+                            } else {
+                                Image(systemName: icon(action.id))
+                                    .font(.system(size: 18, weight: .semibold))
+                                    .accessibilityHidden(true)
+                            }
                             Text(action.label)
-                                .font(.system(size: 11, weight: .heavy))
-                                .lineLimit(1)
+                                .font(.system(size: action.strong?.isEmpty == false ? 9 : 11, weight: .heavy))
+                                .lineLimit(action.strong?.isEmpty == false ? 2 : 1)
+                                .multilineTextAlignment(.center)
                                 .minimumScaleFactor(0.7)
                         }
+                        .padding(.horizontal, 4)
                         .foregroundColor(action.id == "proFoulBtn" ? Color(red: 200 / 255, green: 40 / 255, blue: 40 / 255) : PolysciasTheme.ink)
                         .frame(maxWidth: .infinity, minHeight: 58)
                         .background(Color.white)
@@ -418,10 +491,10 @@ struct PolysciasScoreView: View {
                             .minimumScaleFactor(0.75)
                     }
                     .frame(maxWidth: .infinity, minHeight: 46)
-                    .background(player.selected ? Color(red: 255 / 255, green: 250 / 255, blue: 234 / 255) : Color.white)
+                    .background(player.selected ? accentTint : Color.white)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(player.selected ? PolysciasTheme.gold : PolysciasTheme.cardLine, lineWidth: player.selected ? 2 : 1))
+                        .stroke(player.selected ? accent : PolysciasTheme.cardLine, lineWidth: player.selected ? 2 : 1))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(PolysciasPressStyle())
@@ -433,12 +506,211 @@ struct PolysciasScoreView: View {
         .overlay {
             Image(systemName: prompt.breaker == 2 ? "arrow.right" : "arrow.left")
                 .font(.system(size: 12, weight: .heavy))
-                .foregroundColor(Color(red: 214 / 255, green: 160 / 255, blue: 0))
+                .foregroundColor(accent)
                 .frame(width: 26, height: 26)
                 .background(Color.white)
                 .clipShape(Circle())
                 .overlay(Circle().stroke(PolysciasTheme.cardLine, lineWidth: 1))
                 .accessibilityHidden(true)
         }
+    }
+}
+
+// MARK: - Pocket history (SCORE-PO-REVIEW-20261130-2358 items 4-6)
+
+/// One item of a pocket history column: a pocketed or dead ball, a symbol (B, /, s, F, "2 Fouls", ...) or the next-input dot.
+enum PolysciasPocketItem: Equatable { case ball(Int), dead(Int), symbol(String), nextInput }
+
+/// One inning row: left player | inning | right player.
+struct PolysciasPocketRow: Equatable {
+    var rack: Int
+    var label: String
+    var p1: [PolysciasPocketItem]
+    var p2: [PolysciasPocketItem]
+    var active: Bool
+}
+
+/// Where the next pocketed ball will be written (display only; never part of the record, score or history data).
+struct PolysciasNextInput: Equatable {
+    var newRow: Bool
+    var side: Int
+    var rack: Int
+    var label: String
+}
+
+struct PolysciasPocketWidthKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// The pocket history rows in the game screen's style, shared by the score board and the match detail: the rack number centred between two
+/// lines; each row left player | inning | right player; both columns start at their own left edge and run in recorded order (B, balls, /,
+/// ...); a long column wraps onto further lines that also start at the left edge (the line breaks use the items' fixed widths, iOS 15).
+struct PolysciasPocketHistoryRows: View {
+    let rows: [PolysciasPocketRow]
+    let ballColors: [String: String]
+    /// The rows' full width (the card's inner width); 0 until it is measured (then each column stays on one line).
+    let width: CGFloat
+    var rackAccessibility: (Int) -> String = { "Rack \($0)" }
+
+    static let ballDiameter: CGFloat = 22
+    static let itemSpacing: CGFloat = 3
+    static let lineSpacing: CGFloat = 3
+    static let rowPadding: CGFloat = 10
+    static let columnSpacing: CGFloat = 6
+    static let labelWidth: CGFloat = 28
+    /// The next-input dot takes a whole ball slot (22 pt, the 8 pt circle centred in it), so it wraps exactly where the next ball will and
+    /// its centre is that ball's centre (a 10 pt slot stayed on a line that the next 22 pt ball would leave: 5 balls in 135 pt).
+    static let dotSlot: CGFloat = ballDiameter
+
+    var body: some View {
+        let column = Self.columnWidth(width)
+        ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+            if index == 0 || rows[index - 1].rack != row.rack {
+                divider(row.rack)
+            }
+            rowView(row, column: column).id(index)
+        }
+    }
+
+    /// Each column's width: (rows width - 2 x 10 row padding - 2 x 6 spacing - 28 inning) / 2, 1 pt narrower for rounding.
+    static func columnWidth(_ width: CGFloat) -> CGFloat {
+        guard width > 0 else { return .infinity }
+        return max(ballDiameter, floor((width - 2 * rowPadding - 2 * columnSpacing - labelWidth) / 2) - 1)
+    }
+
+    /// The items of one column split into lines no wider than `maxWidth` (an item wider than a line gets a line of its own).
+    static func lines(_ items: [PolysciasPocketItem], maxWidth: CGFloat) -> [[PolysciasPocketItem]] {
+        var out: [[PolysciasPocketItem]] = []
+        var line: [PolysciasPocketItem] = []
+        var used: CGFloat = 0
+        for item in items {
+            let w = itemWidth(item)
+            if !line.isEmpty && used + itemSpacing + w > maxWidth { out.append(line); line = []; used = 0 }
+            used = line.isEmpty ? w : used + itemSpacing + w
+            line.append(item)
+        }
+        if !line.isEmpty { out.append(line) }
+        return out
+    }
+
+    static func itemWidth(_ item: PolysciasPocketItem) -> CGFloat {
+        switch item {
+        case .ball, .dead: return ballDiameter
+        case .nextInput: return dotSlot
+        case .symbol(let s):
+            if s == "/" { return textWidth("/", size: 14, weight: .bold) }
+            return max(20, textWidth(s == "S" ? "s" : s, size: s.count > 1 ? 10 : 12, weight: .heavy) + (s.count > 1 ? 10 : 0))
+        }
+    }
+
+    static func textWidth(_ text: String, size: CGFloat, weight: UIFont.Weight) -> CGFloat {
+        ceil((text as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: size, weight: weight)]).width)
+    }
+
+    private func divider(_ rack: Int) -> some View {
+        HStack(spacing: 8) {
+            Rectangle().fill(Color(red: 0.74, green: 0.62, blue: 0.55)).frame(height: 1)
+            Text(verbatim: "Rack \(rack)").font(.system(size: 10, weight: .semibold)).foregroundColor(.secondary)
+            Rectangle().fill(Color(red: 0.74, green: 0.62, blue: 0.55)).frame(height: 1)
+        }
+        .padding(.horizontal, Self.rowPadding)
+        .padding(.vertical, 7)
+        .accessibilityLabel(rackAccessibility(rack))
+    }
+
+    private func rowView(_ row: PolysciasPocketRow, column: CGFloat) -> some View {
+        HStack(alignment: .center, spacing: Self.columnSpacing) {
+            cell(row.p1, column: column).frame(maxWidth: .infinity, alignment: .leading)
+            Text(row.label)
+                .font(.system(size: 13, weight: .semibold).monospacedDigit())
+                .foregroundColor(.secondary)
+                .frame(width: Self.labelWidth)
+            cell(row.p2, column: column).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 5)
+        .background(GeometryReader { geometry in
+            Path { path in
+                let x = geometry.size.width / 2
+                let y = geometry.size.height / 2
+                path.move(to: CGPoint(x: x, y: 0))
+                path.addLine(to: CGPoint(x: x, y: max(0, y - 9)))
+                path.move(to: CGPoint(x: x, y: min(geometry.size.height, y + 9)))
+                path.addLine(to: CGPoint(x: x, y: geometry.size.height))
+            }
+            .stroke(Color.secondary.opacity(0.25), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+            .accessibilityHidden(true)
+        })
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Color.secondary.opacity(0.15)).frame(height: 1)
+        }
+        .padding(.horizontal, Self.rowPadding)
+        .background(row.active ? Color(red: 250 / 255, green: 250 / 255, blue: 246 / 255) : Color.clear)
+    }
+
+    private func cell(_ items: [PolysciasPocketItem], column: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: Self.lineSpacing) {
+            ForEach(Array(Self.lines(items, maxWidth: column).enumerated()), id: \.offset) { _, line in
+                HStack(spacing: Self.itemSpacing) {
+                    ForEach(Array(line.enumerated()), id: \.offset) { _, item in itemView(item) }
+                }
+                .frame(minHeight: 24)
+            }
+        }
+        .frame(minHeight: 24)
+    }
+
+    @ViewBuilder
+    private func itemView(_ item: PolysciasPocketItem) -> some View {
+        switch item {
+        case .ball(let n): PolysciasBallView(number: n, diameter: Self.ballDiameter, colorHex: ballColors[String(n)])
+        case .dead(let n): PolysciasBallView(number: n, diameter: Self.ballDiameter, colorHex: ballColors[String(n)], dead: true)
+        case .symbol(let s): Self.symbolView(s)
+        case .nextInput: PolysciasNextInputDot().frame(width: Self.dotSlot, height: Self.ballDiameter)
+        }
+    }
+
+    /// The game screen's symbols: "/" a muted slash; B / s / F / counts as capsules.
+    @ViewBuilder
+    static func symbolView(_ value: String) -> some View {
+        if value == "/" {
+            Text("/").font(.system(size: 14, weight: .bold)).foregroundColor(PolysciasTheme.muted).accessibilityHidden(true)
+        } else {
+            let isSafety = value == "S"
+            let isBreak = value == "B"
+            Text(isSafety ? "s" : value)
+                .font(.system(size: value.count > 1 ? 10 : 12, weight: .heavy))
+                .foregroundColor(isSafety || isBreak ? PolysciasTheme.ink : Color(red: 200 / 255, green: 40 / 255, blue: 40 / 255))
+                .padding(.horizontal, value.count > 1 ? 5 : 0)
+                .frame(minWidth: 20, minHeight: 20)
+                .background(isSafety ? PolysciasTheme.softFill : isBreak ? Color(red: 255 / 255, green: 244 / 255, blue: 214 / 255) : Color(red: 253 / 255, green: 234 / 255, blue: 234 / 255))
+                .clipShape(Capsule())
+        }
+    }
+}
+
+/// SCORE-PO-REVIEW-20261130-2358 item 6: the small pale blue dot at the next input position. It slowly fades between 35 % and 90 % (one
+/// cycle in 2 s) and never disappears; with Reduce Motion it stays still. Decorative (not data), hidden from VoiceOver.
+struct PolysciasNextInputDot: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    static let color = Color(red: 110 / 255, green: 165 / 255, blue: 235 / 255)
+    static let period = 2.0
+
+    var body: some View {
+        Group {
+            if reduceMotion {
+                dot(0.8)
+            } else {
+                TimelineView(.animation(minimumInterval: 1.0 / 20, paused: false)) { context in
+                    let phase = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: Self.period) / Self.period
+                    dot(0.625 + 0.275 * cos(phase * 2 * .pi))
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func dot(_ opacity: Double) -> some View {
+        Circle().fill(Self.color).frame(width: 8, height: 8).opacity(opacity)
     }
 }

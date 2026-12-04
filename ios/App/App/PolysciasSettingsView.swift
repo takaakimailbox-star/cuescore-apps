@@ -8,6 +8,8 @@ struct PolysciasSettingsView: View {
     let tabLabels: PolysciasHomeSnapshot.Labels
     let onTab: (String) -> Void
     let onAction: (String) -> Void
+    var savedOffset: CGFloat = 0
+    var onScroll: (CGFloat) -> Void = { _ in }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -17,7 +19,7 @@ struct PolysciasSettingsView: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 54)
                 .accessibilityAddTraits(.isHeader)
-            ScrollView {
+            PolysciasRestorableScroll(key: "settings", saved: savedOffset, onScroll: onScroll) {
                 VStack(alignment: .leading, spacing: 0) {
                     sectionTitle(payload.plan.sectionTitle)
                     planCard

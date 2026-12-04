@@ -262,8 +262,8 @@ public struct PolysciasAvatar: Codable, Equatable {
     /// Preset ids follow `PLAYER_AVATAR_PRESETS_V5`: `<category>_<number>`.
     public static func presetSource(_ id: String) -> String? {
         let categories: [String: Set<String>] = [
-            "male": Set((1...10).map { String(format: "%02d", $0) }),
-            "female": Set((1...10).map { String(format: "%02d", $0) }),
+            "male": Set((1...14).map { String(format: "%02d", $0) }),      // SCORE-PO-REVIEW-20261130-2358 item 8: + 11...14
+            "female": Set((1...14).map { String(format: "%02d", $0) }),    // SCORE-PO-REVIEW-20261130-2358 item 8: + 11...14
             "animal": Set((1...10).map { String(format: "%02d", $0) }),
             "flower": Set((1...10).map { String(format: "%02d", $0) }),
             "ball": Set(["cue"] + (1...15).map { String(format: "%02d", $0) })
@@ -538,9 +538,9 @@ public enum PolysciasRaceOptions {
     public static func presetValues(for discipline: PolysciasDisciplineID) -> [Int] {
         switch discipline {
         case .nineBall, .tenBall: return Array(1...10)
-        case .straightPool: return [25, 50, 75, 100, 125, 150]
+        case .straightPool: return [30, 60, 90]                 // SCORE-PO-REVIEW-20261130-2358 item 3 (was 25...150 by 25)
         case .threeCushion: return Array(7...40)
-        case .rotation: return [61, 90, 120, 150, 180, 240, 300]
+        case .rotation: return [61, 120, 180, 300]              // SCORE-PO-REVIEW-20261130-2358 item 2 (was 61/90/120/150/180/240/300)
         case .jpa9: return Array(1...9)
         }
     }
@@ -563,5 +563,56 @@ public enum PolysciasRaceOptions {
         }
         return values.map { PolysciasRaceOption(value: String($0), label: String($0)) }
             + [PolysciasRaceOption(value: "other", label: "other")]
+    }
+}
+
+/// SCORE-PO-REVIEW-20261130-2358 item 1: the setup's Race to per discipline and slot, kept across launches under its own native-only
+/// setting key (like "cueScore.shotClock.v1": not part of the Build99 demo namespace, Backup or match data). A discipline without a kept
+/// value starts at its smallest preset. JPA keeps its existing Skill Level key ("cueScore.jpa9.skillLevels.v1") and starts at SL 1 when
+/// nothing is stored there. Only values the player applied (a preset or a valid "other") are written; a stored value that is not a whole
+/// number in the discipline's range is ignored (never repaired), so an invalid entry falls back to the first value.
+public enum PolysciasRaceMemory {
+    public static let key = "cueScore.raceValues.v1"
+    /// Setup discipline ids (cueScore.selectedDiscipline.v1) whose Race to is kept here.
+    public static let disciplines = ["rotation", "9ball", "10ball", "straightPool", "threeCushion"]
+
+    /// The first value of a discipline (also JPA: SL 1): its smallest preset.
+    public static func initialValue(_ discipline: String) -> Int? {
+        guard let id = PolysciasDisciplineID(rawValue: discipline) else { return nil }
+        return PolysciasRaceOptions.presetValues(for: id).min()
+    }
+
+    /// `applyRaceValueV1`'s accepted range for a value of the discipline (9-Ball / 10-Ball / 3 Cushion 1...100, others 1...1000).
+    public static func limits(_ discipline: String) -> ClosedRange<Double> {
+        ["9ball", "10ball", "threeCushion"].contains(discipline) ? 1...100 : 1...1000
+    }
+
+    public static func isValid(_ value: Double, _ discipline: String) -> Bool {
+        value.isFinite && value.rounded(.towardZero) == value && limits(discipline).contains(value)
+    }
+
+    /// The stored map: discipline -> slot ("1" / "2") -> value. Unknown disciplines / slots and invalid values are dropped.
+    public static func decode(_ text: String?) -> [String: [String: Int]] {
+        guard let text, let data = text.data(using: .utf8), case .object(let root)? = try? JSONDecoder().decode(PolysciasJSONValue.self, from: data) else { return [:] }
+        var out: [String: [String: Int]] = [:]
+        for discipline in disciplines {
+            guard case .object(let slots)? = root[discipline] else { continue }
+            for slot in ["1", "2"] {
+                guard case .number(let value)? = slots[slot], isValid(value, discipline) else { continue }
+                out[discipline, default: [:]][slot] = Int(value)
+            }
+        }
+        return out
+    }
+
+    public static func encode(_ values: [String: [String: Int]]) -> String {
+        var root: [String: PolysciasJSONValue] = [:]
+        for (discipline, slots) in values where disciplines.contains(discipline) {
+            var o: [String: PolysciasJSONValue] = [:]
+            for (slot, value) in slots where ["1", "2"].contains(slot) && isValid(Double(value), discipline) { o[slot] = .number(Double(value)) }
+            if !o.isEmpty { root[discipline] = .object(o) }
+        }
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        return (try? encoder.encode(PolysciasJSONValue.object(root))).map { String(decoding: $0, as: UTF8.self) } ?? "{}"
     }
 }

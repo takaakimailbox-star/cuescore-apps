@@ -25,6 +25,41 @@
 		C5C700112F01000100000001 /* PolysciasMatchSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C700122F01000100000001 /* PolysciasMatchSetupView.swift */; };
 		C5C700132F01000100000001 /* PolysciasScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C700142F01000100000001 /* PolysciasScoreView.swift */; };
 		C5C700152F01000100000001 /* PolysciasCoreDomain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C700162F01000100000001 /* PolysciasCoreDomain.swift */; };
+		C5CA00012F01000100000001 /* PolysciasPoolEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA00022F01000100000001 /* PolysciasPoolEngine.swift */; };
+		C5CA00032F01000100000001 /* PolysciasThreeCushionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA00042F01000100000001 /* PolysciasThreeCushionEngine.swift */; };
+		C5CA00052F01000100000001 /* PolysciasInProgressSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA00062F01000100000001 /* PolysciasInProgressSnapshot.swift */; };
+		C5CA00072F01000100000001 /* PolysciasInProgressArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA00082F01000100000001 /* PolysciasInProgressArchive.swift */; };
+		C5CA00092F01000100000001 /* PolysciasNativeMatchSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA000A2F01000100000001 /* PolysciasNativeMatchSession.swift */; };
+		C5CA000B2F01000100000001 /* PolysciasScorePayloadBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA000C2F01000100000001 /* PolysciasScorePayloadBuilder.swift */; };
+		C5CA000D2F01000100000001 /* PolysciasClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA000E2F01000100000001 /* PolysciasClock.swift */; };
+		C5CA000F2F01000100000001 /* PolysciasNativeGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CA00102F01000100000001 /* PolysciasNativeGameView.swift */; };
+		C5CF00012F01000100000001 /* PolysciasMatchDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CF00022F01000100000001 /* PolysciasMatchDetail.swift */; };
+		C5CF00032F01000100000001 /* PolysciasMatchDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CF00042F01000100000001 /* PolysciasMatchDetailView.swift */; };
+		C5D000012F01000100000001 /* PolysciasPlayerHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000022F01000100000001 /* PolysciasPlayerHub.swift */; };
+		C5D000032F01000100000001 /* PolysciasPlayerHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000042F01000100000001 /* PolysciasPlayerHubView.swift */; };
+		C5D000052F01000100000001 /* PolysciasPlayerJourney.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000062F01000100000001 /* PolysciasPlayerJourney.swift */; };
+		C5D000072F01000100000001 /* PolysciasPlayerJourneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000082F01000100000001 /* PolysciasPlayerJourneyView.swift */; };
+		C5D000092F01000100000001 /* PolysciasProView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D0000A2F01000100000001 /* PolysciasProView.swift */; };
+		C5D000112F01000100000001 /* PolysciasSettingsSuiteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000122F01000100000001 /* PolysciasSettingsSuiteView.swift */; };
+		C5D0000B2F01000100000001 /* PolysciasBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D0000C2F01000100000001 /* PolysciasBackup.swift */; };
+		C5D0000D2F01000100000001 /* PolysciasLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D0000E2F01000100000001 /* PolysciasLanguage.swift */; };
+		C5D000132F01000100000001 /* PolysciasShotClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000142F01000100000001 /* PolysciasShotClock.swift */; };
+		C5D000172F01000100000001 /* PolysciasMatchSharing.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000182F01000100000001 /* PolysciasMatchSharing.swift */; };
+		C5D000192F01000100000001 /* PolysciasMatchSharingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D0001A2F01000100000001 /* PolysciasMatchSharingView.swift */; };
+		C5D000152F01000100000001 /* PolysciasShotClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000162F01000100000001 /* PolysciasShotClockView.swift */; };
+		C5D0000F2F01000100000001 /* PolysciasOfficialDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D000102F01000100000001 /* PolysciasOfficialDocument.swift */; };
+		C5CE00012F01000100000001 /* PolysciasPlayerLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CE00022F01000100000001 /* PolysciasPlayerLibrary.swift */; };
+		C5CE00032F01000100000001 /* PolysciasNativeTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CE00042F01000100000001 /* PolysciasNativeTabs.swift */; };
+		C5CD00012F01000100000001 /* PolysciasMatchRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CD00022F01000100000001 /* PolysciasMatchRecord.swift */; };
+		C5CD00032F01000100000001 /* PolysciasMatchStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CD00042F01000100000001 /* PolysciasMatchStart.swift */; };
+		C5CD00052F01000100000001 /* PolysciasRecordConstantsSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CD00062F01000100000001 /* PolysciasRecordConstantsSource.swift */; };
+		C5CD00072F01000100000001 /* PolysciasNativeFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CD00082F01000100000001 /* PolysciasNativeFlow.swift */; };
+		C5CB00012F01000100000001 /* PolysciasCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = C5CB00022F01000100000001 /* PolysciasCatalog.json */; };
+		C5C900012F01000100000001 /* PolysciasLegacyWebStoreReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C900022F01000100000001 /* PolysciasLegacyWebStoreReader.swift */; };
+		C5C900032F01000100000001 /* PolysciasNativeHostViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C900042F01000100000001 /* PolysciasNativeHostViewController.swift */; };
+		C5C900052F01000100000001 /* PolysciasNativeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C900062F01000100000001 /* PolysciasNativeStore.swift */; };
+		C5C900072F01000100000001 /* PolysciasLegacyMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C900082F01000100000001 /* PolysciasLegacyMigration.swift */; };
+		C5C900092F01000100000001 /* PolysciasLegacyPresenceScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C9000A2F01000100000001 /* PolysciasLegacyPresenceScanner.swift */; };
 		504EC30D1FED79650016851F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30B1FED79650016851F /* Main.storyboard */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
@@ -72,6 +107,41 @@
 		C5C700122F01000100000001 /* PolysciasMatchSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasMatchSetupView.swift; sourceTree = "<group>"; };
 		C5C700142F01000100000001 /* PolysciasScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasScoreView.swift; sourceTree = "<group>"; };
 		C5C700162F01000100000001 /* PolysciasCoreDomain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasCoreDomain.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasCoreDomain.swift; sourceTree = "<group>"; };
+		C5CA00022F01000100000001 /* PolysciasPoolEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasPoolEngine.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasPoolEngine.swift; sourceTree = "<group>"; };
+		C5CA00042F01000100000001 /* PolysciasThreeCushionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasThreeCushionEngine.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasThreeCushionEngine.swift; sourceTree = "<group>"; };
+		C5CA00062F01000100000001 /* PolysciasInProgressSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasInProgressSnapshot.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasInProgressSnapshot.swift; sourceTree = "<group>"; };
+		C5CA00082F01000100000001 /* PolysciasInProgressArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasInProgressArchive.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasInProgressArchive.swift; sourceTree = "<group>"; };
+		C5CA000A2F01000100000001 /* PolysciasNativeMatchSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasNativeMatchSession.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasNativeMatchSession.swift; sourceTree = "<group>"; };
+		C5CA000C2F01000100000001 /* PolysciasScorePayloadBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasScorePayloadBuilder.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasScorePayloadBuilder.swift; sourceTree = "<group>"; };
+		C5CA000E2F01000100000001 /* PolysciasClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasClock.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasClock.swift; sourceTree = "<group>"; };
+		C5CA00102F01000100000001 /* PolysciasNativeGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasNativeGameView.swift; sourceTree = "<group>"; };
+		C5CF00022F01000100000001 /* PolysciasMatchDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasMatchDetail.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasMatchDetail.swift; sourceTree = "<group>"; };
+		C5CF00042F01000100000001 /* PolysciasMatchDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasMatchDetailView.swift; sourceTree = "<group>"; };
+		C5D000022F01000100000001 /* PolysciasPlayerHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasPlayerHub.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasPlayerHub.swift; sourceTree = "<group>"; };
+		C5D000042F01000100000001 /* PolysciasPlayerHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasPlayerHubView.swift; sourceTree = "<group>"; };
+		C5D000062F01000100000001 /* PolysciasPlayerJourney.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasPlayerJourney.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasPlayerJourney.swift; sourceTree = "<group>"; };
+		C5D000082F01000100000001 /* PolysciasPlayerJourneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasPlayerJourneyView.swift; sourceTree = "<group>"; };
+		C5D0000A2F01000100000001 /* PolysciasProView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasProView.swift; sourceTree = "<group>"; };
+		C5D000122F01000100000001 /* PolysciasSettingsSuiteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasSettingsSuiteView.swift; sourceTree = "<group>"; };
+		C5D0000C2F01000100000001 /* PolysciasBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasBackup.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasBackup.swift; sourceTree = "<group>"; };
+		C5D0000E2F01000100000001 /* PolysciasLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasLanguage.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasLanguage.swift; sourceTree = "<group>"; };
+		C5D000142F01000100000001 /* PolysciasShotClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasShotClock.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasShotClock.swift; sourceTree = "<group>"; };
+		C5D000182F01000100000001 /* PolysciasMatchSharing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasMatchSharing.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasMatchSharing.swift; sourceTree = "<group>"; };
+		C5D0001A2F01000100000001 /* PolysciasMatchSharingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasMatchSharingView.swift; sourceTree = "<group>"; };
+		C5D000162F01000100000001 /* PolysciasShotClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasShotClockView.swift; sourceTree = "<group>"; };
+		C5D000102F01000100000001 /* PolysciasOfficialDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasOfficialDocument.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasOfficialDocument.swift; sourceTree = "<group>"; };
+		C5CE00022F01000100000001 /* PolysciasPlayerLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasPlayerLibrary.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasPlayerLibrary.swift; sourceTree = "<group>"; };
+		C5CE00042F01000100000001 /* PolysciasNativeTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasNativeTabs.swift; sourceTree = "<group>"; };
+		C5CD00022F01000100000001 /* PolysciasMatchRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasMatchRecord.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasMatchRecord.swift; sourceTree = "<group>"; };
+		C5CD00042F01000100000001 /* PolysciasMatchStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasMatchStart.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasMatchStart.swift; sourceTree = "<group>"; };
+		C5CD00062F01000100000001 /* PolysciasRecordConstantsSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasRecordConstantsSource.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasRecordConstantsSource.swift; sourceTree = "<group>"; };
+		C5CD00082F01000100000001 /* PolysciasNativeFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasNativeFlow.swift; sourceTree = "<group>"; };
+		C5CB00022F01000100000001 /* PolysciasCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PolysciasCatalog.json; sourceTree = "<group>"; };
+		C5C900022F01000100000001 /* PolysciasLegacyWebStoreReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasLegacyWebStoreReader.swift; sourceTree = "<group>"; };
+		C5C900042F01000100000001 /* PolysciasNativeHostViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasNativeHostViewController.swift; sourceTree = "<group>"; };
+		C5C900062F01000100000001 /* PolysciasNativeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasNativeStore.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasNativeStore.swift; sourceTree = "<group>"; };
+		C5C900082F01000100000001 /* PolysciasLegacyMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasLegacyMigration.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasLegacyMigration.swift; sourceTree = "<group>"; };
+		C5C9000A2F01000100000001 /* PolysciasLegacyPresenceScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PolysciasLegacyPresenceScanner.swift; path = ../../PolysciasCore/Sources/PolysciasCore/PolysciasLegacyPresenceScanner.swift; sourceTree = "<group>"; };
 		C5C700042F01000100000001 /* PolysciasNativeScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolysciasNativeScreenView.swift; sourceTree = "<group>"; };
 		504EC30C1FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		504EC30E1FED79650016851F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -156,6 +226,41 @@
 				C5C700122F01000100000001 /* PolysciasMatchSetupView.swift */,
 				C5C700142F01000100000001 /* PolysciasScoreView.swift */,
 				C5C700162F01000100000001 /* PolysciasCoreDomain.swift */,
+				C5CA00022F01000100000001 /* PolysciasPoolEngine.swift */,
+				C5CA00042F01000100000001 /* PolysciasThreeCushionEngine.swift */,
+				C5CA00062F01000100000001 /* PolysciasInProgressSnapshot.swift */,
+				C5CA00082F01000100000001 /* PolysciasInProgressArchive.swift */,
+				C5CA000A2F01000100000001 /* PolysciasNativeMatchSession.swift */,
+				C5CA000C2F01000100000001 /* PolysciasScorePayloadBuilder.swift */,
+				C5CA000E2F01000100000001 /* PolysciasClock.swift */,
+				C5CA00102F01000100000001 /* PolysciasNativeGameView.swift */,
+				C5CF00022F01000100000001 /* PolysciasMatchDetail.swift */,
+				C5CF00042F01000100000001 /* PolysciasMatchDetailView.swift */,
+				C5D000022F01000100000001 /* PolysciasPlayerHub.swift */,
+				C5D000042F01000100000001 /* PolysciasPlayerHubView.swift */,
+				C5D000062F01000100000001 /* PolysciasPlayerJourney.swift */,
+				C5D000082F01000100000001 /* PolysciasPlayerJourneyView.swift */,
+				C5D0000A2F01000100000001 /* PolysciasProView.swift */,
+				C5D000122F01000100000001 /* PolysciasSettingsSuiteView.swift */,
+				C5D0000C2F01000100000001 /* PolysciasBackup.swift */,
+				C5D0000E2F01000100000001 /* PolysciasLanguage.swift */,
+				C5D000142F01000100000001 /* PolysciasShotClock.swift */,
+				C5D000182F01000100000001 /* PolysciasMatchSharing.swift */,
+				C5D0001A2F01000100000001 /* PolysciasMatchSharingView.swift */,
+				C5D000162F01000100000001 /* PolysciasShotClockView.swift */,
+				C5D000102F01000100000001 /* PolysciasOfficialDocument.swift */,
+				C5CE00022F01000100000001 /* PolysciasPlayerLibrary.swift */,
+				C5CE00042F01000100000001 /* PolysciasNativeTabs.swift */,
+				C5CD00022F01000100000001 /* PolysciasMatchRecord.swift */,
+				C5CD00042F01000100000001 /* PolysciasMatchStart.swift */,
+				C5CD00062F01000100000001 /* PolysciasRecordConstantsSource.swift */,
+				C5CD00082F01000100000001 /* PolysciasNativeFlow.swift */,
+				C5CB00022F01000100000001 /* PolysciasCatalog.json */,
+				C5C900022F01000100000001 /* PolysciasLegacyWebStoreReader.swift */,
+				C5C900042F01000100000001 /* PolysciasNativeHostViewController.swift */,
+				C5C900062F01000100000001 /* PolysciasNativeStore.swift */,
+				C5C900082F01000100000001 /* PolysciasLegacyMigration.swift */,
+				C5C9000A2F01000100000001 /* PolysciasLegacyPresenceScanner.swift */,
 				C5C700042F01000100000001 /* PolysciasNativeScreenView.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
@@ -301,6 +406,7 @@
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
+				C5CB00012F01000100000001 /* PolysciasCatalog.json in Resources */,
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				504EC30D1FED79650016851F /* Main.storyboard in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
@@ -359,6 +465,40 @@
 				C5C700112F01000100000001 /* PolysciasMatchSetupView.swift in Sources */,
 				C5C700132F01000100000001 /* PolysciasScoreView.swift in Sources */,
 				C5C700152F01000100000001 /* PolysciasCoreDomain.swift in Sources */,
+				C5CA00012F01000100000001 /* PolysciasPoolEngine.swift in Sources */,
+				C5CA00032F01000100000001 /* PolysciasThreeCushionEngine.swift in Sources */,
+				C5CA00052F01000100000001 /* PolysciasInProgressSnapshot.swift in Sources */,
+				C5CA00072F01000100000001 /* PolysciasInProgressArchive.swift in Sources */,
+				C5CA00092F01000100000001 /* PolysciasNativeMatchSession.swift in Sources */,
+				C5CA000B2F01000100000001 /* PolysciasScorePayloadBuilder.swift in Sources */,
+				C5CA000D2F01000100000001 /* PolysciasClock.swift in Sources */,
+				C5CA000F2F01000100000001 /* PolysciasNativeGameView.swift in Sources */,
+				C5CF00012F01000100000001 /* PolysciasMatchDetail.swift in Sources */,
+				C5CF00032F01000100000001 /* PolysciasMatchDetailView.swift in Sources */,
+				C5D000012F01000100000001 /* PolysciasPlayerHub.swift in Sources */,
+				C5D000032F01000100000001 /* PolysciasPlayerHubView.swift in Sources */,
+				C5D000052F01000100000001 /* PolysciasPlayerJourney.swift in Sources */,
+				C5D000072F01000100000001 /* PolysciasPlayerJourneyView.swift in Sources */,
+				C5D000092F01000100000001 /* PolysciasProView.swift in Sources */,
+				C5D000112F01000100000001 /* PolysciasSettingsSuiteView.swift in Sources */,
+				C5D0000B2F01000100000001 /* PolysciasBackup.swift in Sources */,
+				C5D0000D2F01000100000001 /* PolysciasLanguage.swift in Sources */,
+				C5D000132F01000100000001 /* PolysciasShotClock.swift in Sources */,
+				C5D000172F01000100000001 /* PolysciasMatchSharing.swift in Sources */,
+				C5D000192F01000100000001 /* PolysciasMatchSharingView.swift in Sources */,
+				C5D000152F01000100000001 /* PolysciasShotClockView.swift in Sources */,
+				C5D0000F2F01000100000001 /* PolysciasOfficialDocument.swift in Sources */,
+				C5CE00012F01000100000001 /* PolysciasPlayerLibrary.swift in Sources */,
+				C5CE00032F01000100000001 /* PolysciasNativeTabs.swift in Sources */,
+				C5CD00012F01000100000001 /* PolysciasMatchRecord.swift in Sources */,
+				C5CD00032F01000100000001 /* PolysciasMatchStart.swift in Sources */,
+				C5CD00052F01000100000001 /* PolysciasRecordConstantsSource.swift in Sources */,
+				C5CD00072F01000100000001 /* PolysciasNativeFlow.swift in Sources */,
+				C5C900012F01000100000001 /* PolysciasLegacyWebStoreReader.swift in Sources */,
+				C5C900032F01000100000001 /* PolysciasNativeHostViewController.swift in Sources */,
+				C5C900052F01000100000001 /* PolysciasNativeStore.swift in Sources */,
+				C5C900072F01000100000001 /* PolysciasLegacyMigration.swift in Sources */,
+				C5C900092F01000100000001 /* PolysciasLegacyPresenceScanner.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

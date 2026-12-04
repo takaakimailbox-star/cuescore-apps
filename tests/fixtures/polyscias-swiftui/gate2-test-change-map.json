@@ -1,0 +1,4 @@
+{"gate":"full-native Gate2 (Claude, 2026-11-25)","supersededTests":[
+ {"file":"ios/PolysciasCore/Tests/PolysciasCoreTests/PolysciasPoolParityTests.swift","old":"testTheAppTargetDoesNotCompileThisPort (asserted the App target does NOT compile PolysciasPoolEngine)","new":"testTheAppTargetCompilesThisPortForTheNativeSession (asserts it does, file by file; still no FileSystemSynchronized groups)","reason":"Gate2 connects the native score session to the App target; the NP-era guard protected the Web owner, which Gate2 replaces for scoring/saving."},
+ {"file":"ios/PolysciasCore/Tests/PolysciasCoreTests/PolysciasThreeCushionParityTests.swift","old":"testTheAppTargetDoesNotCompileThisPort (PolysciasThreeCushionEngine)","new":"testTheAppTargetCompilesThisPortForTheNativeSession","reason":"same"}],
+ "assertionsRemovedWithoutReplacement":0}

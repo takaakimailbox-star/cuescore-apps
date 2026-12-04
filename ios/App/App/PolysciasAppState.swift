@@ -202,9 +202,25 @@ struct PolysciasScorePayload: Decodable, Equatable {
 
     struct Action: Decodable, Equatable, Identifiable {
         var id: String
+        /// The large text of the 3 Cushion buttons (`<strong>`: "+1", "交代"); nil or empty for the icon buttons.
+        var strong: String? = nil
         var label: String
         var disabled: Bool
         var accessibility: String
+    }
+
+    /// The public 3 Cushion board (Gate2 native payload): run in play and the innings table (name | INN | name).
+    struct ThreeCushionBoard: Decodable, Equatable {
+        struct Row: Decodable, Equatable {
+            var p1: String
+            var inning: String
+            var p2: String
+            var current: Bool
+        }
+        var runLabel: String
+        var runValue: String
+        var head: [String]
+        var rows: [Row]
     }
 
     struct LogItem: Decodable, Equatable {
@@ -272,6 +288,7 @@ struct PolysciasScorePayload: Decodable, Equatable {
     var log: [LogRow]
     var breakPrompt: BreakPrompt?
     var ballColors: [String: String]
+    var threeCushion: ThreeCushionBoard? = nil
 }
 
 // MARK: - Model

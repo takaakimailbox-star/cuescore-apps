@@ -364,7 +364,13 @@ struct PolysciasMatchSetupView: View {
                         .accessibilityIdentifier("polyscias.setup.custom.error")
                 }
                 HStack(spacing: 10) {
-                    Button(payload.labels.cancel) { customSlot = nil }
+                    // Gate4 Review02: the label itself fills the 46 pt pill, so the hit region and the AX frame cover the whole visible
+                    // button (it was the 18 pt text only). Background/shape stay outside the label, so the look and pressed state are unchanged.
+                    Button { customSlot = nil } label: {
+                        Text(payload.labels.cancel)
+                            .frame(maxWidth: .infinity, minHeight: 46)
+                            .contentShape(Rectangle())
+                    }
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(PolysciasTheme.ink)
                         .frame(maxWidth: .infinity, minHeight: 46)

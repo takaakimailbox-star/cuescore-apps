@@ -1,5 +1,11 @@
 # CueScore Current Report
 
+## 2026年12月4日　Polyscias iOS統合版の実機受入
+
+採用済みの勝利点設定、追加アバター、ゲーム中と試合履歴のラック・イニング表示、次の入力位置を示す青い丸を含む正式版を、iPhone 16eで確認した。11対0からの再開、交代、Undo、約2秒周期の点滅、視差効果を減らす設定を元のオンに戻した後の静止を確認した。元の選手2人と試合3件の内容も一致した。
+
+製品版でこの試合を14対0まで進めて完了履歴を新規保存する操作は省略し、製品オーナーの判断で工程⑤を受入PASSとした。コミット前に、製品・テストを含む追跡対象1,365ファイルを実機ビルドと自動テストに使ったコピーと照合し、内容がすべて一致したため、同日の自動テスト1,292件合格の結果を再利用した。
+
 > **Current-state sync note (Docs-only Gate 001, 2026-10-22; not a Decision).** The report below is the Decision 043 Gate snapshot (baseline `9979b3d`) and is kept unchanged as history. Current state of record, as of main `bfdd4e1ea9f139a6864544c4c1a145897de1793e`:
 > - Latest formal Decision: Decision 044 / Official 131 / Decision Log v2.20 (documentation only). Subsequent records: P6 final acceptance closeout (`635f6b0`) and P6 formal acceptance, PASS 31/31 (`bfdd4e1`).
 > - The snapshot sentence "P6 as a whole is not PASS and P7 is not started" is superseded for P6: P6 is formally accepted PASS 31/31. P7 remains NOT started.
