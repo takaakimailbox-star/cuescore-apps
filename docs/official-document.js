@@ -64,4 +64,4 @@ backButton?.addEventListener("click",()=>{
   },800);
 });
 
-fetch(source).then(r=>{if(!r.ok)throw new Error("Document unavailable");return r.text()}).then(text=>{renderOfficialMarkdown(text,output)}).catch(()=>{output.textContent="公式文書を読み込めませんでした。しばらくしてから再度お試しください。"});
+fetch(source + "?v=1.5-r3").then(r=>{if(!r.ok)throw new Error("Document unavailable");return r.text()}).then(text=>{renderOfficialMarkdown(text,output)}).catch(()=>{output.textContent="公式文書を読み込めませんでした。しばらくしてから再度お試しください。"});
