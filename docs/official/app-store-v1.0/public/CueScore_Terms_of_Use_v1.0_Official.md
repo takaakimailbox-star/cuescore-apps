@@ -1,8 +1,8 @@
 # Polyscias Terms of Use
 
-- Version: 1.0 Official Revision 2
+- Version: 1.5 Revision 3
 - Effective Date: 2026-08-09
-- Revised: 2026-09-20
+- Revised: 2026-12-10
 - Product: Polyscias
 - Document Owner: Polyscias
 
@@ -16,7 +16,7 @@
 
 ## 3. FreeとPolyscias Pro
 
-Freeでは、6競技の試合進行・保存、プレーヤー管理、最新20件の試合履歴および基本統計を利用できます。最新20件より古い記録も端末内に保持され、Freeへの切り替えによって削除されません。
+Freeでは、収録されている全競技の試合進行・保存、プレーヤー管理、最新20件の試合履歴および基本統計を利用できます。最新20件より古い記録も端末内に保持され、Freeへの切り替えによって削除されません。
 
 Polyscias Proは、一度の購入で利用できるNon-Consumableのアプリ内課金です。Polyscias Proでは、保存済みの全履歴、自己ベスト、詳細分析・推移、対戦相手別の振り返り、BackupおよびRestoreを利用できます。
 
@@ -95,6 +95,7 @@ BackupおよびRestoreはPolyscias Pro機能です。重要なデータについ
 |---|---|---|---|---|
 | 1 | 2026-08-09 | Official Release | Initial terms of use | Polyscias |
 | 2 | 2026-09-20 | Official Release | Add Free and Pro, Non-Consumable purchase, Apple billing and refund, restore, and StoreKit availability terms | Product Owner Decision `CUESCORE-V1-FINAL-SUBMISSION-FIX-JP-20260920` |
+| 3 | 2026-12-10 | Official Release | iOS版1.5の機能と適用範囲の表記を更新 | Polyscias |
 
 ---
 

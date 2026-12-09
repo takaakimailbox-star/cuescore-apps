@@ -12,7 +12,7 @@ const pages=["docs/index.html","docs/en/index.html","docs/cuesnapi/index.html","
 test("Cue Series provides Japanese and English product, support, and privacy pages",()=>{
   for(const page of pages)assert.ok(existsSync(resolve(root,page)),`missing ${page}`);
   assert.match(read("docs/index.html"),/Cue Series/);
-  assert.match(read("docs/index.html"),/CueScore/);
+  assert.match(read("docs/index.html"),/Polyscias/);
   assert.match(read("docs/index.html"),/CueSnap<span>i/);
   assert.match(read("docs/en/index.html"),/Play\. Capture/);
 });

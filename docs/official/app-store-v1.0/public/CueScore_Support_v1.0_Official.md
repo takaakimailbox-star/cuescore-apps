@@ -1,8 +1,8 @@
 # Polyscias Support
 
-- Version: 1.0 Official Revision 2
+- Version: 1.5 Revision 3
 - Effective Date: 2026-08-09
-- Revised: 2026-09-20
+- Revised: 2026-12-10
 - Product: Polyscias
 - Document Owner: Polyscias
 
@@ -12,11 +12,11 @@ Polysciasをご利用いただきありがとうございます。このペー�
 
 Polysciasは、ビリヤードの試合進行、スコア記録、プレーヤー管理、試合履歴、統計・分析をサポートするアプリです。
 
-Version 1.0では、Rotation、9 Ball、10 Ball、JPA 9 Ball、Straight Pool（14.1）、Three Cushion（3C）の6競技に対応します。
+バージョン1.4までの対応競技は、Rotation、9 Ball、10 Ball、JPA 9 Ball、Straight Pool（14.1）、Three Cushion（3C）の6競技です。バージョン1.5からは8ボールが加わり、Freeで全7競技を記録できます。8ボールの試合はQR共有の対象外です。
 
 ## FreeとPolyscias Proの違い
 
-Freeでは、6競技の試合進行・保存、プレーヤー管理、最新20件の試合履歴および基本統計を利用できます。21件目以降の記録も端末内に保持され、削除されません。
+Freeでは、収録されている全競技の試合進行・保存、プレーヤー管理、最新20件の試合履歴および基本統計を利用できます。21件目以降の記録も端末内に保持され、削除されません。
 
 Polyscias Proでは、保存済みの全履歴、自己ベスト、詳細分析・推移、対戦相手別の振り返り、BackupおよびRestoreを利用できます。Polyscias Proは一度の購入で利用できる買い切り型のアプリ内課金です。
 
@@ -28,7 +28,7 @@ Polyscias Proでは、保存済みの全履歴、自己ベスト、詳細分析�
 
 ### データはどこに保存されますか？
 
-Version 1.0では、アプリデータは原則として利用端末内に保存します。自動クラウド同期は提供しません。
+アプリデータは原則として利用端末内に保存します。自動クラウド同期は提供しません。
 
 ### Polyscias Proはどこから購入できますか？
 
@@ -52,7 +52,7 @@ Polyscias ProのBackupおよびRestoreを利用できます。Backupは利用者
 
 ### CSV入出力はありますか？
 
-CSV機能はVersion 1.0の対象外です。
+CSVの入出力は提供していません。
 
 ### プレーヤー写真を設定できますか？
 
@@ -73,7 +73,7 @@ CSV機能はVersion 1.0の対象外です。
 
 ## ご意見・機能要望
 
-操作性の改善、競技対応、分析機能などに関するご意見・ご要望を受け付けます。Version 1.0の安定性を優先し、新機能は将来版として検討する場合があります。
+操作性の改善、競技対応、分析機能などに関するご意見・ご要望を受け付けます。アプリの安定性を優先し、新機能は将来版として検討する場合があります。
 
 ## プライバシー
 
@@ -96,6 +96,7 @@ Polysciasへのお問い合わせは、メールで受け付けています。
 |---|---|---|---|---|
 | 1 | 2026-08-09 | Official Release | Initial support page | Polyscias |
 | 2 | 2026-09-20 | Official Release | Add Free and Pro, purchase, restore, price loading, and purchase troubleshooting guidance | Product Owner Decision `CUESCORE-V1-FINAL-SUBMISSION-FIX-JP-20260920` |
+| 3 | 2026-12-10 | Official Release | iOS版1.5の機能と適用範囲の表記を更新 | Polyscias |
 
 ---
 

@@ -232,9 +232,11 @@
       "skips": 0
     },
     "cue-series-web.test.mjs": {
-      "sha256": "ad3b95c01b4c1ad042ff52fc6aab6b5fa5556529ad78fd47de7e961a582eb548",
+      "sha256": "ff85cdf8badc42d81fc52ab05ca282c25ed8448739324eb4ae43fbd396ee0657",
       "tests": 5,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "ad3b95c01b4c1ad042ff52fc6aab6b5fa5556529ad78fd47de7e961a582eb548",
+      "assertionChange": "Japanese series page must display the adopted Polyscias name."
     },
     "d-plan-initial-players.test.mjs": {
       "sha256": "8b7ef58d9f01d67f70a68c106a4c41337db48b0551166c6b493ebb8989ae73a1",
@@ -608,11 +610,12 @@
       "updated_in": "Build 95 numeric-menu / outside-tap / vertical-balance implementation (see version-build95-numeric-menu-test-change-map.json)"
     },
     "official-website-v1.test.mjs": {
-      "sha256": "cd57173bb9eab4595ef7ae45b0b10e8162e27989686e3ed47fec51e7caf980e8",
+      "sha256": "e6cac2fa427946b23d8d126e1183b53b6283740d9bfa4a8f4ec9b460ae6e9329",
       "tests": 4,
       "skips": 0,
-      "previousSha256": "4300f20b7052f6147237d2ff1cf26b5db07e5b4baf14e000157dc44bb36813c0",
-      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
+      "previousSha256": "cd57173bb9eab4595ef7ae45b0b10e8162e27989686e3ed47fec51e7caf980e8",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "assertionChange": "Public brand CueScore → Polyscias; website checks follow the product link and seven discipline icons in 1.5."
     },
     "p3-6-a10-openhistoricalrecord.test.mjs": {
       "sha256": "79a626157551fbfdf5e0407f996f99c5417deedc2e066f512679c2671630857a",
