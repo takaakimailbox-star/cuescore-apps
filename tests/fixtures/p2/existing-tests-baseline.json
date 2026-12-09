@@ -80,9 +80,11 @@
       "skips": 0
     },
     "build31-final-review-batch.test.mjs": {
-      "sha256": "85fcd3b55e171c268dbb1bd912accb6bba96b56ae31d9cadbc282478d20b792f",
+      "sha256": "adf99293aaeaa8bd95551e36d43043d497ee4ec4d7807abc6ce57da70fab7a14",
       "tests": 5,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "85fcd3b55e171c268dbb1bd912accb6bba96b56ae31d9cadbc282478d20b792f",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "build32-final-review-followup.test.mjs": {
       "sha256": "3dfe41604776b0a974fbea4905876ef3f2b5a9b96764b8fc8ddd865f2a50b263",
@@ -176,15 +178,18 @@
       "skips": 0
     },
     "build70-pro-ux-startup-safety.test.mjs": {
-      "sha256": "b14c6f77f4498e931aad36b94a6ed5e17cb98a288f05ae837da0767eb3e35cfe",
+      "sha256": "0272cae8494fd59b875e2a4911794f27f600fa3264d84a97d066473959db0628",
       "tests": 9,
       "skips": 0,
-      "updated_in": "P2 Phase E (old->new assertion map in Evidence)"
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "previousSha256": "b14c6f77f4498e931aad36b94a6ed5e17cb98a288f05ae837da0767eb3e35cfe"
     },
     "build72-current-plan-settings.test.mjs": {
-      "sha256": "eda2af668000ecf888cdbf15f91993a23601ecc67913b0655ea69a50a3ba585a",
+      "sha256": "0b075405d3b4007d7476fa3a8e9bcef5473db0bd7758dd5c65919c23e1173201",
       "tests": 8,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "eda2af668000ecf888cdbf15f91993a23601ecc67913b0655ea69a50a3ba585a",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "build74-settings-real-device-fit.test.mjs": {
       "sha256": "53ea79d490fc4f69843a280e1362ef82d1404722fba35ad9a4893f6df4c0304a",
@@ -192,9 +197,11 @@
       "skips": 0
     },
     "build75-settings-spacing-polish.test.mjs": {
-      "sha256": "6d963ab74e49cdee45381fc9532acf337f5458c43b83fddba9e39de1d0fb432e",
+      "sha256": "4bddce576f3ecd8927e757f9ef07ef273272a160d701ae7257cb6efd84785b00",
       "tests": 3,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "6d963ab74e49cdee45381fc9532acf337f5458c43b83fddba9e39de1d0fb432e",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "build76-settings-scroll-lock.test.mjs": {
       "sha256": "64d9736e6adab6766da982896ea84f3c5cf4ce80d3ac2de165c0eb8299394191",
@@ -274,9 +281,11 @@
       "skips": 0
     },
     "free-pro-record-policy.test.mjs": {
-      "sha256": "c59faf6ea060374a2120fc7cda3fb3caa8e7ec863e9e5b12224d813ebe3df991",
+      "sha256": "33c978c7f37d5e4bdd4b8583f6c26690a42b9d836b7b965ed81b8c69b9c55966",
       "tests": 7,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "c59faf6ea060374a2120fc7cda3fb3caa8e7ec863e9e5b12224d813ebe3df991",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "game-result-match-detail-common-layout.test.mjs": {
       "sha256": "1904066ee83fe156ba5f72ff940d01c7173d7799ec4a49ded278e97bee4cd52f",
@@ -301,9 +310,11 @@
       "skips": 0
     },
     "global-back-app-icon-audit.test.mjs": {
-      "sha256": "85029263d6808430c19192938f61c9df34690f2965b1117cd0805902bc4542c0",
+      "sha256": "1ca3952685619d69d1429187caee665865efd082cadc001effc56820bb074977",
       "tests": 3,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "85029263d6808430c19192938f61c9df34690f2965b1117cd0805902bc4542c0",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "history-card-readability.test.mjs": {
       "sha256": "f399d50e65a3252d5f3c65a987cc3914a1c5cfd6fd6620110cf3734b2f7dd555",
@@ -345,11 +356,11 @@
       "skips": 0
     },
     "ios-native-camera-localization.test.mjs": {
-      "sha256": "095d8933c242eb4b2af9d24fc70b09bd0d180903a1198c1bb96a2674ef39aa6f",
+      "sha256": "9686e51edea1832cd3d27e7f37bb4bc93ebcf9dce5d4954a5e963289841cdeb7",
       "tests": 5,
       "skips": 0,
-      "previousSha256": "aa7e997e5fe2b06a8763b28dc6c1ddccdf4cf2aa9133385d84561fc05b84e5c0",
-      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
+      "previousSha256": "095d8933c242eb4b2af9d24fc70b09bd0d180903a1198c1bb96a2674ef39aa6f",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "ios-native-development-language.test.mjs": {
       "sha256": "16a68519a1489d48541f2157956c2f5b5ca4653df4e39907a152a35a2e97c11a",
@@ -358,11 +369,11 @@
       "previousSha256": "95d78fea763e1ed1bbc47cfda2fd1051669e0788b08c3270107135d767411b30"
     },
     "ios27-scene-lifecycle.test.mjs": {
-      "sha256": "5bd57b0be153d270a056f8d5f5e3851fac433aec17317f79226fe082dce233c0",
+      "sha256": "d9b97e7b15be0e2a5e4e3c229f8b43c1c26a96e21808bdd734ec415ae97e7c75",
       "tests": 4,
       "skips": 0,
-      "previousSha256": "9da03908f47205989448bb424c224fea2ec9beeb57ad13aaabc065fe35ca78e4",
-      "updated_in": "Polyscias iOS integration 2026-12-04. Main storyboard: CueScoreBridgeViewController -> the initial view controller must resolve to PolysciasNativeHostViewController. URL forwarding checks retained."
+      "previousSha256": "5bd57b0be153d270a056f8d5f5e3851fac433aec17317f79226fe082dce233c0",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "jpa9-dead-ball-ui-implementation.test.mjs": {
       "sha256": "b7d824298e1640b1291d4e715bf163ead429236eac64be491cf18aa730316085",
@@ -385,32 +396,32 @@
       "skips": 0
     },
     "localization-ac13-voiceover-release-requirement-decision.test.mjs": {
-      "sha256": "9d8ffe5494abaef4b1d403db1527de04c7f9816976c4742088a6157a753ae4d7",
+      "sha256": "43cd5408034a6cd52813febe55b647bf5c5292843bf391417d01ca431833bf7b",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias iOS integration 2026-12-04. project.pbxproj SHA-256: 29cdd7a5 -> 358a9dca after the audited 35 native file registrations. Other five pins retained.",
-      "previousSha256": "88b62600285ba72a6e0d0d31868899660bf224a330bfd4cba8f9b2706d14b6d9"
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "previousSha256": "9d8ffe5494abaef4b1d403db1527de04c7f9816976c4742088a6157a753ae4d7"
     },
     "localization-glossary-25-approval-decision.test.mjs": {
-      "sha256": "3cda170cf145aa1b19d4c26e039dbfdb1868cce16709af5671c82d1a181065e3",
+      "sha256": "d644ae191cbe50b62e9f66edd9c406ed97311bec741fcfbbf96e135ab5fa5d2a",
       "tests": 6,
       "skips": 0,
-      "previousSha256": "58dbd6a3f4ed27d1254dad76b54d30fdaadb44bb1a1dff7ed83500a9b7b832b1",
-      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
+      "previousSha256": "3cda170cf145aa1b19d4c26e039dbfdb1868cce16709af5671c82d1a181065e3",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "localization-glossary-finalization-decision.test.mjs": {
-      "sha256": "c63156261aceed66fe3eb1e69a39122273fdb6075284df2429b7e2a897327d36",
+      "sha256": "b4e5431e0179f3d74a0a0b7fe0b6900ed144246c51e56b7b47e549e5b1043803",
       "tests": 7,
       "skips": 0,
-      "previousSha256": "96976400159700dc23d11ac78c30140defd7b6a8293105eca326c86c845c2559",
-      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
+      "previousSha256": "c63156261aceed66fe3eb1e69a39122273fdb6075284df2429b7e2a897327d36",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "localization-ios-first-entry-language-decision.test.mjs": {
-      "sha256": "8f42b2ea71a3dd2e5c5f04abff1896b2d3a7294f919053bfc181aa76d6b1fae8",
+      "sha256": "78c1fddd830033880592e0aaff227961b8c3246d932f9c3e20a9f924748ca377",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias iOS integration 2026-12-04. project.pbxproj SHA-256: 29cdd7a5 -> 358a9dca after the audited 35 native file registrations. Other twelve pins retained.",
-      "previousSha256": "b809c82cc8f83585e72b8f1eca7f533d915c886df7032d96e143ad52493a2400"
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "previousSha256": "8f42b2ea71a3dd2e5c5f04abff1896b2d3a7294f919053bfc181aa76d6b1fae8"
     },
     "localization-native-camera-decision.test.mjs": {
       "sha256": "884f5c803b97b9245566ee7dd6107e24a7af0f75fd6d4f9778424604f7b7e82a",
@@ -526,16 +537,18 @@
       "skips": 0
     },
     "match-sharing-stage4.test.mjs": {
-      "sha256": "112a2fae1b49158425a2ab18cf2bf119e11415d77d98aa0fc840cd1990aaa6e2",
+      "sha256": "027380d4f86eb9f9f5fcc9ddc1877a2b6ded5b5f97b8ac95de8015cf6da957ca",
       "tests": 12,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "112a2fae1b49158425a2ab18cf2bf119e11415d77d98aa0fc840cd1990aaa6e2",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "match-sharing-stage5a.test.mjs": {
-      "sha256": "8b35684deb74258e92bdad703e584d0d3b9179391ff11d55da0de23cddfad188",
+      "sha256": "d7b398e64d80be971c1df794097df3609474dbfc5f196b028920754cec22929f",
       "tests": 19,
       "skips": 0,
-      "previousSha256": "315879e0acd8a9c2c30f173655283b017f50ee675bcff9a877ae4d2dcf763e2e",
-      "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
+      "previousSha256": "8b35684deb74258e92bdad703e584d0d3b9179391ff11d55da0de23cddfad188",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "match-sharing-stage5b.test.mjs": {
       "sha256": "84c239cdaaecfdc44f82c91419215fe9f99e905dc8961a7b13d2a308bf794bf9",
@@ -548,11 +561,11 @@
       "skips": 0
     },
     "native-ios-foundation.test.mjs": {
-      "sha256": "2a5311022a5c8b285d156a0578bbe337c7aa7e5bf25e4a200d6dea5663832b78",
+      "sha256": "87c78c059ea8fc6ec70e0062390d9f5d8886110dc407bf8057436e71183d7722",
       "tests": 6,
       "skips": 0,
-      "previousSha256": "0fe4e670223f8b7c99e5d58220a8eb1cdda44e64f193f8702e6bae78c6e48aeb",
-      "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
+      "previousSha256": "2a5311022a5c8b285d156a0578bbe337c7aa7e5bf25e4a200d6dea5663832b78",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "navigation-phase2-6.test.mjs": {
       "sha256": "65bd15dadeb9ff48ab353d6389d4e75946b661d8d1ba143b1a4fee2d9bd4b071",
@@ -595,11 +608,11 @@
       "updated_in": "Build 95 numeric-menu / outside-tap / vertical-balance implementation (see version-build95-numeric-menu-test-change-map.json)"
     },
     "official-website-v1.test.mjs": {
-      "sha256": "4300f20b7052f6147237d2ff1cf26b5db07e5b4baf14e000157dc44bb36813c0",
+      "sha256": "cd57173bb9eab4595ef7ae45b0b10e8162e27989686e3ed47fec51e7caf980e8",
       "tests": 4,
       "skips": 0,
-      "previousSha256": "a0c3bf82ba6c9dbf4a44352b437d2ee3717987a70bff7f13ab2d0b8eabcabcd2",
-      "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
+      "previousSha256": "4300f20b7052f6147237d2ff1cf26b5db07e5b4baf14e000157dc44bb36813c0",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "p3-6-a10-openhistoricalrecord.test.mjs": {
       "sha256": "79a626157551fbfdf5e0407f996f99c5417deedc2e066f512679c2671630857a",
@@ -638,10 +651,11 @@
       "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
     },
     "p4-po-approval.test.mjs": {
-      "sha256": "8f939ca0fb2ac961b2f23000211e6154a6c306f5af39aa5f7d01e8f10aa9d4c7",
+      "sha256": "1d8d5c52f6803f67f37303387381db28312cfb4e6ac6bbb2dd5ad035f3e079b2",
       "tests": 3,
       "skips": 0,
-      "updated_in": "Build 96 candidate: translation plan A integration, build number 95->96 pins, product-hash pins (see version-build96-translation-integration-test-change-map.json)"
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "previousSha256": "8f939ca0fb2ac961b2f23000211e6154a6c306f5af39aa5f7d01e8f10aa9d4c7"
     },
     "p4-po-translation-fixes.test.mjs": {
       "sha256": "f6dd34af68450d27bccf09b296385a421056fd0ba7fa2a7ebd44d6d90fbd1c7d",
@@ -654,14 +668,18 @@
       "skips": 0
     },
     "p4-u4-paywall.test.mjs": {
-      "sha256": "d4730da9230b2f49b0579866dc6786477d15945d511e150af53af3377ae6cf2c",
+      "sha256": "390938cad479047b49c5d595db7564a4f6560c53eef5137db69889c0285d490f",
       "tests": 7,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "d4730da9230b2f49b0579866dc6786477d15945d511e150af53af3377ae6cf2c",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "p4-u8-share-sheet.test.mjs": {
-      "sha256": "2bb9fa765b47398c28a0c81481653e13b4442c91fc7f14db1944d1878582cab5",
+      "sha256": "13f90f6c606ff32fb82c2cc02ba4d5d904e2c47e53d86b82a421206eee37c771",
       "tests": 5,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "2bb9fa765b47398c28a0c81481653e13b4442c91fc7f14db1944d1878582cab5",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "p5-visual-fit.test.mjs": {
       "sha256": "36536a7316bd3854732c3ab7a90e63933b5fde94325dbf7c96c3e4a3cc9ec57b",
@@ -674,10 +692,11 @@
       "skips": 0
     },
     "physical-rc-identity.test.mjs": {
-      "sha256": "41495215a73183d112ce8812e464d2f59d744eb826c7a8df506e56e850c46c51",
+      "sha256": "4ab2f7afe213e8f26bec13134a5113f3508b911dadec27d816d914a2b1b16b87",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias Gate 1 (PO 2026-11-13, Home logo A): product/plist digest pins and display-name expectations refreshed (see polyscias-gate1-test-change-map.json); no assertion removed, skipped or weakened"
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "previousSha256": "41495215a73183d112ce8812e464d2f59d744eb826c7a8df506e56e850c46c51"
     },
     "physical-ui-fix-settings-legal.test.mjs": {
       "sha256": "2c3c870f41be3388bf758168981dbb6b4d0c0681988a00fa8cefe0d378c38ba3",
@@ -777,9 +796,11 @@
       "skips": 0
     },
     "restore-quota-safety.test.mjs": {
-      "sha256": "f073e292edacc860f2b6d2eb0e427587bf68db8faf7f89da2c843fa57099a08b",
+      "sha256": "46aee20806b7afa8bff961e952685bda6c8428232c0c17c482be9aa9555ffd39",
       "tests": 9,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "f073e292edacc860f2b6d2eb0e427587bf68db8faf7f89da2c843fa57099a08b",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "rival-analysis-v2.test.mjs": {
       "sha256": "ebaa74deeb8998614fa514d89437be334d85877d0185f5cb7e0d5aa6d31b453d",
@@ -807,9 +828,11 @@
       "skips": 0
     },
     "settings-legal-links.test.mjs": {
-      "sha256": "e3227a40437fe320eb431f54007d480a171dfdebe3cd88642363fc61acf9af6e",
+      "sha256": "faea2f907f4476ad1d9f9bb8b2fd80fef15dfb63f4bbbf21638460beb05c3466",
       "tests": 9,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "e3227a40437fe320eb431f54007d480a171dfdebe3cd88642363fc61acf9af6e",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "settings-unified-design-decision.test.mjs": {
       "sha256": "cb6e9e2b71426a65a6af3ad9ba19c0b9f9aa4b0126a45e187c53e14b0b4283d1",
@@ -819,9 +842,11 @@
       "updated_in": "Decision 044 / iOS first-entry language note: latest Official / Decision Log assertion migration (no skip or weakening)"
     },
     "settings-unified-design-implementation.test.mjs": {
-      "sha256": "e5cbe571687a5b841ad799746324249a459fc27853d5e7c492963189636bfbf8",
+      "sha256": "c25e9782f23a9c1b45c55d27de512be0c5ee2acd252243cc1260b4b5875b5c7b",
       "tests": 10,
-      "skips": 0
+      "skips": 0,
+      "previousSha256": "e5cbe571687a5b841ad799746324249a459fc27853d5e7c492963189636bfbf8",
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)"
     },
     "setup-card-layout.test.mjs": {
       "sha256": "cd877241399cc73bfb8a44dc23dc4cbe59fa835b71bf858f8c01f3ac20ab9c96",
@@ -909,16 +934,18 @@
       "skips": 0
     },
     "polyscias-home-brand-gate1.test.mjs": {
-      "sha256": "d2aa603e417119bb4ca2a3ff3c979063d36166d8a8b399d9aa78f07625619487",
+      "sha256": "524de9ef6d182d76ae0009787891704688c42ad07fa1bd65ea5e76cc731f40a1",
       "tests": 6,
       "skips": 0,
-      "updated_in": "Polyscias Gate 1 (PO 2026-11-13): new test (Home wordmark, other surfaces keep CueScore, SW precache, display names, RC check icon)"
+      "updated_in": "2026-12-09 Polyscias brand and release checks (polyscias-release-test-change-map.json)",
+      "previousSha256": "d2aa603e417119bb4ca2a3ff3c979063d36166d8a8b399d9aa78f07625619487"
     },
     "polyscias-swiftui-home-gate.test.mjs": {
-      "sha256": "00744b41d1216ba886f166955a1949d0ab249ad9e83be005277cbaf6636521e0",
+      "sha256": "483a0cf88cae5f78a46857b42d4dbd3da3ac67c51dabc420f34bfb80e726ea7c",
       "tests": 7,
       "skips": 0,
-      "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened: new test (see polyscias-swiftui-test-change-map.json)"
+      "updated_in": "SCORE-8BALL-INTEGRATION-20261209-01 (see polyscias-eightball-test-change-map.json)",
+      "previousSha256": "00744b41d1216ba886f166955a1949d0ab249ad9e83be005277cbaf6636521e0"
     },
     "polyscias-swiftui-whole-app.test.mjs": {
       "sha256": "308c559b686648de5c1007002ee715c192c38b600ce4e4bfab28b9577ca3303e",
@@ -927,11 +954,11 @@
       "updated_in": "Polyscias SwiftUI whole-app gate (2026-11-14, isolated repo, uncommitted): dedicated SwiftUI screens added to the app target (Players, History, Settings, Match Setup, Score + Swift core); auto-conversion mirror removed from the build (source kept). Native project pin and test registry refreshed old->new; no assertion removed, skipped or weakened: new test (see polyscias-swiftui-test-change-map.json)"
     },
     "polyscias-swiftui-core-parity.test.mjs": {
-      "sha256": "7cf84545ed26b9b41152abd1ea67b155e4ac2b44e9077d5d2dd68361a467591f",
+      "sha256": "af830cb40417a6ea8ca54279a9bbf7dde5f1b151e14f155eab2b10a5b9774d68",
       "tests": 4,
       "skips": 0,
-      "updated_in": "Polyscias iOS integration 2026-12-04. Native 14-1 [25,50,75,100,125,150] -> [30,60,90]; Rotation [61,90,120,150,180,240,300] -> [61,120,180,300]. Web presets retained.",
-      "previousSha256": "add47b45a0ad6d07aa93f18c817936d59999d4f44561a6cd0d9fa1c7e76be002"
+      "updated_in": "SCORE-8BALL-INTEGRATION-20261209-01 (see polyscias-eightball-test-change-map.json)",
+      "previousSha256": "7cf84545ed26b9b41152abd1ea67b155e4ac2b44e9077d5d2dd68361a467591f"
     },
     "polyscias-shadow-harness.test.mjs": {
       "sha256": "25386df85e431ed5172a9deb0425d481db7fe4671837ae2bef76d5fcbb8f9a3d",

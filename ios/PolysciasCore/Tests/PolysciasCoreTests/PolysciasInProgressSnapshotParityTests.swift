@@ -62,7 +62,7 @@ final class PolysciasInProgressSnapshotParityTests: XCTestCase {
     }
 
     func testOneSavedMatchOnlyAndSixDisciplines() {
-        XCTAssertEqual(PolysciasInProgressSnapshot.disciplines, ["rotation", "nineBall", "tenBall", "straightPool", "jpa9Ball", "threeCushion"])
+        XCTAssertEqual(PolysciasInProgressSnapshot.disciplines, ["rotation", "eightBall", "nineBall", "tenBall", "straightPool", "jpa9Ball", "threeCushion"])
         XCTAssertEqual(PolysciasInProgressSnapshot.schemaVersion, 1)
     }
 }

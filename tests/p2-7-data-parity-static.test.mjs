@@ -11,7 +11,7 @@ import { read, extractFunction, sha256, domain } from "./helpers/p2-source.mjs";
 const BASELINE_MODULES = {
  "match-sharing-adapters-v1.js": "f10ac88ee5ba7317b75b4ba5f11d654bb2547503c6b15df783e7be0cb8170ea5",
  "match-sharing-format-v1.js": "9026e21ff1d72932eb4f95d5fd93125d5e576762f6481fb3cff90e51741369f3",
- "match-sharing-receiver-v1.js": "d6345bc520499e5d458eddae15fbf63757175f2b520c0f1dfed0fc7b0fa3eb40",
+ "match-sharing-receiver-v1.js": "b29fd569f4458e0e94313bf36424e9e86f77de81a7003629f6205103c2d08a09",
  "match-sharing-sender-v1.js": "55068b12a89ac580cbf5950e9540df8a028938c34e83cea2f3fee634f8a3077c",
  "match-sharing-transaction-v1.js": "4f1e114ac53aed95bc9f74a36fbf246f9639101873712a57925c323b8d2980b7",
  "match-sharing-validation-v1.js": "4399a8a63818ce2a687a78dc5fb2c157e2f239f71f2f44f36463cc75cace1aee",
@@ -20,7 +20,7 @@ const BASELINE_MODULES = {
 };
 const BASELINE_FUNCTIONS = {
  "exportCsv": "ee3f1ee2a9af20342694f8d9d9537ee1c72c15f160be7b27d93dfa3b57caa66a",
- "exportBackup": "55225b6c614ec1b25ffe033c7e21f0c91c9569dc5963a2965c5eb84325402328",
+ "exportBackup": "7761bc1197ddb9540643b4d8daae9c600cd9a5e1db65d1a9dfffcc541e18d839",
  "makeBackupPayload": "f30e004102cc621aea86ba86c6a6d54b126173c913157410cb02f75a62fccc48",
  "dateStamp": "19dc9ecd379b6739dde18bbd6b2617ec14ec94e13fc274c2b12f1a48ef123c22",
  "formatCsvDateParts": "3284e0b716270eba03cfe9e3ec7aef14cbb5c52a64260ca1d786ca1e64d8ee3c",
@@ -46,12 +46,12 @@ const GOLDENS = {
  "sort-ja-names.json": "240f17892007718a2673a76feea50c146b431af7e224fe6294e3ad9284524158"
 };
 
-test("[P2-7] Match-Sharing / QR pipeline, build4 metrics and demo data are byte-identical to the pre-P2 baseline a841cbc", () => {
+test("[P2-7] Match-Sharing / QR pipeline, build4 metrics and demo data match the reviewed baseline including the two renamed QR messages", () => {
   for (const [file, hash] of Object.entries(BASELINE_MODULES)) assert.equal(sha256(read(file)), hash, file);
 });
 // P3: exportBackup is pinned to its ja-resolved text. The only difference from a841cbc is that the success message (two concatenated template literals, now one catalog message)
 // is rebuilt as one concatenation by the resolver; a841cbc hash was e7bef2cba4deb5fb7477c66d3b28faaa912875de27b8ab0118e97a0eaab5c8bb. Source equivalence is proven by the AST comparison in the P3-4 Evidence.
-test("[P2-7] Backup / CSV / date-stamp producers and the player library reader / writer are source-identical to a841cbc", () => {
+test("[P2-7] Backup / CSV / date-stamp producers and the player library reader / writer match the reviewed baseline including the renamed backup share text", () => {
   const html = read("index.html");
   for (const [name, hash] of Object.entries(BASELINE_FUNCTIONS)) assert.equal(sha256(extractFunction(html, name)), hash, name);
   assert.ok(html.includes('const BACKUP_FORMAT = "cuescore-apps-backup";') && html.includes("const BACKUP_SCHEMA_VERSION = 2;"));

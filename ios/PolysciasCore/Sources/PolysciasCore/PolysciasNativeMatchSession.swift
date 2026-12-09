@@ -32,6 +32,7 @@ public final class PolysciasNativeMatchSession {
 
     public enum Operation: Equatable {
         case pocket(Int), switchTurn, safety, foul, undo, markDead
+        case finishEight(PolysciasPool.Engine.EightFinish), incidentalEightBall(Int), eightRerack, eightOriginalRerack
         case breakShot(PolysciasPool.Engine.BreakSelection)
         /// Break screen controls (the screen's own state; saved like the Web screen keeps it in the in-progress save).
         case breakBall(Int), breakSpecial(String), breakPlayer(Int), breakSave
@@ -331,6 +332,10 @@ public final class PolysciasNativeMatchSession {
         case .pool(var e):
             e.now = nowText
             switch operation {
+            case .finishEight(let finish): applied = e.finishEight(finish).applied
+            case .incidentalEightBall(let ball): applied = e.incidentalEightBall(ball).applied
+            case .eightOriginalRerack: applied = e.discipline == .eightBall && e.state["pendingBreakIllegalV696"] == .bool(true) && e.saveBreakFromScreen(rerack: true, originalBreaker: true).applied
+            case .eightRerack: applied = e.discipline == .eightBall && e.saveBreakFromScreen(rerack: true).applied
             case .pocket(let ball): applied = e.pocket(ball).applied
             case .switchTurn: applied = e.switchPlayer().applied
             case .safety: applied = e.safety().applied

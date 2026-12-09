@@ -40,8 +40,8 @@ test("the storyboard opens the native host and SceneDelegate forwards Capacitor 
 
 test("SceneDelegate is compiled without changing release identity or device family", () => {
   assert.match(project, /SceneDelegate\.swift in Sources/);
-  assert.match(project, /CURRENT_PROJECT_VERSION = 99;/);
-  assert.match(project, /MARKETING_VERSION = 1\.4;/);
+  assert.match(project, /CURRENT_PROJECT_VERSION = 101;/);
+  assert.match(project, /MARKETING_VERSION = 1\.5;/);
   assert.match(project, /IPHONEOS_DEPLOYMENT_TARGET = 15\.0;/);
   assert.match(project, /TARGETED_DEVICE_FAMILY = 1;/);
 });

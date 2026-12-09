@@ -30,7 +30,8 @@ final class PolysciasInProgressArchiveTests: XCTestCase {
     }
 
     func testSaveResumeAndUndoUpTo300MatchesTheLiveEngine() throws {
-        for discipline in PolysciasPool.Discipline.allCases {
+        // Only disciplines shipped in the Build99 web oracle have frozen fixtures.
+        for discipline in PolysciasPool.Discipline.allCases where discipline != .eightBall {
             var (live, now) = Self.start(discipline)
             Self.play(&live, discipline: discipline, operations: 420)
             // Keep playing (turn changes always apply) until the live engine holds the 300-state maximum.

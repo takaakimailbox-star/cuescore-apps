@@ -43,7 +43,8 @@ final class PolysciasPoolParityTests: XCTestCase {
 
     static let fixtures: [PolysciasPool.Discipline: Fixture] = {
         var out: [PolysciasPool.Discipline: Fixture] = [:]
-        for discipline in PolysciasPool.Discipline.allCases {
+        // Only disciplines shipped in the Build99 web oracle have frozen fixtures.
+        for discipline in PolysciasPool.Discipline.allCases where discipline != .eightBall {
             out[discipline] = try! JSONDecoder().decode(Fixture.self, from: Data(contentsOf: fixtureURL(discipline)))
         }
         return out

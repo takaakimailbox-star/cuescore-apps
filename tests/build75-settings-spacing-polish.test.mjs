@@ -24,7 +24,7 @@ test("Build 75 preserves row sizes, copyright, legal navigation, and fixed navig
   assert.match(html, /\.settings-data-row-v1 \{[\s\S]*?min-height: 63px !important/);
   assert.match(html, /\.settings-plan-action-v72 \{[\s\S]*?min-height: 44px/);
   assert.match(html, /\.settings-info-link-v1 \{ min-height: 42px; \}/);
-  assert.match(html, /© \$\{new Date\(\)\.getFullYear\(\)\} CueScore Apps/);
+  assert.match(html, /© \$\{new Date\(\)\.getFullYear\(\)\} Polyscias/);
   assert.match(html, /data-cuescore-about/);
   assert.match(html, /data-settings-legal="terms\.html"/);
   assert.match(html, /data-settings-legal="privacy\.html"/);

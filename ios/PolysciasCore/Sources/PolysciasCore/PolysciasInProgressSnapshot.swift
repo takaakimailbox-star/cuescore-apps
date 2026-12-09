@@ -31,7 +31,7 @@ public enum PolysciasInProgressSnapshot {
     /// `IN_PROGRESS_MATCH_SCHEMA_V1`.
     public static let schemaVersion: Double = 1
     /// ROTATION / NINE_BALL / TEN_BALL / STRAIGHT_POOL / JPA9 / THREE_CUSHION game types of index.html.
-    public static let disciplines: [String] = ["rotation", "nineBall", "tenBall", "straightPool", "jpa9Ball", "threeCushion"]
+    public static let disciplines: [String] = ["rotation", "eightBall", "nineBall", "tenBall", "straightPool", "jpa9Ball", "threeCushion"]
 
     public static func classify(raw: String?) -> Result {
         guard let raw, !raw.isEmpty else { return Result(verdict: .empty, discipline: nil, sessionId: nil, savedAt: nil) }

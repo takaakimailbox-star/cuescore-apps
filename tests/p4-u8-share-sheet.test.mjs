@@ -12,10 +12,10 @@ const cat = { ja: require("../i18n-catalog-ja-v1.js"), en: require("../i18n-cata
 const index = raw("index.html");
 const K = { title: "p3.be9b322f", text: "p3.699efd71", dialog: "p3.bce07140" };
 
-test("the three strings are fixed by Official 120; ja is exactly the former literal", () => {
-  assert.deepEqual([cat.ja[K.title], cat.ja[K.text], cat.ja[K.dialog]], ["CueScore Apps バックアップ", "CueScore Apps v1.0 バックアップ", "バックアップを保存"]);
-  assert.deepEqual([cat.en[K.title], cat.en[K.text], cat.en[K.dialog]], ["CueScore Apps Backup", "CueScore Apps v1.0 Backup", "Save backup"]);
-  assert.deepEqual([cat.zh[K.title], cat.zh[K.text], cat.zh[K.dialog]], ["CueScore Apps 备份", "CueScore Apps v1.0 备份", "保存备份"]);
+test("Official 120 backup share strings use the adopted Polyscias name in all three languages", () => {
+  assert.deepEqual([cat.ja[K.title], cat.ja[K.text], cat.ja[K.dialog]], ["Polyscias バックアップ", "Polyscias v1.0 バックアップ", "バックアップを保存"]);
+  assert.deepEqual([cat.en[K.title], cat.en[K.text], cat.en[K.dialog]], ["Polyscias Backup", "Polyscias v1.0 Backup", "Save backup"]);
+  assert.deepEqual([cat.zh[K.title], cat.zh[K.text], cat.zh[K.dialog]], ["Polyscias 备份", "Polyscias v1.0 备份", "保存备份"]);
 });
 test("Share.share receives the catalog strings and the share call keeps its other arguments", () => {
   const m = index.match(/await Share\.share\(\{([\s\S]*?)\}\);/);

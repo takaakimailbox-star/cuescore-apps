@@ -59,6 +59,7 @@ struct PolysciasHomeView: View {
 
     static let disciplines: [Discipline] = [
         Discipline(id: "9ball", name: "9-Ball", assetName: "PolysciasGame9Ball"),
+        Discipline(id: "8ball", name: "8-Ball", assetName: "PolysciasGame8Ball"),
         Discipline(id: "10ball", name: "10-Ball", assetName: "PolysciasGame10Ball"),
         Discipline(id: "jpa9", name: "JPA 9-Ball", assetName: "PolysciasGameJPA9Ball"),
         Discipline(id: "rotation", name: "Rotation", assetName: "PolysciasGameRotation"),

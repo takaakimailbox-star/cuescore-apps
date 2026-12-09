@@ -18,7 +18,7 @@ public enum PolysciasPlayerHub {
     static func numberText(_ d: Double) -> String { PolysciasInProgressSnapshot.jsNumberToString(d) }
 
     public static let disciplines: [(id: String, label: String, asset: String)] = [
-        ("9ball", "9-Ball", "assets/icons/games/game-9ball.svg"), ("10ball", "10-Ball", "assets/icons/games/game-10ball.svg"),
+        ("8ball", "8-Ball", "assets/icons/games/game-8ball.svg"), ("9ball", "9-Ball", "assets/icons/games/game-9ball.svg"), ("10ball", "10-Ball", "assets/icons/games/game-10ball.svg"),
         ("rotation", "Rotation", "assets/icons/games/game-rotation.svg"), ("straightPool", "14-1", "assets/icons/games/game-14-1.svg"),
         ("jpa9", "JPA 9-Ball", "assets/icons/games/game-jpa-9ball.svg"), ("threeCushion", "3 Cushion", "assets/icons/games/game-3cushion.svg")]
     static let metricKeys: [String: [String]] = ["9ball": ["shotRate", "breakInRate", "masuwariRate"], "10ball": ["shotRate", "breakInRate", "masuwariRate"],
@@ -47,6 +47,7 @@ public enum PolysciasPlayerHub {
     public static func analysisDiscipline(_ r: J) -> String {
         let source: J? = truthy(r["gameType"]) ? r["gameType"] : truthy(r["disciplineId"]) ? r["disciplineId"] : truthy(r["rulesEngine"]?["ruleId"]) ? r["rulesEngine"]?["ruleId"] : truthy(r["ruleId"]) ? r["ruleId"] : .string("rotation")
         let raw = str(source).precomposedStringWithCompatibilityMapping.lowercased().replacingOccurrences(of: "[\\s_.-]", with: "", options: .regularExpression)
+        if ["8ball", "eightball", "8"].contains(raw) { return "8ball" }
         if ["9ball", "nineball", "nine", "9"].contains(raw) { return "9ball" }
         if ["10ball", "tenball", "ten", "10"].contains(raw) { return "10ball" }
         if ["jpa9", "jpa9ball", "jpanineball"].contains(raw) { return "jpa9" }

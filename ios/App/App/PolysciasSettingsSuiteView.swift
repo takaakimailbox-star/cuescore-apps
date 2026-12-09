@@ -215,7 +215,7 @@ struct PolysciasShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }
 
-/// About CueScore (the public about dialog: logo, "Version 1.4", close p3.3da5c185).
+/// About Polyscias (the public about dialog: logo, "Version 1.4", close p3.3da5c185).
 struct PolysciasAboutView: View {
     let closeLabel: String
     let onClose: () -> Void
@@ -224,11 +224,11 @@ struct PolysciasAboutView: View {
             Color.black.opacity(0.3).ignoresSafeArea().onTapGesture(perform: onClose)
             VStack(spacing: 14) {
                 HStack(spacing: 8) {
-                    PolysciasLogoMark().fill(Color(red: 17 / 255, green: 17 / 255, blue: 17 / 255)).frame(width: 34, height: 34)
-                    Text("CueScore").font(.system(size: 26, weight: .heavy)).foregroundColor(suiteInk)
+                    Image("PolysciasAppMark").resizable().scaledToFit().frame(width: 34, height: 34)
+                    Text("Polyscias").font(.system(size: 26, weight: .heavy)).foregroundColor(suiteInk)
                 }
-                .accessibilityElement(children: .ignore).accessibilityLabel("CueScore")
-                Text("Version \(PolysciasBackup.appVersion)").font(.system(size: 14)).foregroundColor(suiteMuted)
+                .accessibilityElement(children: .ignore).accessibilityLabel("Polyscias")
+                Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? PolysciasBackup.appVersion)").font(.system(size: 14)).foregroundColor(suiteMuted)
                 Button(action: onClose) { Text(closeLabel).font(.system(size: 15, weight: .bold)).foregroundColor(.white).frame(maxWidth: .infinity, minHeight: 44).background(suiteInk).clipShape(RoundedRectangle(cornerRadius: 10)) }
                     .buttonStyle(.plain).accessibilityIdentifier("polyscias.about.close")
             }
@@ -309,8 +309,8 @@ struct PolysciasLegalView: View {
                     .padding(.leading, 6).padding(.trailing, 10)
                     .frame(minWidth: 48, minHeight: 48).contentShape(Rectangle())
                 }
-                .accessibilityLabel("CueScore Appsへ戻る").accessibilityIdentifier("polyscias.legal.back")
-                Text("CueScore Apps").font(.system(size: 22, weight: .heavy)).foregroundColor(suiteInk).lineLimit(1)
+                .accessibilityLabel("Polysciasへ戻る").accessibilityIdentifier("polyscias.legal.back")
+                Text("Polyscias").font(.system(size: 22, weight: .heavy)).foregroundColor(suiteInk).lineLimit(1)
                 Spacer(minLength: 0)
             }
             .frame(height: 48)
@@ -356,7 +356,7 @@ struct PolysciasLegalView: View {
                     .background(RoundedRectangle(cornerRadius: 18).fill(Color.white).shadow(color: Color.black.opacity(0.05), radius: 20, x: 0, y: 12))
                     .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Self.cssLine, lineWidth: 1))
                     .padding(.horizontal, 12).padding(.top, 16).padding(.bottom, 48)
-                    cssText(Text("© 2026 CueScore Apps."), size: 16, lineHeight: 1.65, color: Self.cssMuted)
+                    cssText(Text("© 2026 Polyscias."), size: 16, lineHeight: 1.65, color: Self.cssMuted)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity).padding(.horizontal, 20).padding(.bottom, 40)
                 }

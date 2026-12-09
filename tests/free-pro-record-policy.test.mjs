@@ -31,8 +31,8 @@ test("all record consumers start from the common policy while match writes keep 
   assert.match(html,/record-access-v1\.js[\s\S]*monetization-v1\.js/);
 });
 
-test("CueScore Pro hero uses the official CueScore logo mark",()=>{
-  assert.match(monetization,/CueScore_LogoMark_Black\.svg/);
+test("Polyscias Pro uses the adopted app mark",()=>{
+  assert.match(monetization,/src="icons\/cuescore-app-icon-180\.png"/);
   assert.doesNotMatch(monetization,/CueScore_LogoMark_White\.svg/);
   assert.doesNotMatch(monetization,/cue-pro-mark-v1\">C</);
 });

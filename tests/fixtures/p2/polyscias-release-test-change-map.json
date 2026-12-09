@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-09",
+  "scope": "34 pre-existing failures; product-name adoption and the verified local archive 1.5 (101)",
+  "files": {
+    "build31-final-review-batch.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 36,
+          "test": "Settings root has no Back control and keeps compact legal/data content"
+        }
+      ],
+      "result": "設定画面のAbout名を変更。バックアップ・復元・規約への行と戻る操作の検査を維持。",
+      "before": "85fcd3b55e171c268dbb1bd912accb6bba96b56ae31d9cadbc282478d20b792f",
+      "after": "adf99293aaeaa8bd95551e36d43043d497ee4ec4d7807abc6ce57da70fab7a14"
+    },
+    "build70-pro-ux-startup-safety.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 47,
+          "test": "purchase UX blocks duplicate actions and acknowledges verified success"
+        },
+        {
+          "originalLine": 71,
+          "test": "existing Pro sees active state and never a repurchase button"
+        }
+      ],
+      "result": "購入成功・購入済み表示をPolyscias Proに変更。連打、処理中、買い直し抑止、保留・取消の検査を維持。",
+      "before": "b14c6f77f4498e931aad36b94a6ed5e17cb98a288f05ae837da0767eb3e35cfe",
+      "after": "0272cae8494fd59b875e2a4911794f27f600fa3264d84a97d066473959db0628"
+    },
+    "build72-current-plan-settings.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 25,
+          "test": "confirmed Free renders CueScore Free and the purchase and restore entry"
+        },
+        {
+          "originalLine": 31,
+          "test": "verified Pro remains visible during a foreground refresh"
+        }
+      ],
+      "result": "Freeと購入済みProのブランド名を変更。復元入口・再読み込み中のステータスを検査。",
+      "before": "eda2af668000ecf888cdbf15f91993a23601ecc67913b0655ea69a50a3ba585a",
+      "after": "0b075405d3b4007d7476fa3a8e9bcef5473db0bd7758dd5c65919c23e1173201"
+    },
+    "build75-settings-spacing-polish.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 23,
+          "test": "Build 75 preserves row sizes, copyright, legal navigation, and fixed navigation"
+        }
+      ],
+      "result": "著作権の表示名を更新。操作領域とリンク検査を維持。",
+      "before": "6d963ab74e49cdee45381fc9532acf337f5458c43b83fddba9e39de1d0fb432e",
+      "after": "4bddce576f3ecd8927e757f9ef07ef273272a160d701ae7257cb6efd84785b00"
+    },
+    "free-pro-record-policy.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 34,
+          "test": "CueScore Pro hero uses the official CueScore logo mark"
+        }
+      ],
+      "result": "Pro画面で採用したPNG画像を指定。旧白色ロゴと代替C文字の禁止を維持。",
+      "before": "c59faf6ea060374a2120fc7cda3fb3caa8e7ec863e9e5b12224d813ebe3df991",
+      "after": "33c978c7f37d5e4bdd4b8583f6c26690a42b9d836b7b965ed81b8c69b9c55966"
+    },
+    "global-back-app-icon-audit.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 27,
+          "test": "Web, Home Screen and iOS use the adopted CueScore icon family"
+        }
+      ],
+      "result": "採用画像A-6と製品アイコンを照合。PWAの3サイズの参照を維持。",
+      "before": "85029263d6808430c19192938f61c9df34690f2965b1117cd0805902bc4542c0",
+      "after": "1ca3952685619d69d1429187caee665865efd082cadc001effc56820bb074977"
+    },
+    "ios-native-camera-localization.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 38,
+          "test": "U11 language values, production and RC identities, signing team, version and build remain unchanged"
+        },
+        {
+          "originalLine": 55,
+          "test": "camera / QR implementation, plist bases, RC configuration and data-contract sources are byte-preserved"
+        }
+      ],
+      "result": "署名チームとID、言語・カメラ用途を維持し、版番号・購入画面のブランド変更を反映。",
+      "before": "095d8933c242eb4b2af9d24fc70b09bd0d180903a1198c1bb96a2674ef39aa6f",
+      "after": "9686e51edea1832cd3d27e7f37bb4bc93ebcf9dce5d4954a5e963289841cdeb7"
+    },
+    "ios27-scene-lifecycle.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 41,
+          "test": "SceneDelegate is compiled without changing release identity or device family"
+        }
+      ],
+      "result": "正式アーカイブ1.5（101）を基準にした。iPhone用・SceneDelegate・最低OSを維持。",
+      "before": "5bd57b0be153d270a056f8d5f5e3851fac433aec17317f79226fe082dce233c0",
+      "after": "d9b97e7b15be0e2a5e4e3c229f8b43c1c26a96e21808bdd734ec415ae97e7c75"
+    },
+    "localization-ac13-voiceover-release-requirement-decision.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 75,
+          "test": "product, catalog, Native and StoreKit files are byte-preserved"
+        }
+      ],
+      "result": "確認済みブランド・版番号差分だけのファイルを再固定。VoiceOverの過去の承認記録を維持。",
+      "before": "9d8ffe5494abaef4b1d403db1527de04c7f9816976c4742088a6157a753ae4d7",
+      "after": "43cd5408034a6cd52813febe55b647bf5c5292843bf391417d01ca431833bf7b"
+    },
+    "localization-glossary-25-approval-decision.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 76,
+          "test": "catalog, product source, P4 approval record and Data/QR source are byte-preserved"
+        }
+      ],
+      "result": "名称変更後の3言語と画面を固定。QR処理と従来の翻訳承認記録を維持。",
+      "before": "3cda170cf145aa1b19d4c26e039dbfdb1868cce16709af5671c82d1a181065e3",
+      "after": "d644ae191cbe50b62e9f66edd9c406ed97311bec741fcfbbf96e135ab5fa5d2a"
+    },
+    "localization-glossary-finalization-decision.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 38,
+          "test": "catalog, Japanese UI and Data/QR implementation are byte-preserved"
+        }
+      ],
+      "result": "名称変更後の3言語と画面を固定。用語と承認記録、QRのデータ処理を維持。",
+      "before": "c63156261aceed66fe3eb1e69a39122273fdb6075284df2429b7e2a897327d36",
+      "after": "b4e5431e0179f3d74a0a0b7fe0b6900ed144246c51e56b7b47e549e5b1043803"
+    },
+    "localization-ios-first-entry-language-decision.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 71,
+          "test": "Official 108 v1.1, Official 130, Official 109, the resolver, catalogs, product and Native files are byte-preserved"
+        }
+      ],
+      "result": "名称変更と1.5（101）の記録を反映。言語切替と規約文書・ネイティブ設定の検査を維持。",
+      "before": "8f42b2ea71a3dd2e5c5f04abff1896b2d3a7294f919053bfc181aa76d6b1fae8",
+      "after": "78c1fddd830033880592e0aaff227961b8c3246d932f9c3e20a9f924748ca377"
+    },
+    "match-sharing-stage4.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 121,
+          "test": "Sender QR screen preserves adopted copy, Back and accessibility contract"
+        }
+      ],
+      "result": "相手へのQR読取案内のみ製品名を変更。戻る・読み上げ・QR寸法を維持。",
+      "before": "112a2fae1b49158425a2ab18cf2bf119e11415d77d98aa0fc840cd1990aaa6e2",
+      "after": "027380d4f86eb9f9f5fcc9ddc1877a2b6ded5b5f97b8ac95de8015cf6da957ca"
+    },
+    "match-sharing-stage5a.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 261,
+          "test": "Info.plist states both real camera uses and current Version / Build"
+        }
+      ],
+      "result": "版番号を正式アーカイブに合わせた。両方のカメラ用途を検査。",
+      "before": "8b35684deb74258e92bdad703e584d0d3b9179391ff11d55da0de23cddfad188",
+      "after": "d7b398e64d80be971c1df794097df3609474dbfc5f196b028920754cec22929f"
+    },
+    "native-ios-foundation.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 20,
+          "test": "iOS target is iPhone-only, portrait-only, version 1.4 build 91"
+        },
+        {
+          "originalLine": 35,
+          "test": "Capacitor foundation uses bundled assets without a remote server URL"
+        }
+      ],
+      "result": "1.5（101）とPolysciasの名称に更新。縦画面・端末・同梱資産・オフライン版番号の検査を維持。",
+      "before": "2a5311022a5c8b285d156a0578bbe337c7aa7e5bf25e4a200d6dea5663832b78",
+      "after": "87c78c059ea8fc6ec70e0062390d9f5d8886110dc407bf8057436e71183d7722"
+    },
+    "official-website-v1.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 36,
+          "test": "GitHub Pages website does not replace the app runtime"
+        }
+      ],
+      "result": "アプリのタイトルとビルド番号を更新。配布サイトとの区別を検査。",
+      "before": "4300f20b7052f6147237d2ff1cf26b5db07e5b4baf14e000157dc44bb36813c0",
+      "after": "cd57173bb9eab4595ef7ae45b0b10e8162e27989686e3ed47fec51e7caf980e8"
+    },
+    "p2-7-data-parity-static.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 49,
+          "test": "[P2-7] Match-Sharing / QR pipeline, build4 metrics and demo data are byte-identical to the pre-P2 baseline a841cbc"
+        },
+        {
+          "originalLine": 54,
+          "test": "[P2-7] Backup / CSV / date-stamp producers and the player library reader / writer are source-identical to a841cbc"
+        }
+      ],
+      "result": "QR受信エラー文2か所とバックアップ共有名2か所のみの差分を確認して再固定。ファイル形式と16件の基準データを維持。",
+      "before": "525ef34d55e8e6497b7cd25615254c445fa98c1e5b8a1bafdcd72789a75e02f3",
+      "after": "6620eb99d09a72cd715063182f9aec5de42ca75f7f7b43e1c6f8c2ae9340df66"
+    },
+    "p3-ac-s1-literals.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 29,
+          "test": "AC-S1: every remaining Japanese literal is allow-listed with a reason, and the allow-list has no stale entry"
+        }
+      ],
+      "result": "ページ説明文1項目の名前のみ更新。理由・件数・余剰の検出を維持。",
+      "before": "97fc85265396d379f6d3484c0d74df18089f9c22df8898a7cc150f7c6b4574c5",
+      "after": "97fc85265396d379f6d3484c0d74df18089f9c22df8898a7cc150f7c6b4574c5"
+    },
+    "p4-po-approval.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 20,
+          "test": "every catalog key has an approval record bound to its current ja/en/zh-Hans text"
+        }
+      ],
+      "result": "12キーの3言語を旧承認と比較。全差分が製品名の置換と一致。旧承認を残し新旧の対を追加。",
+      "before": "8f939ca0fb2ac961b2f23000211e6154a6c306f5af39aa5f7d01e8f10aa9d4c7",
+      "after": "1d8d5c52f6803f67f37303387381db28312cfb4e6ac6bbb2dd5ad035f3e079b2"
+    },
+    "p4-u4-paywall.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 41,
+          "test": "ja strings are exactly the former literals (ja UI unchanged)"
+        },
+        {
+          "originalLine": 49,
+          "test": "view states resolve per language; the Pro label and the StoreKit price are language-independent"
+        }
+      ],
+      "result": "日本語・英語・簡体字のFreeとPro表示を更新。通貨・価格・復元・ロード時の検査を維持。",
+      "before": "d4730da9230b2f49b0579866dc6786477d15945d511e150af53af3377ae6cf2c",
+      "after": "390938cad479047b49c5d595db7564a4f6560c53eef5137db69889c0285d490f"
+    },
+    "p4-u8-share-sheet.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 15,
+          "test": "the three strings are fixed by Official 120; ja is exactly the former literal"
+        }
+      ],
+      "result": "3言語の共有名を変更。ファイル名・バックアップ内容と共有引数は従来の契約を検査。",
+      "before": "2bb9fa765b47398c28a0c81481653e13b4442c91fc7f14db1944d1878582cab5",
+      "after": "13f90f6c606ff32fb82c2cc02ba4d5d904e2c47e53d86b82a421206eee37c771"
+    },
+    "physical-rc-identity.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 17,
+          "test": "production iOS bundle ID and icon remain unchanged; display name is Polyscias"
+        },
+        {
+          "originalLine": 27,
+          "test": "physical RC uses an isolated display name, bundle ID, plist, and icon set"
+        }
+      ],
+      "result": "正式版とRCは同じ採用画像。識別子、設定、表示名とアイコンセットの分離を検査。",
+      "before": "41495215a73183d112ce8812e464d2f59d744eb826c7a8df506e56e850c46c51",
+      "after": "4ab2f7afe213e8f26bec13134a5113f3508b911dadec27d816d914a2b1b16b87"
+    },
+    "polyscias-home-brand-gate1.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 20,
+          "test": "other brand surfaces keep the CueScore logo"
+        }
+      ],
+      "result": "起動画面と共通ロゴ4種類の参照を採用画像に更新。ホームの表示サイズは維持。",
+      "before": "d2aa603e417119bb4ca2a3ff3c979063d36166d8a8b399d9aa78f07625619487",
+      "after": "524de9ef6d182d76ae0009787891704688c42ad07fa1bd65ea5e76cc731f40a1"
+    },
+    "polyscias-shadow-harness.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 11,
+          "test": "shadow fixture is pinned to the current shipped Web oracle"
+        }
+      ],
+      "result": "現行Webを別タブで実行。6競技59時点の状態、保存・復元、Free/Proを以前の結果と照合し、参照元ハッシュと日付だけを更新。",
+      "before": "25386df85e431ed5172a9deb0425d481db7fe4671837ae2bef76d5fcbb8f9a3d",
+      "after": "25386df85e431ed5172a9deb0425d481db7fe4671837ae2bef76d5fcbb8f9a3d"
+    },
+    "restore-quota-safety.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 122,
+          "test": "parse, unsupported format, quota, and rollback messages remain distinct"
+        }
+      ],
+      "result": "対応外ファイルのエラーメッセージ内の名称を変更。破損、容量不足、巻き戻し失敗との区別を維持。",
+      "before": "f073e292edacc860f2b6d2eb0e427587bf68db8faf7f89da2c843fa57099a08b",
+      "after": "46aee20806b7afa8bff961e952685bda6c8428232c0c17c482be9aa9555ffd39"
+    },
+    "settings-legal-links.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 43,
+          "test": "Terms, Privacy and Support share an accessible in-page Back control"
+        }
+      ],
+      "result": "法務3ページの読み上げ用の戻り先を更新。操作領域・実際の戻り導線・3ページを検査。",
+      "before": "e3227a40437fe320eb431f54007d480a171dfdebe3cd88642363fc61acf9af6e",
+      "after": "faea2f907f4476ad1d9f9bb8b2fd80fef15dfb63f4bbbf21638460beb05c3466"
+    },
+    "settings-unified-design-implementation.test.mjs": {
+      "assertions": [
+        {
+          "originalLine": 34,
+          "test": "SU-011/060/040/050: existing hooks, plan-state contract, hidden cloud row and data actions are unchanged"
+        }
+      ],
+      "result": "Pro表示名を変更。設定の各操作・未確認時の表示・履歴関連の検査を維持。",
+      "before": "e5cbe571687a5b841ad799746324249a459fc27853d5e7c492963189636bfbf8",
+      "after": "c25e9782f23a9c1b45c55d27de512be0c5ee2acd252243cc1260b4b5875b5c7b"
+    }
+  }
+}

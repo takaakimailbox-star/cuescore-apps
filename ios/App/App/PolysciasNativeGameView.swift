@@ -15,6 +15,32 @@ final class PolysciasNativeGameModel: ObservableObject {
     /// SCORE-PO-REVIEW-20261130-2358 item 6: the next-input position shown on the board (display only).
     @Published private(set) var nextInput: PolysciasNextInput?
     @Published var saveFailedMessage: String?
+    enum EightSheet: Equatable, Identifiable {
+        case open(Int), otherBall(Int), finish, confirm(PolysciasPool.Engine.EightFinish), breakEight, illegalBreak
+        var id: String { String(describing: self) }
+    }
+    @Published var eightSheet: EightSheet?
+    var eight: PolysciasPool.Engine? {
+        guard case .pool(let engine)? = session.engine, engine.discipline == .eightBall else { return nil }
+        return engine
+    }
+    var shooter: Int { session.snapshot?["current"] == .number(2) ? 2 : 1 }
+    func playerName(_ slot: Int) -> String {
+        PolysciasThreeCushion.jsStringOrEmpty(session.snapshot?["playerNames"]?[String(slot)])
+    }
+    func tapBall(_ ball: Int) {
+        guard let eight else { perform(.pocket(ball)); return }
+        if ball == 8 {
+            eightSheet = eight.canCallEight ? .finish : .confirm(.early)
+        } else if let low = eight.lowPlayer {
+            if (low == shooter) == (ball < 8) { perform(.pocket(ball)) }
+            else { eightSheet = .otherBall(ball) }
+        } else { eightSheet = .open(ball) }
+    }
+    func acceptEight(_ operation: PolysciasNativeMatchSession.Operation) {
+        eightSheet = nil
+        perform(operation)
+    }
     @Published var dialog: Dialog?
     let session: PolysciasNativeMatchSession
     let catalog: PolysciasCatalog
@@ -48,6 +74,19 @@ final class PolysciasNativeGameModel: ObservableObject {
                 if prompt.players[i].avatarSource == PolysciasScorePayloadBuilder.defaultAvatar, let source = registeredAvatars[prompt.players[i].slot] {
                     decoded.breakPrompt?.players[i].avatarSource = source
                 }
+            }
+        }
+        if let eight {
+            if session.snapshot?["pendingBreakBallsV696"] == .array([]) {
+                decoded.breakPrompt?.illegalEight = session.snapshot?["pendingBreakIllegalV696"] == .bool(true)
+            }
+            for index in decoded.players.indices {
+                if let remaining = eight.eightRemaining(for: index + 1) {
+                    let isLow = eight.lowPlayer == index + 1
+                    let group = isLow ? "ロー" : "ハイ"
+                    decoded.players[index].eightLow = isLow
+                    decoded.players[index].eightLabel = remaining == 0 ? "\(group)｜次は⑧" : "\(group)｜残り\(remaining)球"
+                } else { decoded.players[index].eightLabel = "グループ未決定" }
             }
         }
         nextInput = Self.nextInput(session.snapshot, decoded)
@@ -120,10 +159,16 @@ final class PolysciasNativeGameModel: ObservableObject {
     func breakControl(_ kind: String, _ value: Int?) {
         switch kind {
         case "ball": if let value { perform(.breakBall(value)) }
+        case "illegal": perform(.breakSpecial("illegal"))
         case "scratch": perform(.breakSpecial("scratch"))
         case "pushout": perform(.breakSpecial("push_out"))
         case "player": if let value { perform(.breakPlayer(value)) }
-        case "save": perform(.breakSave)
+        case "save":
+            if eight != nil, case .array(let picks)? = session.snapshot?["pendingBreakBallsV696"], picks.contains(.number(8)) {
+                eightSheet = .breakEight
+            } else if eight != nil && session.snapshot?["pendingBreakIllegalV696"] == .bool(true) {
+                eightSheet = .illegalBreak
+            } else { perform(.breakSave) }
         case "back": breakBack()
         default: break
         }
@@ -165,7 +210,7 @@ struct PolysciasNativeGameView: View {
         Group {
             if let payload = model.payload {
                 PolysciasScoreView(payload: payload,
-                                   onBall: { model.perform(.pocket($0)) },
+                                   onBall: { model.tapBall($0) },
                                    onAction: { model.action($0) },
                                    onBreak: { kind, value in model.breakControl(kind, value) },
                                    shotClock: model.flow?.shotClock,
@@ -173,6 +218,13 @@ struct PolysciasNativeGameView: View {
             } else {
                 ProgressView()
             }
+        }
+        .sheet(item: $model.eightSheet) { sheet in
+            if #available(iOS 16.0, *) {
+                eightControls(sheet).padding(20)
+                    .presentationDetents(sheet == .finish ? [.large] : [.medium, .large])
+                    .presentationDragIndicator(.visible)
+            } else { eightControls(sheet).padding(20) }
         }
         .alert(model.saveFailedMessage ?? "", isPresented: Binding(get: { model.saveFailedMessage != nil }, set: { if !$0 { model.retrySave() } })) {
             Button("OK") { model.retrySave() }
@@ -190,4 +242,62 @@ struct PolysciasNativeGameView: View {
             Button(model.t("p3.3da5c185")) { model.confirmDialog(true) }
         } message: { Text(model.t("p3.5398641b")) }
     }
+    @ViewBuilder
+    private func eightControls(_ sheet: PolysciasNativeGameModel.EightSheet) -> some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                switch sheet {
+                case .open(let ball):
+                    Text("球のグループを決めますか？").font(.headline)
+                    Text("\(ball)番を指定したポケットに入れた場合は、\(model.playerName(model.shooter))さんの担当が決まります。")
+                    choice(ball < 8 ? "ローで確定" : "ハイで確定") { model.acceptEight(.pocket(ball)) }
+                    choice("偶然の入球・未決定のまま") { model.acceptEight(.incidentalEightBall(ball)) }
+                case .otherBall(let ball):
+                    Text("相手の球が入りました").font(.headline)
+                    choice("\(ball)番の入球を記録") { model.acceptEight(.incidentalEightBall(ball)) }
+                case .illegalBreak:
+                    let breaker = model.session.snapshot?["pendingBreakPlayerV61"] == .number(2) ? 2 : 1
+                    Text("不正ブレイク").font(.headline)
+                    Text("\(model.playerName(3 - breaker))さんが選びます")
+                    choice("現在の配置で続行") { model.acceptEight(.breakSave) }
+                    choice("自分が再ブレイク") { model.acceptEight(.eightRerack) }
+                    choice("元の選手が再ブレイク") { model.acceptEight(.eightOriginalRerack) }
+                case .breakEight:
+                    let breaker = model.session.snapshot?["pendingBreakPlayerV61"] == .number(2) ? 2 : 1
+                    let foul = model.session.snapshot?["pendingBreakScratchV696"] == .bool(true)
+                    Text("ブレイクで⑧が入りました").font(.headline)
+                    Text("\(model.playerName(foul ? 3 - breaker : breaker))さんが選びます")
+                    choice(foul ? "⑧を戻す・ヘッドライン後方から手球フリー" : "⑧を戻して続行") { model.acceptEight(.breakSave) }
+                    choice("組み直して再ブレイク") { model.acceptEight(.eightRerack) }
+                case .finish:
+                    Text("⑧の結果").font(.headline)
+                    if model.eight?.lastOwnBallJustEntered == true {
+                        Text("最後の自球と⑧は同じショットでしたか？")
+                        choice("同じショットで入った") { model.eightSheet = .confirm(.sameShot) }
+                    }
+                    choice("⑧を指定ポケットに入れた") { model.eightSheet = .confirm(.called) }
+                    choice("⑧が指定外のポケットに入った") { model.eightSheet = .confirm(.wrongPocket) }
+                    choice("⑧入球とファウル") { model.eightSheet = .confirm(.foul) }
+                    choice("⑧が台の外に出た") { model.eightSheet = .confirm(.offTable) }
+                case .confirm(let finish):
+                    Image(systemName: "8.circle.fill").font(.system(size: 42)).accessibilityHidden(true)
+                    Text(finish == .offTable ? "⑧が台の外に出ました" : "⑧が入りました").font(.title2.bold())
+                    let winner = model.playerName(finish == .called ? model.shooter : 3 - model.shooter)
+                    if finish == .early, let left = model.eight?.eightRemaining(for: model.shooter) {
+                        let group = model.eight?.lowPlayer == model.shooter ? "ロー" : "ハイ"
+                        Text("\(model.playerName(model.shooter))さんの\(group)は残り\(left)球です。")
+                    } else { Text(finish.label) }
+                    Text("\(winner)さんがこのラックを獲得します。")
+                    choice("\(winner)さんの獲得で確定") { model.acceptEight(.finishEight(finish)) }
+                }
+                Button("入力に戻る") { model.eightSheet = nil }.frame(minHeight: 44)
+            }.frame(maxWidth: .infinity)
+        }
+    }
+
+    private func choice(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) { Text(title).frame(maxWidth: .infinity, minHeight: 38) }
+            .buttonStyle(.borderedProminent).tint(PolysciasTheme.ink)
+    }
+
 }

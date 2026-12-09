@@ -54,7 +54,7 @@ test("shipped Web expressions and adopted native race presets match their specif
   assert.match(swift, /case \.straightPool: return \[30, 60, 90\]/);
   assert.match(swift, /case \.rotation: return \[61, 120, 180, 300\]/);
   assert.match(swift, /case \.threeCushion: return Array\(7\.\.\.40\)/);
-  assert.match(swift, /case \.nineBall, \.tenBall: return Array\(1\.\.\.10\)/);
+  assert.match(swift, /case \.eightBall, \.nineBall, \.tenBall: return Array\(1\.\.\.10\)/);
 });
 
 test("the Swift core stays Foundation-only and read-side (no storage writes, no product identifiers)", () => {

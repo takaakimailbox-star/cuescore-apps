@@ -56,7 +56,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
     @Published private(set) var screen: Screen = .home {
         didSet { if oldValue != screen { shotClockScreenChanged(from: oldValue) } }
     }
-    /// CueScore Shot Clock v1 (public shotclock-v1.js): its own key only ("cueScore.shotClock.v1"); never touches match / history / Backup data.
+    /// Polyscias Shot Clock v1 (public shotclock-v1.js): its own key only ("cueScore.shotClock.v1"); never touches match / history / Backup data.
     lazy var shotClock = PolysciasShotClockModel(read: { [unowned self] in self.raw(PolysciasShotClock.key) },
                                                  write: { [unowned self] in try? self.store.setValue($0, forKey: PolysciasShotClock.key) },
                                                  t: { [unowned self] key, params in self.t(key, params) })
@@ -99,7 +99,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
     @Published private(set) var hubModel: PolysciasPlayerHub.Model?
     private(set) var hubPlayerId: String?
     private var hubStates: [String: (discipline: String, tab: String)] = [:]
-    /// The CueScore Pro screen (monetization-v1.js `open(source, {replay})`): personalBest / analysis / opponents / historyLimit / backup /
+    /// The Polyscias Pro screen (monetization-v1.js `open(source, {replay})`): personalBest / analysis / opponents / historyLimit / backup /
     /// restore / currentPlan. `replay` runs the gated action after an unlock (close(true)).
     @Published private(set) var proState: PolysciasProScreenState?
     private var proReplay: (() -> Void)?
@@ -118,8 +118,8 @@ final class PolysciasNativeFlowModel: ObservableObject {
 
     static let disciplineKey = "cueScore.selectedDiscipline.v1"
     static let jpaSkillKey = "cueScore.jpa9.skillLevels.v1"
-    static let disciplineNames: [String: String] = ["9ball": "9-Ball", "10ball": "10-Ball", "jpa9": "JPA 9-Ball", "rotation": "Rotation", "straightPool": "14-1", "threeCushion": "3 Cushion"]
-    static let gameTypes: [String: String] = ["rotation": "rotation", "9ball": "nineBall", "10ball": "tenBall", "jpa9": "jpa9Ball", "straightPool": "straightPool", "threeCushion": "threeCushion"]
+    static let disciplineNames: [String: String] = ["8ball": "8-Ball", "9ball": "9-Ball", "10ball": "10-Ball", "jpa9": "JPA 9-Ball", "rotation": "Rotation", "straightPool": "14-1", "threeCushion": "3 Cushion"]
+    static let gameTypes: [String: String] = ["rotation": "rotation", "8ball": "eightBall", "9ball": "nineBall", "10ball": "tenBall", "jpa9": "jpa9Ball", "straightPool": "straightPool", "threeCushion": "threeCushion"]
     static let homeIds: [String: String] = Dictionary(uniqueKeysWithValues: gameTypes.map { ($0.value, $0.key) })
     static let jpaTargets: [Int: Int] = [1: 14, 2: 19, 3: 25, 4: 31, 5: 38, 6: 46, 7: 55, 8: 65, 9: 75]
 
@@ -133,7 +133,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
     private var savedRaces: [String: [String: Int]] = [:]
     static let jpaInitialSkill = PolysciasRaceMemory.initialValue("jpa9") ?? 1
     /// The in-session field of each discipline's Race to (the public player card's data-* attributes).
-    static let raceDataKeys = ["rotation": "rotationRace", "9ball": "nineBallRace", "10ball": "tenBallRace", "straightPool": "straightPoolTarget", "threeCushion": "threeCushionTarget"]
+    static let raceDataKeys = ["rotation": "rotationRace", "8ball": "eightBallRace", "9ball": "nineBallRace", "10ball": "tenBallRace", "straightPool": "straightPoolTarget", "threeCushion": "threeCushionTarget"]
     private var initialSecondPlayerId: String?
 
     struct ResultInfo: Equatable {
@@ -155,7 +155,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
         Task { await entitlement.refresh() }
     }
 
-    // MARK: CueScore Pro screen
+    // MARK: Polyscias Pro screen
 
     func openPro(_ source: String, replay: (() -> Void)? = nil) {
         let key = Self.proSourceKeys[source] != nil ? source : "analysis"
@@ -405,7 +405,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
         var snap = PolysciasHomeSnapshot.empty
         var aria: [String: String] = [:]
         // The public catalog key for JPA is home.discipline.jpa9.aria (data-i18n-aria-label); the others follow the game type.
-        for (homeId, gameType) in Self.gameTypes { aria[homeId] = t("home.discipline.\(gameType == "jpa9Ball" ? "jpa9" : gameType).aria") }
+        for (homeId, gameType) in Self.gameTypes { aria[homeId] = gameType == "eightBall" ? "8-Ball" : t("home.discipline.\(gameType == "jpa9Ball" ? "jpa9" : gameType).aria") }
         var resumeAria = t("home.resume.aria")
         if screen != .game, screen != .result, let s = session.snapshot {
             let registered = [player(PolysciasThreeCushion.jsStringOrEmpty(s["selectedRegisteredPlayer"]?["1"])), player(PolysciasThreeCushion.jsStringOrEmpty(s["selectedRegisteredPlayer"]?["2"]))]
@@ -434,7 +434,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
             return "SL \(n(s["jpa9SkillLevelsV1"]?["1"])) / \(n(s["jpa9SkillLevelsV1"]?["2"])) · Race \(n(s["goals"]?["1"]))-\(n(s["goals"]?["2"]))"
         }
         let type = PolysciasThreeCushion.jsStringOrEmpty(s["activeGameTypeV1"])
-        let label = type == "nineBall" || type == "tenBall" ? "Race to" : type == "threeCushion" ? t("home.condition.startingPoints") : t("home.condition.target")
+        let label = type == "eightBall" || type == "nineBall" || type == "tenBall" ? "Race to" : type == "threeCushion" ? t("home.condition.startingPoints") : t("home.condition.target")
         return "\(label) \(n(s["goals"]?["1"]))-\(n(s["goals"]?["2"]))"
     }
 
@@ -514,7 +514,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
                 slot.value = String(Self.jpaTargets[Int(sl)] ?? 38)
             } else {
                 slot.value = raceText(discipline, index, slot)
-                if discipline == "9ball" || discipline == "10ball" {
+                if discipline == "8ball" || discipline == "9ball" || discipline == "10ball" {
                     slot.value = numberText(max(1, PolysciasThreeCushion.orValue(PolysciasInProgressSnapshot.stringToNumber(slot.value), .nan).nanTo(1)))
                 }
             }
@@ -683,18 +683,19 @@ final class PolysciasNativeFlowModel: ObservableObject {
             rebuildSetup()
             return nil
         }
-        let limit: (Double, Double) = discipline == "9ball" || discipline == "10ball" || discipline == "threeCushion" ? (1, 100) : (1, 1000)
+        let limit: (Double, Double) = discipline == "8ball" || discipline == "9ball" || discipline == "10ball" || discipline == "threeCushion" ? (1, 100) : (1, 1000)
         let parsed = PolysciasInProgressSnapshot.stringToNumber(value)
         guard parsed.isFinite, parsed.rounded(.towardZero) == parsed, parsed >= limit.0, parsed <= limit.1 else {
             return t("p3.6808639c", ["min": numberText(limit.0), "max": numberText(limit.1)])
         }
         let text = numberText(parsed)
         slots[index].value = text
+        if discipline == "8ball" { slots[index].data["eightBallRace"] = text }
         if discipline == "9ball" { slots[index].data["nineBallRace"] = text }
         if discipline == "10ball" { slots[index].data["tenBallRace"] = text }
         if discipline == "threeCushion" { slots[index].data["threeCushionTarget"] = text }
         else if discipline == "straightPool" { slots[index].data["straightPoolTarget"] = text }
-        else if discipline != "9ball" && discipline != "10ball" { slots[index].data["rotationRace"] = text }
+        else if discipline != "8ball" && discipline != "9ball" && discipline != "10ball" { slots[index].data["rotationRace"] = text }
         // SCORE-PO-REVIEW-20261130-2358 item 1: an applied value (preset or a valid "other") is kept for this discipline and slot.
         // Cancel and an invalid "other" never reach here, so they keep the previous value.
         if Self.raceDataKeys[discipline] != nil {
@@ -905,8 +906,8 @@ final class PolysciasNativeFlowModel: ObservableObject {
             func goal(_ side: String) -> Double { let n = PolysciasThreeCushion.jsNumber(r["players"]?[side]?["goal"]); return n.isFinite ? n : 0 }
             let left = goal("1"), right = goal("2")
             func g(_ v: Double) -> String { v != 0 ? PolysciasInProgressSnapshot.jsNumberToString(v) : "—" }
-            let labels = ["9ball": "9-Ball", "10ball": "10-Ball", "rotation": "Rotation", "straightPool": "14-1", "jpa9": "JPA 9-Ball", "threeCushion": "3C"]
-            shareSender = PolysciasShareSender(disciplineLabel: labels[PolysciasMatchDetail.discipline(r)] ?? "CueScore", icon: model.gameIcon, date: model.date, time: model.time,
+            let labels = ["8ball": "8-Ball", "9ball": "9-Ball", "10ball": "10-Ball", "rotation": "Rotation", "straightPool": "14-1", "jpa9": "JPA 9-Ball", "threeCushion": "3C"]
+            shareSender = PolysciasShareSender(disciplineLabel: labels[PolysciasMatchDetail.discipline(r)] ?? "Polyscias", icon: model.gameIcon, date: model.date, time: model.time,
                                                p1: name("1", "Player1"), p2: name("2", "Player2"), s1: score("1"), s2: score("2"),
                                                condition: "Race to \(g(left != 0 ? left : right))-\(g(right != 0 ? right : left))", qr: prepared.qr)
         } catch let e as PolysciasMatchSharing.Failure {
@@ -980,7 +981,7 @@ final class PolysciasNativeFlowModel: ObservableObject {
     /// The last link requested from the hub (Debug digest).
     @Published var hubLinkTarget: String?
 
-    /// Pages opened from the hub (CueScore Player Journey v2.0 + trends), newest last; all stay alive so each keeps its scroll position.
+    /// Pages opened from the hub (Polyscias Player Journey v2.0 + trends), newest last; all stay alive so each keeps its scroll position.
     enum JourneyPage {
         case history(opponentKey: String?, model: PolysciasPlayerJourney.HistoryModel)
         case rivals(PolysciasPlayerJourney.RivalsModel)

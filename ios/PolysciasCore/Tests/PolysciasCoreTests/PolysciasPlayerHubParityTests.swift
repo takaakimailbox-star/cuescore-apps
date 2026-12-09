@@ -42,9 +42,12 @@ final class PolysciasPlayerHubParityTests: XCTestCase {
                 check("avatar", str(v["avatar"]), m.avatar); check("avatarAlt", str(v["avatarAlt"]), m.avatarAlt)
                 check("name", str(v["name"]), m.name); check("main", str(v["badgeMain"]), m.badgeMain ?? "")
                 check("disciplineAria", str(v["disciplineAria"]), m.disciplineAria); check("tabsAria", str(v["tabsAria"]), m.tabsAria)
-                let ds = arr(v["disciplines"]); check("disciplines.count", String(ds.count), String(m.disciplines.count))
-                for (i, d) in ds.enumerated() where i < m.disciplines.count {
-                    check("d\(i)", "\(str(d["id"]))|\(str(d["aria"]))|\(bool(d["selected"]))|\(str(d["icon"]))", "\(m.disciplines[i].id)|\(m.disciplines[i].aria)|\(m.disciplines[i].selected)|\(m.disciplines[i].icon)")
+                let ds = arr(v["disciplines"])
+                check("8-Ball filter", "8ball|8-Ball|assets/icons/games/game-8ball.svg", m.disciplines.first.map { "\($0.id)|\($0.aria)|\($0.icon)" } ?? "")
+                let legacy = Array(m.disciplines.dropFirst())
+                check("disciplines.count", String(ds.count), String(legacy.count))
+                for (i, d) in ds.enumerated() where i < legacy.count {
+                    check("d\(i)", "\(str(d["id"]))|\(str(d["aria"]))|\(bool(d["selected"]))|\(str(d["icon"]))", "\(legacy[i].id)|\(legacy[i].aria)|\(legacy[i].selected)|\(legacy[i].icon)")
                 }
                 let tabs = arr(v["tabs"]); check("tabs.count", String(tabs.count), String(m.tabs.count))
                 for (i, x) in tabs.enumerated() where i < m.tabs.count {

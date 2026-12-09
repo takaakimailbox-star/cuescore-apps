@@ -1,0 +1,53 @@
+{
+  "scope": "PO-approved product-name replacement only, 2026-12-06. Previous translation decisions and review status are retained.",
+  "keys": {
+    "boot.splash.aria": {
+      "before": "12627e20462f4751",
+      "after": "9b82ca8d081dbe0e"
+    },
+    "settings.legal.frameTitle": {
+      "before": "c6128ce221dbf275",
+      "after": "8a353e7862031b39"
+    },
+    "p3.176e56bb": {
+      "before": "43bf7547183f5196",
+      "after": "d2e750a25ce26ac3"
+    },
+    "p3.401db4a9": {
+      "before": "495bb2c547af029f",
+      "after": "3c4d724fd541bc25"
+    },
+    "p3.410ed456": {
+      "before": "720f4a850e3c6939",
+      "after": "629903bea8fa09df"
+    },
+    "p3.652df53d": {
+      "before": "128d84fb3186939d",
+      "after": "1417f95354892e4d"
+    },
+    "p3.699efd71": {
+      "before": "a75dde671fe93c2c",
+      "after": "47402e07ce26deb4"
+    },
+    "p3.be9b322f": {
+      "before": "66f64e50d2c53138",
+      "after": "782e1ef304ac897b"
+    },
+    "p3.e6909272": {
+      "before": "221acdbe1de13744",
+      "after": "d1cce5563493efe5"
+    },
+    "p3.f0bb2f87": {
+      "before": "92f5937f28756f61",
+      "after": "d703da564b7e1c41"
+    },
+    "p3.f2710d9c": {
+      "before": "2586df803e7b79a2",
+      "after": "0a1d518d6de5d3bc"
+    },
+    "p3.f2a1f27a": {
+      "before": "44738a2e2f44bb4c",
+      "after": "fd7e447766533308"
+    }
+  }
+}

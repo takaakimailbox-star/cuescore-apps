@@ -74,14 +74,14 @@ test("Official 108 v1.1, Official 130, Official 109, the resolver, catalogs, pro
     "docs/official/130_CueScore_Localization_AC13_VoiceOver_Release_Requirement_Decision.md": "d9850a3a54603bf848c2e7149ae716ec4c6ab3f8d04777b8dc7fead114ab6328",
     "docs/official/109_CueScore_Localization_Glossary.md": "5f1eb130eb07025c5b587558093117f17ac382de137932a58e0e64e1a6540a9e",
     "i18n-v1.js": "e3a5909a0007c7d28c13ae1b96e0cb9671065302a459ebf1ec343ac77ceb10c7",
-    "index.html": "d220d1cbcabe9a0c760d730aee144f116390a599114dae6b55061ddbd42b87d1",
-    "monetization-v1.js": "9da40f6be8c3dd5c2bb2535325a6bc83a890ad16e38d649e44315222115f6c60",
-    "i18n-catalog-ja-v1.js": "8e143e25570f13da4f0cae16f9812cc0b87eae00f2e4ff1f01f9a4e41c2bb1c4",
-    "i18n-catalog-en-v1.js": "cb6e0d797835e13e7978ec9d5944bd9554a63c19cc13ca780a0ac190979a28ce",
-    "i18n-catalog-zh-hans-v1.js": "1322bf99ba7288352e7db1dfaacc515dfd7028af92fd8adef92f4387b4c4f456",
+    "index.html": "d99780ac524c0a4f6d9739b8eac008c4b255cb17585681c0aedc97a1595893a7",
+    "monetization-v1.js": "1823c49af681f611d0c2241d47b09b89a717a7266b3acc3d62d1b08734c5ab8b",
+    "i18n-catalog-ja-v1.js": "34603553f1605703cb4eb6bf685d8f0e3b5bff67f46b8ea78a0377196e961550",
+    "i18n-catalog-en-v1.js": "2b53a3892d50081425643f005e78657f98e220ccf720a0cb663f91951403311c",
+    "i18n-catalog-zh-hans-v1.js": "025361fbd69b918725d2df2771111ffb2daab3a78e1b345cb8847e43dc3c50d8",
     "sw.js": "a8693023e510c03976d0df4f107373130b0639210daf89865190c054260d01c0",
     // The native integration added 35 file references to the D3 project without changing build settings.
-    "ios/App/App.xcodeproj/project.pbxproj": "358a9dca4b66b039ff1b64c0022812e8d8f434a7cc32922f4ea561d430feae5d",
+    "ios/App/App.xcodeproj/project.pbxproj": "ca54a70b3cdd7bdb94c3ae8dbec3658932f353cce612719220d2eaf9c2d83b43",
     "ios/App/App/Info.plist": "fb3e7ff1919209f2fa0e03b9d9993eb0d242fab5cc12aaf15ea6f5c1f59a67fd",
     "ios/App/App/Info-ScoreRC.plist": "d88d48616c0c55645c1ca38914a6220baa23b770c5f69d212b74f58ab1a025de"
 };

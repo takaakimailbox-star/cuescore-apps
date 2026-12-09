@@ -17,9 +17,9 @@ test("SwiftUI Home remains compiled inside the approved whole-app native root", 
   assert.doesNotMatch(home, /MatchSetupView|MatchScoringView|HistoryView|SettingsView/);
 });
 
-test("Home preserves the adopted six-discipline order and one-screen routes", () => {
+test("Home preserves the adopted seven-discipline order and one-screen routes", () => {
   const ids = [...home.matchAll(/Discipline\(id: "([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(ids, ["9ball", "10ball", "jpa9", "rotation", "straightPool", "threeCushion"]);
+  assert.deepEqual(ids, ["9ball", "8ball", "10ball", "jpa9", "rotation", "straightPool", "threeCushion"]);
   assert.match(bridge, /#cueDisciplineSwitcherV1 \[data-discipline=/);
   assert.match(bridge, /window\.CueScoreNavigationPhase1\?\.openRoot/);
 });

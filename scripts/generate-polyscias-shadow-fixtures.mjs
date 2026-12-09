@@ -245,7 +245,7 @@ const contracts = await getBoundaryAndBackupOracle();
 const entitlementMatrix = { free: await entitlement("free"), pro: await entitlement("pro") };
 const fixture = {
   schemaVersion: 1,
-  generatedAt: "2026-11-15T00:00:00+09:00",
+  generatedAt: "2026-12-09T00:00:00+09:00",
   oracle: { file: "index.html", sha256: sourceSha256, owner: "Web", swiftWritesProductStorage: false },
   gameplay,
   contracts,

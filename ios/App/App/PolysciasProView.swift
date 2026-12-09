@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Polyscias full-native Gate3 G3C (2026-11-26): the CueScore Pro screen (monetization-v1.js overlay + monetization-v1.css): white 58 pt header with
+// Polyscias full-native Gate3 G3C (2026-11-26): the Polyscias Pro screen (monetization-v1.js overlay + monetization-v1.css): white 58 pt header with
 // a 44 pt back, logo mark 52 pt, title 27 pt, lead, five value rows (39 pt, green check), price (product state), "Pro active", one-time note,
 // 44 pt black purchase (hidden for Pro, disabled until the product is ready or while busy, spinner when busy), 44 pt restore, status line
 // (source text on open, progress / success / error messages). The same product ID and outcomes as Build99 (PolysciasEntitlement).
@@ -54,15 +54,15 @@ struct PolysciasProView: View {
             HStack(spacing: 0) {
                 Button(action: onBack) { Image(systemName: "chevron.left").font(.system(size: 22, weight: .light)).foregroundColor(ink).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel(t("p3.60a1005b")).accessibilityIdentifier("polyscias.pro.back").frame(width: 52)
-                Text("CueScore Pro").font(.system(size: 20, weight: .bold)).foregroundColor(ink).frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+                Text("Polyscias Pro").font(.system(size: 20, weight: .bold)).foregroundColor(ink).frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
                 Color.clear.frame(width: 52, height: 1)
             }
             .padding(.horizontal, 12).frame(minHeight: 58).background(Color.white)
             .overlay(Rectangle().fill(Color(red: 226 / 255, green: 225 / 255, blue: 221 / 255)).frame(height: 1), alignment: .bottom)
             ScrollView {
                 VStack(spacing: 0) {
-                    PolysciasLogoMark().fill(Color(red: 17 / 255, green: 17 / 255, blue: 17 / 255)).frame(width: 52, height: 52).padding(.bottom, 7).accessibilityHidden(true)
-                    Text("CueScore Pro").font(.system(size: 27, weight: .bold)).kerning(-0.95).foregroundColor(ink)
+                    Image("PolysciasAppMark").resizable().scaledToFit().frame(width: 52, height: 52).padding(.bottom, 7).accessibilityHidden(true)
+                    Text("Polyscias Pro").font(.system(size: 27, weight: .bold)).kerning(-0.95).foregroundColor(ink)
                     Text(t("p3.28ada19f") + "\n" + t("p3.e5acda29")).font(.system(size: 15, weight: .semibold)).foregroundColor(Color(red: 73 / 255, green: 73 / 255, blue: 69 / 255))
                         .multilineTextAlignment(.center).lineSpacing(5).padding(.top, 7)
                     VStack(spacing: 0) {
@@ -115,7 +115,7 @@ struct PolysciasProView: View {
             }
         }
         .background(Color(red: 247 / 255, green: 247 / 255, blue: 245 / 255).ignoresSafeArea())
-        .accessibilityElement(children: .contain).accessibilityLabel("CueScore Pro")
+        .accessibilityElement(children: .contain).accessibilityLabel("Polyscias Pro")
         .accessibilityIdentifier("polyscias.pro")
     }
 }

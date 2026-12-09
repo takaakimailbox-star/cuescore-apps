@@ -17,23 +17,23 @@ test("native runtime skips Service Worker while the PWA registration remains int
   assert.match(html, /navigator\.serviceWorker\.register\("\.\/sw\.js"/);
 });
 
-test("iOS target is iPhone-only, portrait-only, version 1.4 build 91", () => {
+test("iOS target is iPhone-only, portrait-only, version 1.5 build 101", () => {
   assert.doesNotMatch(project, /TARGETED_DEVICE_FAMILY = "1,2"/);
   assert.match(project, /TARGETED_DEVICE_FAMILY = 1;/);
-  assert.match(project, /MARKETING_VERSION = 1\.4;/);
-  assert.match(project, /CURRENT_PROJECT_VERSION = 99;/);
+  assert.match(project, /MARKETING_VERSION = 1\.5;/);
+  assert.match(project, /CURRENT_PROJECT_VERSION = 101;/);
   assert.match(infoPlist, /UIInterfaceOrientationPortrait/);
   assert.doesNotMatch(infoPlist, /UIInterfaceOrientationLandscape/);
   assert.doesNotMatch(infoPlist, /UISupportedInterfaceOrientations~ipad/);
-  assert.match(html, /const CUESCORE_APP_VERSION = "1\.4";/);
-  assert.match(html, /const RELEASE_LABEL = 'Version 1\.4';/);
-  assert.match(html, /const DISPLAY_VERSION = 'version 1\.4';/);
+  assert.match(html, /const CUESCORE_APP_VERSION = "1\.5";/);
+  assert.match(html, /const RELEASE_LABEL = 'Version 1\.5';/);
+  assert.match(html, /const DISPLAY_VERSION = 'version 1\.5';/);
   assert.match(serviceWorker, /const APP_VERSION = "2\.0-build99-setupux-v1";/);
   assert.match(html, /const PWA_VERSION = "2\.0-build99-setupux-v1";/);
 });
 
 test("Capacitor foundation uses bundled assets without a remote server URL", () => {
-  assert.equal(config.appName, "CueScore Apps");
+  assert.equal(config.appName, "Polyscias");
   assert.equal(config.webDir, "native-web");
   assert.equal(config.server, undefined);
   assert.equal(config.ios.contentInset, "never");

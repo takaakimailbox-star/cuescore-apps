@@ -22,15 +22,15 @@ test("unknown entitlement renders checking state without assuming Free", () => {
   });
 });
 
-test("confirmed Free renders CueScore Free and the purchase and restore entry", () => {
+test("confirmed Free renders Polyscias Free and the purchase and restore entry", () => {
   assert.deepEqual(diagnostic.planViewState({status: "ready", isPro: false}), {
-    status: "free", label: "CueScore Free", action: "Proを購入・購入を復元"
+    status: "free", label: "Polyscias Free", action: "Proを購入・購入を復元"
   });
 });
 
 test("verified Pro remains visible during a foreground refresh", () => {
   assert.deepEqual(diagnostic.planViewState({status: "loading", isPro: true}), {
-    status: "pro", label: "CueScore Pro ✓", action: "購入・復元について"
+    status: "pro", label: "Polyscias Pro ✓", action: "購入・復元について"
   });
 });
 

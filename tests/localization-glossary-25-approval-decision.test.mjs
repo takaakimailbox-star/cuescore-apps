@@ -75,10 +75,10 @@ test("G14 and G25 remain PENDING and Official 109 remains unpublished", () => {
 
 test("catalog, product source, P4 approval record and Data/QR source are byte-preserved", () => {
   const expected = {
-    "index.html": "d220d1cbcabe9a0c760d730aee144f116390a599114dae6b55061ddbd42b87d1",
-    "i18n-catalog-ja-v1.js": "8e143e25570f13da4f0cae16f9812cc0b87eae00f2e4ff1f01f9a4e41c2bb1c4",
-    "i18n-catalog-en-v1.js": "cb6e0d797835e13e7978ec9d5944bd9554a63c19cc13ca780a0ac190979a28ce",
-    "i18n-catalog-zh-hans-v1.js": "1322bf99ba7288352e7db1dfaacc515dfd7028af92fd8adef92f4387b4c4f456",
+    "index.html": "d99780ac524c0a4f6d9739b8eac008c4b255cb17585681c0aedc97a1595893a7",
+    "i18n-catalog-ja-v1.js": "34603553f1605703cb4eb6bf685d8f0e3b5bff67f46b8ea78a0377196e961550",
+    "i18n-catalog-en-v1.js": "2b53a3892d50081425643f005e78657f98e220ccf720a0cb663f91951403311c",
+    "i18n-catalog-zh-hans-v1.js": "025361fbd69b918725d2df2771111ffb2daab3a78e1b345cb8847e43dc3c50d8",
     "match-sharing-adapters-v1.js": "f10ac88ee5ba7317b75b4ba5f11d654bb2547503c6b15df783e7be0cb8170ea5",
     "match-sharing-validation-v1.js": "4399a8a63818ce2a687a78dc5fb2c157e2f239f71f2f44f36463cc75cace1aee",
     "tests/fixtures/p4/po-approval.json": "a06df95336c6961647504755600ccfeb60efd2b53e5e71696cace6fe468f599b",

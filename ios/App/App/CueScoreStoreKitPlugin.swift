@@ -62,7 +62,7 @@ public final class CueScoreStoreKitPlugin: CAPPlugin, CAPBridgedPlugin {
                 let products = try await Product.products(for: [Self.proProductID])
                 guard let product = products.first else {
                     call.reject(
-                        "CueScore Pro is not available in the current storefront.",
+                        "Polyscias Pro is not available in the current storefront.",
                         "PRODUCTS_EMPTY",
                         nil,
                         [
@@ -89,7 +89,7 @@ public final class CueScoreStoreKitPlugin: CAPPlugin, CAPBridgedPlugin {
             } catch {
                 let nsError = error as NSError
                 call.reject(
-                    "Unable to load CueScore Pro.",
+                    "Unable to load Polyscias Pro.",
                     "STOREKIT_ERROR",
                     error,
                     [
@@ -130,7 +130,7 @@ public final class CueScoreStoreKitPlugin: CAPPlugin, CAPBridgedPlugin {
                 )
                 guard let product else {
                     call.reject(
-                        "CueScore Pro is not available in the current storefront.",
+                        "Polyscias Pro is not available in the current storefront.",
                         "PRODUCTS_EMPTY",
                         nil,
                         ["phase": phase, "productsCount": products.count]
@@ -199,7 +199,7 @@ public final class CueScoreStoreKitPlugin: CAPPlugin, CAPBridgedPlugin {
                     "errorCode": nsError.code
                 ]
                 await emitPurchaseDiagnostic("PURCHASE_THROW", details)
-                call.reject("Unable to purchase CueScore Pro.", "PURCHASE_ERROR", error, details)
+                call.reject("Unable to purchase Polyscias Pro.", "PURCHASE_ERROR", error, details)
             }
         }
     }

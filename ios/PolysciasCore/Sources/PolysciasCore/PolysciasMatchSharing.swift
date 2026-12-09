@@ -196,7 +196,7 @@ public enum PolysciasMatchSharing {
         return value
     }
     public static func isExportEligible(_ record: J?, demoMode: Bool = false) -> Bool {
-        if demoMode { return false }
+        if demoMode || record?["gameType"] == .string("eightBall") { return false } // QR v1 has no eight-ball discipline code.
         guard isObject(record), truthy(record?["id"]), truthy(record?["players"]) else { return false }
         guard truthy(record?["endedAt"]), case .string(let r)? = record?["result"], results.contains(r) else { return false }
         return [0.0, 1.0, 2.0].contains(number(record?["winner"]))

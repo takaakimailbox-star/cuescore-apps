@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "CueScore Apps",
-  "short_name": "CueScore",
-  "description": "複数のキュースポーツに対応するCueScore統合アプリ。試合記録、分析、履歴、統計をオフラインでも利用できます。",
+  "name": "Polyscias",
+  "short_name": "Polyscias",
+  "description": "複数のキュースポーツに対応するPolyscias統合アプリ。試合記録、分析、履歴、統計をオフラインでも利用できます。",
   "lang": "ja",
   "start_url": "./index.html",
   "scope": "./",

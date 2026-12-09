@@ -17,11 +17,14 @@ test("Home heading uses the adopted Polyscias wordmark through the shared logo h
   assert.equal((html.match(/data-cuescore-logo="polyscias-wordmark"/g) || []).length, 1);
 });
 
-test("other brand surfaces keep the CueScore logo", () => {
-  assert.match(html, /<img src="src\/assets\/logo\/CueScore_Logo_Horizontal_White\.svg" alt="CueScore">/);
+test("the splash and shared logo variants use the adopted Polyscias assets", () => {
+  assert.match(html, /<img src="src\/assets\/logo\/Polyscias_Wordmark_DeepGreen\.png" alt="Polyscias">/);
   assert.match(html, /<div class="analytics-brand-v1"><span data-cuescore-logo="horizontal-black"><\/span><\/div>/);
-  for (const variant of ["horizontal-black", "horizontal-white", "mark-black", "mark-white"]) {
-    assert.match(html, new RegExp(`"${variant}":"src/assets/logo/CueScore_`));
+  for (const variant of ["horizontal-black", "horizontal-white"]) {
+    assert.ok(html.includes(`"${variant}":"${wordmark}"`));
+  }
+  for (const variant of ["mark-black", "mark-white"]) {
+    assert.ok(html.includes(`"${variant}":"icons/cuescore-app-icon-180.png"`));
   }
 });
 
@@ -47,7 +50,7 @@ test("device display names: production Polyscias, separate check app Polyscias R
   assert.match(text("ios/App/App.xcodeproj/project.pbxproj"), /PRODUCT_BUNDLE_IDENTIFIER = com\.takaakimailboxstar\.cuescoreapps;/);
 });
 
-test("the private A-6 check icon is a 1024 opaque PNG used only by the separate check app", () => {
+test("the private A-6 check icon is a 1024 opaque PNG in the separate check app asset set", () => {
   const png = read("ios/App/App/Assets.xcassets/AppIconRC.appiconset/AppIconRC-512@2x.png");
   assert.equal(png.readUInt32BE(16), 1024);
   assert.equal(png.readUInt32BE(20), 1024);

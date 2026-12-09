@@ -82,7 +82,7 @@ struct PolysciasPlayerDeleteConfirmView: View {
 /// refresh: verified current entitlement + product; status "ready" when the product loaded or Pro is verified (planViewState free / pro),
 /// otherwise unknown (the plan action stays disabled). purchase: success only for a verified, unrevoked transaction of the product (finished);
 /// cancelled / pending / failure as the public screen shows them. restore: AppStore.sync, then the verified entitlement (success / notFound),
-/// a thrown sync = failure. Transaction.updates are finished and re-read. Local StoreKit testing uses the project's CueScore.storekit only.
+/// a thrown sync = failure. Transaction.updates are finished and re-read. Local StoreKit testing uses the project's Polyscias.storekit only.
 @MainActor
 final class PolysciasEntitlement: ObservableObject {
     static let proProductID = "com.takaakimailboxstar.cuescoreapps.pro"
@@ -207,8 +207,8 @@ extension PolysciasNativeFlowModel {
     func settingsPayload() -> PolysciasSettingsPayload {
         let plan: PolysciasSettingsPayload.Plan
         switch entitlement.status {
-        case .pro: plan = .init(sectionTitle: t("p3.8eec3c60"), accessibility: t("p3.6c5da7f9"), label: "CueScore Pro ✓", status: "pro", actionLabel: t("p3.704b63dc"), actionEnabled: true)
-        case .free: plan = .init(sectionTitle: t("p3.8eec3c60"), accessibility: t("p3.6c5da7f9"), label: "CueScore Free", status: "free", actionLabel: t("p3.a6e5bbef"), actionEnabled: true)
+        case .pro: plan = .init(sectionTitle: t("p3.8eec3c60"), accessibility: t("p3.6c5da7f9"), label: "Polyscias Pro ✓", status: "pro", actionLabel: t("p3.704b63dc"), actionEnabled: true)
+        case .free: plan = .init(sectionTitle: t("p3.8eec3c60"), accessibility: t("p3.6c5da7f9"), label: "Polyscias Free", status: "free", actionLabel: t("p3.a6e5bbef"), actionEnabled: true)
         case .unknown: plan = .init(sectionTitle: t("p3.8eec3c60"), accessibility: t("p3.6c5da7f9"), label: t("p3.bae748a1"), status: "unknown", actionLabel: t("p3.4de0ba27"), actionEnabled: false)
         }
         let badge: String? = entitlement.isPro ? nil : "🔒 Pro"
@@ -218,13 +218,13 @@ extension PolysciasNativeFlowModel {
             .init(action: "delete", title: t("settings.row.delete.title"), subtitle: t("settings.row.delete.sub"), proBadge: nil, disabled: false)
         ]
         let info: [PolysciasSettingsPayload.InfoRow] = [
-            .init(kind: "language", title: t("settings.language.row.title")), .init(kind: "about", title: "About CueScore"),
+            .init(kind: "language", title: t("settings.language.row.title")), .init(kind: "about", title: "About Polyscias"),
             .init(kind: "terms", title: t("settings.legal.terms")), .init(kind: "privacy", title: t("settings.legal.privacy"))
         ]
         let year = Calendar(identifier: .gregorian).component(.year, from: Date())
         return PolysciasSettingsPayload(title: t("settings.title"), plan: plan, dataTitle: t("settings.section.data"), dataRows: rows,
                                         infoTitle: t("settings.section.appInfo"), infoRows: info, legalNote: language != "ja" ? t("p3.61b05c7d") : nil,
-                                        copyright: "© \(year) CueScore Apps")
+                                        copyright: "© \(year) Polyscias")
     }
 
     /// The in-progress match the player delete check looks at (live, or the saved one: deletePlayerByIdV1).

@@ -35,7 +35,7 @@ test("SU-011/060/040/050: existing hooks, plan-state contract, hidden cloud row 
   for (const hook of ['data-settings-plan-action', 'data-settings-action="export"', 'data-settings-action="restore"', 'data-settings-action="delete"', 'data-settings-open-language', 'data-cuescore-about', 'data-settings-legal="terms.html"', 'data-settings-legal="privacy.html"']) assert.ok(settingsTemplate.includes(hook), hook);
   assert.match(settingsTemplate, /data-settings-action="cloud" data-release-feature="cloud-sync" hidden/);
   const monetization = read("monetization-v1.js");
-  assert.match(monetization, /planViewState\(snapshot\)\{if\(snapshot\?\.isPro===true\)return\{status:"pro",label:"CueScore Pro ✓"/);
+  assert.match(monetization, /planViewState\(snapshot\)\{if\(snapshot\?\.isPro===true\)return\{status:"pro",label:"Polyscias Pro ✓"/);
   assert.match(monetization, /return\{status:"unknown",label:"確認中",action:"購入情報を確認中"\}/);
 });
 

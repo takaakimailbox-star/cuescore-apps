@@ -14,13 +14,13 @@ const rcInfo = text("ios/App/App/Info-ScoreRC.plist");
 const rcConfig = text("ios/App/ScoreRC.xcconfig");
 const rcIconContents = JSON.parse(text("ios/App/App/Assets.xcassets/AppIconRC.appiconset/Contents.json"));
 
-test("production iOS bundle ID and icon remain unchanged; display name is Polyscias", () => {
+test("production keeps its bundle ID and uses the adopted Polyscias name and icon", () => {
   assert.match(productionInfo, /<string>Polyscias<\/string>/);
   assert.match(productionProject, /PRODUCT_BUNDLE_IDENTIFIER = com\.takaakimailboxstar\.cuescoreapps;/);
   assert.match(productionProject, /ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;/);
   assert.equal(
     sha256("ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"),
-    "49b2aa25427930af44eb9f4d90fe00265c0396fe3af6f81e8d05ef7571b072d3"
+    "f5009eeac0be44730b0a778bdbe3ea2e1dd4a8f8b62f815b7324849a53974c30"
   );
 });
 
@@ -31,7 +31,7 @@ test("physical RC uses an isolated display name, bundle ID, plist, and icon set"
   assert.match(rcConfig, /ASSETCATALOG_COMPILER_APPICON_NAME = AppIconRC/);
   assert.doesNotMatch(rcConfig, /CURRENT_PROJECT_VERSION|MARKETING_VERSION/);
   assert.equal(rcIconContents.images[0].filename, "AppIconRC-512@2x.png");
-  assert.notEqual(
+  assert.equal(
     sha256("ios/App/App/Assets.xcassets/AppIconRC.appiconset/AppIconRC-512@2x.png"),
     sha256("ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png")
   );

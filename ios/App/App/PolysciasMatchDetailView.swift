@@ -296,6 +296,7 @@ struct PolysciasRemoteSVGIcon: View {
     var body: some View {
         let id: String = {
             if source.contains("jpa") { return "jpa9" }
+            if source.contains("8ball") { return "8ball" }
             if source.contains("10ball") { return "10ball" }
             if source.contains("9ball") { return "9ball" }
             if source.contains("14-1") { return "straightPool" }

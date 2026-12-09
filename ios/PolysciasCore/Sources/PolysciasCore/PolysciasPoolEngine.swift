@@ -20,6 +20,7 @@ public enum PolysciasPool {
     public enum Discipline: String, CaseIterable {
         case rotation
         case straightPool
+        case eightBall
         case nineBall
         case tenBall
         case jpa9Ball
@@ -57,6 +58,7 @@ public enum PolysciasPool {
         switch discipline {
         case .rotation: return Rule(id: "rotation", ballCount: 15, safetyRequiresTurnChange: true, foulRequiresTurnChange: true)
         case .straightPool: return Rule(id: "straightPool", ballCount: 15, safetyRequiresTurnChange: true, foulRequiresTurnChange: true)
+        case .eightBall: return Rule(id: "eightBall", ballCount: 15, safetyRequiresTurnChange: true, foulRequiresTurnChange: true)
         case .nineBall: return Rule(id: "nineBall", ballCount: 9, safetyRequiresTurnChange: true, foulRequiresTurnChange: true)
         case .tenBall: return Rule(id: "tenBall", ballCount: 10, safetyRequiresTurnChange: true, foulRequiresTurnChange: true)
         case .jpa9Ball: return Rule(id: "jpa9Ball", ballCount: 9, safetyRequiresTurnChange: true, foulRequiresTurnChange: true)
@@ -164,12 +166,26 @@ public enum PolysciasPool {
         /// `pocketBall(number)`.
         @discardableResult
         public mutating func pocket(_ ball: Int) -> StepResult {
+            recordPocket(ball, assignGroup: true)
+        }
+
+        private mutating func recordPocket(_ ball: Int, assignGroup: Bool) -> StepResult {
+            if discipline == .eightBall && (ball == 8 || breakScreenOpen) { return result(false, false) }
             guard ball >= 1, Double(ball) <= rule.ballCount else { return result(false, false) }
             let number = Double(ball)
             guard !bool("gameEnded"), !bool("rackEnded"), !bool("foulLocked"), !bool("reviewMode"), !hasUsedBall(number) else { return result(false, false) }
             if pushOutStage == .string("available") { clearPushOutWindow() } // before saveAndDo, as in the Web engine
             save()
             let player = current
+            if discipline == .eightBall && !assignGroup {
+                addUsedBall(number)
+                addItemToCurrent(.number(number))
+                recordAnalysisEvent("incidental_ball", ["player": .number(Double(player)), "ball": .number(number)])
+                return result(true, settle())
+            }
+            if discipline == .eightBall && lowPlayer == nil {
+                setNested([rackStateKey, "lowPlayer"], .number(Double(ball < 8 ? player : 3 - player)))
+            }
             let points = ballPoints(number) // activeBallPointsV1
             let jpaBefore: PolysciasJSONValue? = discipline == .jpa9Ball ? .object([
                 "score": .number(PolysciasThreeCushion.orZero(pair("scores", player))), "rackScore": .number(PolysciasThreeCushion.orZero(pair("rackScores", player))),
@@ -225,6 +241,70 @@ public enum PolysciasPool {
                 state["nextBreakPlayer"] = .number(Double(player))
             }
             return result(true, settle())
+        }
+
+        public var lowPlayer: Int? {
+            guard case .number(let slot)? = state["eightBallState"]?["lowPlayer"] else { return nil }
+            return Int(exactly: slot)
+        }
+
+        public func eightRemaining(for player: Int) -> Int? {
+            guard let lowPlayer else { return nil }
+            return (lowPlayer == player ? 1...7 : 9...15).filter { !hasUsedBall(Double($0)) }.count
+        }
+
+        public var lastOwnBallJustEntered: Bool {
+            guard eightRemaining(for: current) == 0, let previous = undoStack.last,
+                  previous["current"] == state["current"], previous["rack"] == state["rack"],
+                  case .array(let used)? = previous["usedBalls"] else { return false }
+            let group = lowPlayer == current ? 1...7 : 9...15
+            return group.contains { !used.contains(.number(Double($0))) }
+        }
+
+        public enum EightFinish: String, Equatable {
+            case called, early, sameShot, wrongPocket, foul, offTable
+            public var label: String {
+                switch self {
+                case .called: return "⑧入球"
+                case .early: return "⑧早入れ"
+                case .sameShot: return "最後の球と⑧が同時"
+                case .wrongPocket: return "⑧指定外ポケット"
+                case .foul: return "⑧入球とファウル"
+                case .offTable: return "⑧場外"
+                }
+            }
+        }
+
+        public var canCallEight: Bool {
+            if let remaining = eightRemaining(for: current) { return remaining == 0 }
+            return (1...7).allSatisfy { hasUsedBall(Double($0)) } || (9...15).allSatisfy { hasUsedBall(Double($0)) }
+        }
+
+        public mutating func finishEight(_ finish: EightFinish) -> StepResult {
+            guard discipline == .eightBall, !breakScreenOpen, !bool("gameEnded"), !bool("rackEnded"),
+                  !bool("foulLocked"), !bool("reviewMode"), !hasUsedBall(8),
+                  finish != .called || canCallEight,
+                  finish != .early || !canCallEight,
+                  finish != .sameShot || lastOwnBallJustEntered else { return result(false, false) }
+            save()
+            let winner = finish == .called ? current : 3 - current
+            addUsedBall(8)
+            addItemToCurrent(.number(8))
+            addItemToCurrent(.string(finish.label))
+            let name = PolysciasThreeCushion.jsStringOrEmpty(state["playerNames"]?[String(winner)])
+            addItemToCurrent(.string("\(name) 獲得"))
+            if finish == .foul || finish == .offTable {
+                setPair("fouls", current, pair("fouls", current) + 1)
+                recordAnalysisEvent("foul", ["player": .number(Double(current)), "foulType": .string(finish.rawValue)])
+            }
+            if finish == .called { recordAnalysisEvent("ball_pocketed", ["player": .number(Double(current)), "ball": .number(8), "points": .number(0)]) }
+            completeRack(winner: winner, reason: finish.rawValue, details: ["ballNumber": .number(8), "shooter": .number(Double(current))])
+            return result(true, settle())
+        }
+
+        public mutating func incidentalEightBall(_ ball: Int) -> StepResult {
+            guard discipline == .eightBall else { return result(false, false) }
+            return recordPocket(ball, assignGroup: false)
         }
 
         // MARK: JPA 9-Ball dead ball
@@ -416,7 +496,7 @@ public enum PolysciasPool {
                 straightPoolFoul(player)
             case .nineBall, .tenBall:
                 rackGameFoul(player)
-            case .jpa9Ball:
+            case .eightBall, .jpa9Ball:
                 beginManualTurnChange("foul")
             }
             return result(true, settle())
@@ -437,7 +517,7 @@ public enum PolysciasPool {
 
         private var pushOutStage: PolysciasJSONValue? { state["pushOutStateV730"]?["stage"] }
         /// `isNineBallPushOutEnabledV1() && rule.pushOut.enabled` (the rule enables it for 9/10-Ball).
-        private var isPushOutEnabled: Bool { isRackGame && state[rackSettingsKey]?["pushOut"] != .bool(false) }
+        private var isPushOutEnabled: Bool { discipline != .eightBall && isRackGame && state[rackSettingsKey]?["pushOut"] != .bool(false) }
 
         /// `isPushOutAvailableV730()`.
         private var isPushOutAvailable: Bool {
@@ -487,7 +567,7 @@ public enum PolysciasPool {
             let scratchFoul = scratch // cfg.scratchIsFoul is true for 9/10-Ball
             let window = object("pushOutStateV730") ?? [:]
             save()
-            let winningBall: Double = discipline == .tenBall ? 10 : 9
+            let winningBall: Double = discipline == .eightBall ? 8 : discipline == .tenBall ? 10 : 9
             for ball in pocketed where ball != winningBall { addUsedBall(ball) }
             if discipline == .nineBall && pocketed.contains(9) { spotNineBall(reason: "push_out", player: executor) }
             if discipline == .tenBall && pocketed.contains(10) { spotTenBall(reason: "push_out", player: executor) }
@@ -524,7 +604,7 @@ public enum PolysciasPool {
             if scratchFoul {
                 state["pushOutStateV730"] = .null
                 let streak = PolysciasThreeCushion.jsNumber(PolysciasPool.orZeroValue(state[rackStateKey]?["consecutiveFouls"]?[String(executor)]))
-                let threeFoulRule = state[rackSettingsKey]?["threeFoul"] != .bool(false)
+                let threeFoulRule = discipline != .eightBall && state[rackSettingsKey]?["threeFoul"] != .bool(false)
                 appendCommonEvent("FoulCount", "consecutive_foul", ["player": .number(Double(executor)), "count": .number(streak), "threeFoulRule": .bool(threeFoulRule), "source": .string("push_out")])
                 if streak >= 3 && threeFoulRule {
                     completeRack(winner: chooser, reason: "threeFoulLoss", details: ["foulingPlayer": .number(Double(executor)), "consecutiveFouls": .number(3), "source": .string("push_out")])
@@ -609,6 +689,7 @@ public enum PolysciasPool {
             if bool("pendingBreakPreFoulV1") { state["pendingBreakPreFoulV1"] = .bool(false) }
             var picks = array("pendingBreakBallsV696")
             if let index = picks.firstIndex(of: .number(Double(ball))) { picks.remove(at: index) } else { picks.append(.number(Double(ball))) }
+            if discipline == .eightBall && !picks.isEmpty { state["pendingBreakIllegalV696"] = .bool(false) }
             state["pendingBreakBallsV696"] = .array(picks)
             return true
         }
@@ -635,11 +716,11 @@ public enum PolysciasPool {
 
         /// The OK button of the break screen (`saveBreakResultV61` with the screen's current values).
         @discardableResult
-        public mutating func saveBreakFromScreen() -> StepResult {
+        public mutating func saveBreakFromScreen(rerack: Bool = false, originalBreaker: Bool = false) -> StepResult {
             var balls: [Int] = []
             for item in array("pendingBreakBallsV696") { if case .number(let n) = item { balls.append(Int(n)) } }
             return saveBreak(BreakSelection(balls: balls, scratch: bool("pendingBreakScratchV696"), preBreakFoul: bool("pendingBreakPreFoulV1"),
-                                            illegalBreak: bool("pendingBreakIllegalV696"), noIn: bool("pendingBreakNoInV702"), pushOut: bool("pendingBreakPushOutV695")))
+                                            illegalBreak: bool("pendingBreakIllegalV696"), noIn: bool("pendingBreakNoInV702"), pushOut: bool("pendingBreakPushOutV695")), rerack: rerack, originalBreaker: originalBreaker)
         }
 
         /// `canMarkJPADeadV1()` for the score screen (the existing exact port, exposed read-only).
@@ -669,7 +750,7 @@ public enum PolysciasPool {
         /// starts the next rack (`startNextRackWith`, its own Undo entry). Push-out is never armed: the shipped settings fix
         /// `pushOut:false` for 9/10-Ball, so `armPushOutWindowV730` always clears it.
         @discardableResult
-        public mutating func saveBreak(_ selection: BreakSelection) -> StepResult {
+        public mutating func saveBreak(_ selection: BreakSelection, rerack: Bool = false, originalBreaker: Bool = false) -> StepResult {
             // Gate2: Rotation added (its break screen opens at the match start and for each next rack). 14-1 has no break screen in
             // Build99 (openingBreak is forced false), so it stays refused here.
             guard isRackGame || discipline == .jpa9Ball || discipline == .rotation else { return result(false, false) }
@@ -703,7 +784,22 @@ public enum PolysciasPool {
             closeBreakPrompt()
             if startsNextRack && !startNextRack(player: player) { return result(false, false) }
             save()
+            if discipline == .eightBall && state[rackStateKey]?["rackBreaker"] == nil {
+                setNested([rackStateKey, "rackBreaker"], .number(Double(player)))
+            }
             applyBreak(decision, player: player, rackNumber: rackValue)
+            if discipline == .eightBall && decision.illegalBreak && !decision.scratch {
+                setNested([rackStateKey, "ballInHandFor"], .null)
+            }
+            if discipline == .eightBall && rerack && (decision.pocketed.contains(8) || decision.illegalBreak) {
+                let next = decision.foul && !(decision.illegalBreak && originalBreaker) ? 3 - player : player
+                setNested([rackStateKey, "ballInHandFor"], .null)
+                state["usedBalls"] = .array([])
+                state["currentRun"] = .object(["1": .number(0), "2": .number(0)])
+                state["current"] = .number(Double(next))
+                addItemToCurrent(.string("再ブレイク"))
+                _ = openBreakPromptState(player: next, rackNumber: decision.rack, nextRack: false)
+            }
             let recorded = settle()
             state["breakUndoRestoreV697"] = .object(["undoDepth": .number(Double(undoStack.count)), "payload": payload])
             if decision.preBreakFoul && !bool("gameEnded") {
@@ -804,7 +900,7 @@ public enum PolysciasPool {
             // Rack games: the setting (always true after restore()); JPA: the rule (illegalBreakEnabled false).
             let illegalEnabled = isRackGame ? state[rackSettingsKey]?["illegalBreak"] != .bool(false) : false
             let rack = PolysciasThreeCushion.orValue(PolysciasThreeCushion.jsNumber(rackNumber), PolysciasThreeCushion.orValue(PolysciasThreeCushion.jsNumber(state["rack"]), 1))
-            let illegal = illegalEnabled && illegalBreak
+            let illegal = illegalEnabled && illegalBreak && (discipline != .eightBall || pocketed.isEmpty)
             let foul = preBreakFoul || scratch || illegal
             var decision = BreakDecision(player: player, rack: rack, pocketed: pocketed, scratch: scratch, preBreakFoul: preBreakFoul, illegalBreak: illegal,
                                          pushOutRequested: pushOutRequested && isPushOutEnabled && !foul)
@@ -830,6 +926,11 @@ public enum PolysciasPool {
             guard !bool("gameEnded"), bool("rackEnded"), !bool("reviewMode") else { return false }
             if !isRackGame { return startNextRackOther(player: player) }
             save()
+            if discipline == .eightBall, case .object(var eight)? = state[rackStateKey] {
+                eight["lowPlayer"] = .null
+                eight.removeValue(forKey: "rackBreaker")
+                state[rackStateKey] = .object(eight)
+            }
             let completedRack = state["rack"] ?? .null
             let previousPlayer = state["current"] ?? .null
             state["pushOutStateV730"] = .null; state["pushOutInputBallsV730"] = .array([]); state["pushOutInputScratchV730"] = .bool(false)
@@ -952,10 +1053,10 @@ public enum PolysciasPool {
                     "runAfter": .number(pair("currentRun", player)), "source": .string("break_prompt")
                 ], skipCommon: true)
             }
-            let winningBall: Double = discipline == .tenBall ? 10 : 9
+            let winningBall: Double = discipline == .eightBall ? 8 : discipline == .tenBall ? 10 : 9
             if isRackGame {
                 for ball in decision.pocketed {
-                    if ball == winningBall && decision.foul { continue }
+                    if ball == winningBall && (discipline == .eightBall || decision.foul) { continue }
                     addUsedBall(ball)
                     setPair("currentRun", player, pair("currentRun", player) + 1)
                     if pair("currentRun", player) > pair("maxRun", player) { setPair("maxRun", player, pair("currentRun", player)) }
@@ -1042,7 +1143,7 @@ public enum PolysciasPool {
                     let count = PolysciasThreeCushion.jsNumber(PolysciasPool.orZeroValue(state[rackStateKey]?["consecutiveFouls"]?[String(player)])) + 1
                     setNested([rackStateKey, "consecutiveFouls", String(player)], .number(count))
                     replaceCurrentFoulMarker(count)
-                    let threeFoulRule = state[rackSettingsKey]?["threeFoul"] != .bool(false)
+                    let threeFoulRule = discipline != .eightBall && state[rackSettingsKey]?["threeFoul"] != .bool(false)
                     appendCommonEvent("FoulCount", "consecutive_foul", ["player": .number(Double(player)), "count": .number(count), "threeFoulRule": .bool(threeFoulRule), "source": .string("break")])
                     setNested([rackStateKey, "ballInHandFor"], decision.preBreakFoul ? .null : .number(Double(opponent)))
                 } else {
@@ -1058,7 +1159,7 @@ public enum PolysciasPool {
                 state["turnLockReasonV62"] = .null
                 makeWaitingPushOutAvailable()
                 let streak = PolysciasThreeCushion.jsNumber(PolysciasPool.orZeroValue(state[rackStateKey]?["consecutiveFouls"]?[String(player)]))
-                if decision.foul && streak >= 3 && state[rackSettingsKey]?["threeFoul"] != .bool(false) {
+                if discipline != .eightBall && decision.foul && streak >= 3 && state[rackSettingsKey]?["threeFoul"] != .bool(false) {
                     completeRack(winner: opponent, reason: "threeFoulLoss", details: ["foulingPlayer": .number(Double(player)), "consecutiveFouls": .number(3), "source": .string("break")])
                 }
             }
@@ -1090,7 +1191,7 @@ public enum PolysciasPool {
                 state["foulLocked"] = .bool(false)
                 state["turnLockReasonV62"] = .null
             }
-            if isRackGame && !decision.foul && decision.pocketed.contains(winningBall) {
+            if discipline != .eightBall && isRackGame && !decision.foul && decision.pocketed.contains(winningBall) {
                 completeRack(winner: player, reason: discipline == .tenBall ? "legalBreakTen" : "legalBreakNine",
                              details: ["ballNumber": .number(winningBall), "source": .string("break")])
             } else if (discipline == .jpa9Ball && !decision.foul && decision.pocketed.contains(9)) || Double(usedBallCount) == rule.ballCount {
@@ -1125,15 +1226,15 @@ public enum PolysciasPool {
 
         // MARK: 9-Ball / 10-Ball
 
-        private var isRackGame: Bool { discipline == .nineBall || discipline == .tenBall }
+        private var isRackGame: Bool { discipline == .eightBall || discipline == .nineBall || discipline == .tenBall }
         /// `activeRackStateV1()` / `activeRackSettingsV1()` keys.
-        private var rackStateKey: String { discipline == .tenBall ? "tenBallStateV1" : "nineBallStateV1" }
+        private var rackStateKey: String { discipline == .eightBall ? "eightBallState" : discipline == .tenBall ? "tenBallStateV1" : "nineBallStateV1" }
         private var rackSettingsKey: String { discipline == .tenBall ? "tenBallSettingsV1" : "nineBallSettingsV1" }
 
         /// `activeBallPointsV1(number)`: 9/10-Ball balls score nothing (racks score), 14-1 one point, Rotation the number.
         private func ballPoints(_ number: Double) -> Double {
             switch discipline {
-            case .nineBall, .tenBall: return 0
+            case .eightBall, .nineBall, .tenBall: return 0
             case .straightPool: return 1
             case .rotation: return number
             case .jpa9Ball: return number == 9 ? 2 : 1
@@ -1147,7 +1248,7 @@ public enum PolysciasPool {
             let previous = PolysciasThreeCushion.jsNumber(PolysciasPool.orZeroValue(state[rackStateKey]?["consecutiveFouls"]?[String(player)]))
             let streak = previous + 1
             setNested([rackStateKey, "consecutiveFouls", String(player)], .number(streak))
-            let threeFoulRule = state[rackSettingsKey]?["threeFoul"] != .bool(false)
+            let threeFoulRule = discipline != .eightBall && state[rackSettingsKey]?["threeFoul"] != .bool(false)
             appendCommonEvent("FoulCount", "consecutive_foul", ["player": .number(Double(player)), "count": .number(streak), "threeFoulRule": .bool(threeFoulRule)])
             replaceCurrentFoulMarker(streak)
             if streak >= 3 && threeFoulRule {
@@ -1164,7 +1265,9 @@ public enum PolysciasPool {
             let loser = winner == 1 ? 2 : 1
             setPair("scores", winner, pair("scores", winner) + 1)
             setPair("rackScores", winner, 1)
-            state["nextBreakPlayer"] = .number(Double(winner))
+            let breaker = state[rackStateKey]?["rackBreaker"] ?? state["startingPlayer"]
+            let next = discipline == .eightBall ? (breaker == .number(2) ? 1 : 2) : winner
+            state["nextBreakPlayer"] = .number(Double(next))
             state["rackEnded"] = .bool(true)
             state["foulLocked"] = .bool(false)
             state["turnLockReasonV62"] = .null
@@ -1172,7 +1275,7 @@ public enum PolysciasPool {
             let rack = PolysciasThreeCushion.jsNumber(state["rack"])
             var result: [String: PolysciasJSONValue] = [
                 "rack": .number(rack), "winner": .number(Double(winner)), "loser": .number(Double(loser)), "reason": .string(reason),
-                "nextBreakPlayer": .number(Double(winner)), "endedAt": .string(now)
+                "nextBreakPlayer": .number(Double(next)), "endedAt": .string(now)
             ]
             for (key, value) in details { result[key] = value }
             var results: [PolysciasJSONValue] = []
@@ -1182,7 +1285,7 @@ public enum PolysciasPool {
             setNested([rackStateKey, "consecutiveFouls"], .object(["1": .number(0), "2": .number(0)]))
             var event: [String: PolysciasJSONValue] = [
                 "player": .number(Double(winner)), "winner": .number(Double(winner)), "loser": .number(Double(loser)), "rack": .number(rack),
-                "rackEndReason": .string(reason), "nextBreakPlayer": .number(Double(winner))
+                "rackEndReason": .string(reason), "nextBreakPlayer": .number(Double(next))
             ]
             for (key, value) in details { event[key] = value }
             appendCommonEvent("RackEnd", "rack_end", event)
@@ -1683,11 +1786,13 @@ public enum PolysciasPool {
     /// The Web `restore(state)` followed by the `closeBreakResultPromptV61()` it ends with, as a function on snapshots.
     /// Returns nil for an incomplete snapshot or for values the Web engine would throw on or turn into another shape.
     static func restore(_ s: [String: PolysciasJSONValue]) -> [String: PolysciasJSONValue]? {
-        guard Set(s.keys) == Set(snapshotKeys) else { return nil }
+        let keys = s["activeGameTypeV1"] == .string("eightBall") ? snapshotKeys + ["eightBallState"] : snapshotKeys
+        guard Set(s.keys) == Set(keys) else { return nil }
         func v(_ key: String) -> PolysciasJSONValue { s[key] ?? .null }
         func truthy(_ key: String) -> Bool { PolysciasThreeCushion.jsTruthy(s[key]) }
         func pair(_ a: Double, _ b: Double) -> PolysciasJSONValue { .object(["1": .number(a), "2": .number(b)]) }
         var o: [String: PolysciasJSONValue] = [:]
+        o["eightBallState"] = s["eightBallState"]
         o["activeGameTypeV1"] = truthy("activeGameTypeV1") ? v("activeGameTypeV1") : .string("rotation")
         guard let jpa = objectCopyOrDefault(v("jpa9SkillLevelsV1"), pair(5, 5)) else { return nil }
         o["jpa9SkillLevelsV1"] = jpa
@@ -1946,6 +2051,9 @@ public enum PolysciasPool {
         case .straightPool:
             guard hasFoulPair("straightPoolStateV1"), case .array? = s["straightPoolStateV1"]?["rerackEvents"],
                   case .object? = s["straightPoolSettingsV1"] else { return false }
+        case .eightBall:
+            guard let low = s["eightBallState"]?["lowPlayer"], [.null, .number(1), .number(2)].contains(low),
+                  case .array? = s["eightBallState"]?["rackResults"] else { return false }
         case .nineBall, .tenBall:
             let stateKey = discipline == .tenBall ? "tenBallStateV1" : "nineBallStateV1"
             guard hasFoulPair(stateKey), case .array? = s[stateKey]?["rackResults"] else { return false }

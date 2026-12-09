@@ -97,7 +97,12 @@ final class PolysciasBackupParityTests: XCTestCase {
                     } catch { native.append(("alert", t("p3.a9dad58f"))) }
                 }
             } else { native.append(("alert", t("p3.585e6e68"))) }
-            check("restore.\(name).events", events.map { "\(str($0["type"])):\(str($0["text"]))" }.joined(separator: "‖"), native.map { "\($0.0):\($0.1)" }.joined(separator: "‖"))
+            let expectedEvents = events.map { event -> String in
+                let message = str(event["text"])
+                let branded = name == "selectInvalidBackup" ? message.replacingOccurrences(of: "CueScore Apps", with: "Polyscias") : message
+                return str(event["type"]) + ":" + branded
+            }
+            check("restore.\(name).events", expectedEvents.joined(separator: "‖"), native.map { "\($0.0):\($0.1)" }.joined(separator: "‖"))
             let expected = alertStorage ?? c["storage"]
             for m in storageMismatch(s, expected) { mismatches.append("restore.\(name) \(m)") }
             checks += 4

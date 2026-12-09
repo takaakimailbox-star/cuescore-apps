@@ -1,36 +1,36 @@
-# CueScore Apps Support
+# Polyscias Support
 
 - Version: 1.0 Official Revision 2
 - Effective Date: 2026-08-09
 - Revised: 2026-09-20
-- Product: CueScore Apps
-- Document Owner: CueScore Apps
+- Product: Polyscias
+- Document Owner: Polyscias
 
-CueScore Appsをご利用いただきありがとうございます。このページは、App Storeから案内する公式サポートページです。
+Polysciasをご利用いただきありがとうございます。このページは、App Storeから案内する公式サポートページです。
 
-## CueScore Appsについて
+## Polysciasについて
 
-CueScore Appsは、ビリヤードの試合進行、スコア記録、プレーヤー管理、試合履歴、統計・分析をサポートするアプリです。
+Polysciasは、ビリヤードの試合進行、スコア記録、プレーヤー管理、試合履歴、統計・分析をサポートするアプリです。
 
 Version 1.0では、Rotation、9 Ball、10 Ball、JPA 9 Ball、Straight Pool（14.1）、Three Cushion（3C）の6競技に対応します。
 
-## FreeとCueScore Proの違い
+## FreeとPolyscias Proの違い
 
 Freeでは、6競技の試合進行・保存、プレーヤー管理、最新20件の試合履歴および基本統計を利用できます。21件目以降の記録も端末内に保持され、削除されません。
 
-CueScore Proでは、保存済みの全履歴、自己ベスト、詳細分析・推移、対戦相手別の振り返り、BackupおよびRestoreを利用できます。CueScore Proは一度の購入で利用できる買い切り型のアプリ内課金です。
+Polyscias Proでは、保存済みの全履歴、自己ベスト、詳細分析・推移、対戦相手別の振り返り、BackupおよびRestoreを利用できます。Polyscias Proは一度の購入で利用できる買い切り型のアプリ内課金です。
 
 ## よくある質問
 
 ### インターネット接続は必要ですか？
 
-通常の試合入力、保存、履歴確認などの主要機能はオフラインで利用できます。CueScore Proの商品情報取得、購入、購入の復元にはApp Storeへの接続が必要です。
+通常の試合入力、保存、履歴確認などの主要機能はオフラインで利用できます。Polyscias Proの商品情報取得、購入、購入の復元にはApp Storeへの接続が必要です。
 
 ### データはどこに保存されますか？
 
 Version 1.0では、アプリデータは原則として利用端末内に保存します。自動クラウド同期は提供しません。
 
-### CueScore Proはどこから購入できますか？
+### Polyscias Proはどこから購入できますか？
 
 「設定」を開き、「Proを購入・購入を復元」を選択してください。商品価格の取得が完了すると購入ボタンを利用できます。
 
@@ -40,7 +40,7 @@ Version 1.0では、アプリデータは原則として利用端末内に保存
 
 ### 購入を復元するにはどうすればよいですか？
 
-「設定」からCueScore Pro画面を開き、「購入を復元」を選択してください。購入時に使用したApple AccountとApp Storeへの接続が必要になる場合があります。
+「設定」からPolyscias Pro画面を開き、「購入を復元」を選択してください。購入時に使用したApple AccountとApp Storeへの接続が必要になる場合があります。
 
 ### 購入済みなのにProになりません
 
@@ -48,7 +48,7 @@ Version 1.0では、アプリデータは原則として利用端末内に保存
 
 ### 機種変更やデータ保護には対応しますか？
 
-CueScore ProのBackupおよびRestoreを利用できます。Backupは利用者が明示的に操作し、保存先を選択します。
+Polyscias ProのBackupおよびRestoreを利用できます。Backupは利用者が明示的に操作し、保存先を選択します。
 
 ### CSV入出力はありますか？
 
@@ -62,7 +62,7 @@ CSV機能はVersion 1.0の対象外です。
 
 不具合をご連絡いただく際は、可能な範囲で次の情報を添えてください。
 
-- CueScore Appsのバージョン
+- Polysciasのバージョン
 - iPhoneの機種
 - iOSのバージョン
 - 発生した画面
@@ -77,26 +77,26 @@ CSV機能はVersion 1.0の対象外です。
 
 ## プライバシー
 
-プライバシーに関する方針は、[CueScore Apps Privacy Policy](https://takaakimailbox-star.github.io/cuescore-apps/privacy.html)をご確認ください。
+プライバシーに関する方針は、[Polyscias Privacy Policy](https://takaakimailbox-star.github.io/cuescore-apps/privacy.html)をご確認ください。
 
 ## 利用規約
 
-本アプリの利用条件は、[CueScore Apps Terms of Use](https://takaakimailbox-star.github.io/cuescore-apps/terms.html)をご確認ください。
+本アプリの利用条件は、[Polyscias Terms of Use](https://takaakimailbox-star.github.io/cuescore-apps/terms.html)をご確認ください。
 
 ## お問い合わせ先
 
-CueScore Appsへのお問い合わせは、メールで受け付けています。
+Polysciasへのお問い合わせは、メールで受け付けています。
 
-- サポートページ: [CueScore Apps Support](https://takaakimailbox-star.github.io/cuescore-apps/support.html)
+- サポートページ: [Polyscias Support](https://takaakimailbox-star.github.io/cuescore-apps/support.html)
 - メール: [cuescore.apps@gmail.com](mailto:cuescore.apps@gmail.com)
 
 ## Revision History
 
 | Revision | Date | Status | Summary | Approval |
 |---|---|---|---|---|
-| 1 | 2026-08-09 | Official Release | Initial support page | CueScore Apps |
+| 1 | 2026-08-09 | Official Release | Initial support page | Polyscias |
 | 2 | 2026-09-20 | Official Release | Add Free and Pro, purchase, restore, price loading, and purchase troubleshooting guidance | Product Owner Decision `CUESCORE-V1-FINAL-SUBMISSION-FIX-JP-20260920` |
 
 ---
 
-© 2026 CueScore Apps. All Rights Reserved.
+© 2026 Polyscias. All Rights Reserved.

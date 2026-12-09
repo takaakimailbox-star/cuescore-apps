@@ -1,5 +1,13 @@
 # CueScore Current Status
 
+## 2026年12月9日　8ボール配布前の34件を解消
+
+SCORE-8BALL-RELEASE-CHECK-20261209-01。8ボール統合前から残っていた34件を個別に照合。製品名・画像、版番号、翻訳や過去ファイルの比較基準を採用済みの仕様と実測に合わせた。Web・連携テストは1,292件すべて成功。Swiftの重点10件を再実行し、バックアップ172項目と試合共有532項目の差異は0件。 製品コードの変更なし。次はGitへの保存。
+
+## 2026年12月9日　8ボールをiOS正式版の次回更新に採用
+
+正式アプリIDのReleaseアーカイブと署名検証に成功。iOSの全Swiftテスト（Release構成）167件すべて成功。8ボール専用5件を含む。旧競技データの読み込み、アプリ再起動後の300回のUndo、試合完了時の保存、バックアップ復元、選手・履歴表示を検証した。 Web連携を含む1,292件では統合前後とも1,258件成功・34件失敗。新規失敗は0件。 次回更新用のローカル作業ツリーに反映済み。GitHub・ストアへの反映は別工程。
+
 - Updated: 2026-10-31
 - Public Version / Build: Japan public catalog still reports `1.1 (79)`; Version `1.2 (84)` release executed and ASC is `READY_FOR_SALE`, public propagation pending **[Historical as of 2026-10-04. Superseded 2026-10-23: the Japan public catalog returns Version `1.2` (currentVersionReleaseDate 2026-10-04T05:11:01Z); the public Build number is NOT VERIFIED (lookup does not expose it).]**
 - Current project Version / Build: `1.2 (84)`

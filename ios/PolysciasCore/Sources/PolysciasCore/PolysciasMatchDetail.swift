@@ -28,6 +28,7 @@ public enum PolysciasMatchDetail {
         let source: J = truthy(record["gameType"]) ? record["gameType"]! : truthy(record["disciplineId"]) ? record["disciplineId"]! : truthy(record["rulesEngine"]?["ruleId"]) ? record["rulesEngine"]!["ruleId"]! : .string("rotation")
         let raw = PolysciasThreeCushion.jsString(source).precomposedStringWithCompatibilityMapping.lowercased()
             .replacingOccurrences(of: "[\\s_.-]", with: "", options: .regularExpression)
+        if ["8ball", "eightball", "8"].contains(raw) { return "8ball" }
         if ["9ball", "nineball", "nine", "9"].contains(raw) { return "9ball" }
         if ["10ball", "tenball", "ten", "10"].contains(raw) { return "10ball" }
         if ["jpa9", "jpa9ball", "jpanineball"].contains(raw) { return "jpa9" }
@@ -35,7 +36,7 @@ public enum PolysciasMatchDetail {
         if ["threecushion", "3cushion", "3c", "carom"].contains(raw) { return "threeCushion" }
         return "rotation"
     }
-    public static let disciplineAssets: [String: String] = ["9ball": "assets/icons/games/game-9ball.svg", "10ball": "assets/icons/games/game-10ball.svg",
+    public static let disciplineAssets: [String: String] = ["8ball": "assets/icons/games/game-8ball.svg", "9ball": "assets/icons/games/game-9ball.svg", "10ball": "assets/icons/games/game-10ball.svg",
                                                             "rotation": "assets/icons/games/game-rotation.svg", "straightPool": "assets/icons/games/game-14-1.svg",
                                                             "jpa9": "assets/icons/games/game-jpa-9ball.svg", "threeCushion": "assets/icons/games/game-3cushion.svg"]
 
@@ -173,6 +174,7 @@ public enum PolysciasMatchDetail {
     public static func progress(_ record: J, disciplineOverride: String) -> Progress? {
         func normalize(_ value: String) -> String {
             let key = value.lowercased().replacingOccurrences(of: "[\\s_-]", with: "", options: .regularExpression)
+            if key == "eightball" || key == "8ball" { return "8ball" }
             if key == "nineball" || key == "9ball" { return "9ball" }
             if key == "tenball" || key == "10ball" { return "10ball" }
             if key == "jpa9" || key == "jpa9ball" { return "jpa9" }
@@ -191,7 +193,7 @@ public enum PolysciasMatchDetail {
         func data(_ e: J) -> J { if case .object? = e["data"] { return e["data"]! }; return e }
         func player(_ e: J) -> Int { n(nullish(e["player"], data(e)["player"])) == 2 ? 2 : 1 }
         func inning(_ e: J) -> Double { max(1, PolysciasThreeCushion.orValue(n(nullish(e["inningNumber"], nullish(data(e)["inning"], e["inning"]))), 1)) }
-        let rackAxis = disc == "9ball" || disc == "10ball"
+        let rackAxis = disc == "8ball" || disc == "9ball" || disc == "10ball"
         func stored() -> Progress? {
             let p1 = array(record["progress"]?["p1"]).map { n($0) }.filter { $0.isFinite }, p2 = array(record["progress"]?["p2"]).map { n($0) }.filter { $0.isFinite }
             guard !p1.isEmpty, !p2.isEmpty else { return nil }
@@ -286,7 +288,7 @@ public enum PolysciasMatchDetail {
         guard let progress = progress(record, disciplineOverride: discipline(record)) else { return nil }
         let chartW = chartWidth - chartLeft - chartRight, chartH = chartHeight - chartTop - chartBottom
         let p1Score = PolysciasThreeCushion.orZero(n(record["players"]?["1"]?["score"])), p2Score = PolysciasThreeCushion.orZero(n(record["players"]?["2"]?["score"]))
-        let rackScoreMode = ["9ball", "10ball"].contains(discipline(record))
+        let rackScoreMode = ["8ball", "9ball", "10ball"].contains(discipline(record))
         let maxScore = [p1Score, p2Score, PolysciasThreeCushion.orZero(n(record["players"]?["1"]?["goal"])), PolysciasThreeCushion.orZero(n(record["players"]?["2"]?["goal"])), rackScoreMode ? 1 : 10].max()!
         let maxIndex = Double(max(progress.p1.count - 1, 1))
         func point(_ value: Double, _ index: Int) -> (x: Double, y: Double) {
@@ -319,6 +321,21 @@ public enum PolysciasMatchDetail {
     static func deadBallNumber(_ v: J?) -> Int? { let b = n(v); return isInteger(b) && b >= 1 && b <= 8 ? Int(b) : nil }
 
     public static func historyRows(_ record: J) -> [Row] {
+        if discipline(record) == "8ball", case .array(let rows)? = record["eightBallRows"] {
+            func items(_ values: J?) -> [Item] {
+                array(values).compactMap {
+                    switch $0 {
+                    case .number(let value): return Int(exactly: value).map(Item.ball)
+                    case .string(let text): return .symbol(text)
+                    default: return nil
+                    }
+                }
+            }
+            return rows.compactMap { row in
+                guard case .number(let value)? = row["rack"], let rack = Int(exactly: value) else { return nil }
+                return Row(rack: rack, label: PolysciasThreeCushion.jsStringOrEmpty(row["label"]), p1: items(row["p1"]), p2: items(row["p2"]))
+            }
+        }
         let common = array(record["eventLog"]?["events"])
         let map: [String: String] = ["break_result": "Break", "ball_pocketed": "Shot", "carom_point": "Shot", "safety": "Safety", "foul": "Foul", "consecutive_foul": "FoulCount"]
         let events: [J] = !common.isEmpty ? common : array(record["analysis"]?["events"]).map { e in

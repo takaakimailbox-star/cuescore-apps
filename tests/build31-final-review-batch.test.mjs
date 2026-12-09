@@ -38,7 +38,7 @@ test("Settings root has no Back control and keeps compact legal/data content",()
   const settingsEnd=html.indexOf("screen.appendChild(root)",settingsStart);
   const settings=html.slice(settingsStart,settingsEnd);
   assert.doesNotMatch(settings,/data-settings-home-back/);
-  for(const [label,key] of [["バックアップ","settings.row.backup.title"],["データ復元","settings.row.restore.title"],["データ削除","settings.row.delete.title"],["About CueScore",null],["利用規約","settings.legal.terms"],["プライバシーポリシー","settings.legal.privacy"]]){
+  for(const [label,key] of [["バックアップ","settings.row.backup.title"],["データ復元","settings.row.restore.title"],["データ削除","settings.row.delete.title"],["About Polyscias",null],["利用規約","settings.legal.terms"],["プライバシーポリシー","settings.legal.privacy"]]){
     if(key){assert.match(settings,new RegExp(key.replace(/\./g,"\\.")));assert.equal(jaText(key),label);}
     else assert.match(settings,new RegExp(label));
   }

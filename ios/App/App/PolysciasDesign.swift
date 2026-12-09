@@ -26,6 +26,7 @@ enum PolysciasTheme {
 /// Asset name for a discipline icon (adopted Home icons, shared by every screen).
 func polysciasDisciplineAsset(_ id: String) -> String {
     switch id {
+    case "8ball": return "PolysciasGame8Ball"
     case "9ball": return "PolysciasGame9Ball"
     case "10ball": return "PolysciasGame10Ball"
     case "jpa9": return "PolysciasGameJPA9Ball"
@@ -298,6 +299,7 @@ struct PolysciasDisciplineIcon: View {
 
     private var spec: Spec {
         switch discipline {
+        case "8ball": return Spec(ring: "#111111", dashes: nil, text: "8", fontSize: 44, baseline: 64, jpa: false)
         case "9ball": return Spec(ring: "#F4B400", dashes: (17, 70, 13), text: "9", fontSize: 44, baseline: 64, jpa: false)
         case "10ball": return Spec(ring: "#0057B8", dashes: (13, 75, 12), text: "10", fontSize: 35, baseline: 62, jpa: false)
         case "jpa9": return Spec(ring: "#F4B400", dashes: (17, 70, 13), text: "9", fontSize: 44, baseline: 64, jpa: true)

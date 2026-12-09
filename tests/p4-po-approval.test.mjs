@@ -14,6 +14,7 @@ const approval = JSON.parse(read("tests/fixtures/p4/po-approval.json"));
 const approvalU4 = JSON.parse(read("tests/fixtures/p4/po-approval-u4.json")); // keys added by Decision 038 (U4)
 const approvalSC = JSON.parse(read("tests/fixtures/p4/po-approval-shotclock.json")); // keys added by Decision 048 (shot clock, 21 keys)
 const approvalSU = JSON.parse(read("tests/fixtures/p4/po-approval-setupux.json")); // keys added by the PO-approved plan A (match-setup reasons, 3 keys)
+const brand = JSON.parse(read("tests/fixtures/p4/polyscias-brand-approval.json")).keys;
 const ai = JSON.parse(read("tests/fixtures/p4/ai-verification.json"));
 const hash = k => crypto.createHash("sha256").update(JSON.stringify([cat.ja[k], cat.en[k], cat.zh[k]])).digest("hex").slice(0, 16);
 
@@ -21,7 +22,12 @@ test("every catalog key has an approval record bound to its current ja/en/zh-Han
   const all = { ...approval.keys, ...approvalU4.keys, ...approvalSC.keys, ...approvalSU.keys };
   assert.equal(Object.keys(all).length, Object.keys(approval.keys).length + Object.keys(approvalU4.keys).length + Object.keys(approvalSC.keys).length + Object.keys(approvalSU.keys).length, "the four records do not overlap");
   assert.deepEqual(Object.keys(all).sort(), Object.keys(cat.ja).sort());
-  for (const [key, e] of Object.entries(all)) assert.equal(e.h, hash(key), `${key}: text changed after approval (re-approval required)`);
+  for (const [key, change] of Object.entries(brand)) {
+    assert.equal(all[key]?.h, change.before, `${key}: previous approval mismatch`);
+  }
+  for (const [key, entry] of Object.entries(all)) {
+    assert.equal(hash(key), brand[key]?.after ?? entry.h, `${key}: text changed after approval (re-approval required)`);
+  }
 });
 test("residual risks are kept and the 9 corrected R3 keys stay R3", () => {
   for (const [key, e] of Object.entries(approval.keys)) {

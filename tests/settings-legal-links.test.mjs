@@ -42,7 +42,7 @@ test("Terms, Privacy and Support official sources are cached for offline navigat
 
 test("Terms, Privacy and Support share an accessible in-page Back control",()=>{
   for(const page of [terms,privacy,support]){
-    assert.match(page,/<button class="legal-back-v1" type="button" data-legal-back aria-label="CueScore Appsへ戻る">/);
+    assert.match(page,/<button class="legal-back-v1" type="button" data-legal-back aria-label="Polysciasへ戻る">/);
     assert.match(page,/<path d="m15 4-8 8 8 8"\/>/);
     assert.match(page,/<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">/);
     assert.match(page,/<div class="legal-scroll-v2"><main class="document">/);

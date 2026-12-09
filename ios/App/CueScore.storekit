@@ -10,13 +10,13 @@
       "internalID" : "6808464490",
       "localizations" : [
         {
-          "description" : "CueScoreの全Pro機能を利用できます。",
-          "displayName" : "CueScore Pro",
+          "description" : "Polysciasの全Pro機能を利用できます。",
+          "displayName" : "Polyscias Pro",
           "locale" : "ja"
         }
       ],
       "productID" : "com.takaakimailboxstar.cuescoreapps.pro",
-      "referenceName" : "CueScore Pro",
+      "referenceName" : "Polyscias Pro",
       "type" : "NonConsumable"
     }
   ],

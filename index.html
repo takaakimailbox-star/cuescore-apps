@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f4f4f2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CueScore" />
+  <meta name="apple-mobile-web-app-title" content="Polyscias" />
   <meta name="format-detection" content="telephone=no" />
-  <meta name="description" content="CueScore Apps — 複数のキュースポーツを記録・分析できる統合スコアリングアプリ" />
+  <meta name="description" content="Polyscias — 複数のキュースポーツを記録・分析できる統合スコアリングアプリ" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./src/assets/logo/CueScore_LogoMark_Black.svg" />
+  <link rel="icon" type="image/png" href="./icons/cuescore-app-icon-180.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/cuescore-app-icon-180.png" />
   <link rel="stylesheet" href="./analysis-final-rc.css" />
   <link rel="stylesheet" href="./analysis-build4.css" />
@@ -23,7 +23,7 @@
   .pd8-discipline-fixed .player-history-disciplines-v4{display:none!important}
   .pd8-history-match{position:relative}.pd8-history-match .journey-match-v3{width:100%;padding-right:62px!important}.pd8-history-match .journey-match-open-v3,.pd8-history-match .journey-match-analysis-v5{position:absolute!important;right:9px!important;width:46px!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #d9d9d6!important;border-radius:8px!important;background:#fff!important;color:#171717!important;-webkit-text-fill-color:#171717!important;font-size:10px!important;font-weight:750!important;line-height:1!important;letter-spacing:0!important;writing-mode:horizontal-tb!important;transform:none!important;z-index:2}.pd8-history-match .journey-match-open-v3{top:8px!important}.pd8-history-match .journey-match-analysis-v5{top:auto!important;bottom:8px!important}
   </style>
-  <title>CueScore Apps v1.0</title>
+  <title>Polyscias</title>
   <style>
     :root {
       --bg: #16472d;
@@ -7988,8 +7988,8 @@ body {
   </style>
 </head>
 <body>
-  <div class="cue-logo-splash-v1" id="cueLogoSplashV2" role="status" aria-label="CueScoreを起動中" data-i18n-aria-label="boot.splash.aria">
-    <img src="src/assets/logo/CueScore_Logo_Horizontal_White.svg" alt="CueScore">
+  <div class="cue-logo-splash-v1" style="background:#fff" id="cueLogoSplashV2" role="status" aria-label="Polysciasを起動中" data-i18n-aria-label="boot.splash.aria">
+    <img src="src/assets/logo/Polyscias_Wordmark_DeepGreen.png" alt="Polyscias">
   </div>
   <div class="toast" id="toast">
     <div data-i18n-text-first="p3.9cc36582">
@@ -8010,11 +8010,11 @@ body {
     </div>
   </section>
 
-  <main class="app" aria-label="CueScore">
+  <main class="app" aria-label="Polyscias">
     <h1 class="screen-title">CUESCORE</h1>
     <div class="sub-title">version 1.2</div>
 
-    <section class="cue-home-v1 cue-home-integrated-v2" id="cueHomeV1" aria-label="CueScore Home">
+    <section class="cue-home-v1 cue-home-integrated-v2" id="cueHomeV1" aria-label="Polyscias Home">
       <div class="cue-home-head-v2">
         <h1 class="cue-home-brand-v1"><span data-cuescore-logo="polyscias-wordmark" data-cuescore-logo-alt="Polyscias"></span></h1>
       </div>
@@ -9295,8 +9295,8 @@ body {
   const MATCH_RECORDS_KEY = "rotationScoreboard.matchRecords.v1";
 
   // Rotation Scoreboard Ver.6.8.0: future multi-game data foundation
-  const CUESCORE_APP_VERSION = "1.4";
-  window.CUESCORE_APP_VERSION_V1 = CUESCORE_APP_VERSION; // Decision 032 / Official 111 SU-091: single definition, shown only in About CueScore
+  const CUESCORE_APP_VERSION = "1.5";
+  window.CUESCORE_APP_VERSION_V1 = CUESCORE_APP_VERSION; // Decision 032 / Official 111 SU-091: single definition, shown only in About Polyscias
   const ROTATION_GAME_TYPE = "rotation";
   const NINE_BALL_GAME_TYPE = "nineBall";
   const TEN_BALL_GAME_TYPE = "tenBall";
@@ -9950,7 +9950,7 @@ let matchRecordsRawCacheV152 = null;
     const ended=new Date(logical?.endedAt||logical?.startedAt||0);
     const date=Number.isNaN(ended.getTime())?window.cueT("p3.6b344146"):window.cueDate(ended,"ymd-hm");
     const condition=logical?.match?.targetPoints?window.cueT(`p3.54874ba5`,{targetPoints:logical.match.targetPoints}):(p1.goal||p2.goal?`Race to ${Number(p1.goal)||"—"}-${Number(p2.goal)||"—"}`:"");
-    return {p1,p2,date,condition,game:labels[logical?.gameType]||"CueScore"};
+    return {p1,p2,date,condition,game:labels[logical?.gameType]||"Polyscias"};
   }
   function matchSharingFlowSummaryPlayerV1(player,sideNumber){
     const neutral={name:player?.name||"",avatar:{type:"default",id:"default_silhouette"}};
@@ -23231,8 +23231,8 @@ window.cueScoreModalDiagnosticsV159 = () => ({
 <script>
 /* CueScore RC72: single-source version synchronization. */
 (() => {
-  const RELEASE_LABEL = 'Version 1.4';
-  const DISPLAY_VERSION = 'version 1.4';
+  const RELEASE_LABEL = 'Version 1.5';
+  const DISPLAY_VERSION = 'version 1.5';
 
   function syncCueScoreVersionV162(){
     document.querySelectorAll('.sub-title').forEach((el) => {
@@ -23241,7 +23241,7 @@ window.cueScoreModalDiagnosticsV159 = () => ({
     document.querySelectorAll('.settings-version').forEach((el) => {
       el.textContent = RELEASE_LABEL;
     });
-    document.documentElement.dataset.cuescoreVersion = "1.4";
+    document.documentElement.dataset.cuescoreVersion = "1.5";
   }
 
   if (document.readyState === 'loading') {
@@ -23692,7 +23692,7 @@ html body .jpa9-game-v1 .jpa-dead-action-v1:disabled{
       </header>
       <main class="match-sharing-sender-content-v1" aria-label="${window.cueT("p3.6a086d09")}">
         <section class="match-sharing-summary-v1" aria-label="${window.cueT("p3.a418a014")}">
-          <div class="match-sharing-discipline-v1"><img src="${definition.asset}" alt=""><strong>${esc(matchSharingDisciplineLabelsV1[discipline]||"CueScore")}</strong></div>
+          <div class="match-sharing-discipline-v1"><img src="${definition.asset}" alt=""><strong>${esc(matchSharingDisciplineLabelsV1[discipline]||"Polyscias")}</strong></div>
           <p class="match-sharing-date-v1">${esc(date.date)} ${esc(date.time)}</p>
           <div class="match-sharing-players-v1"><span title="${esc(p1.name||"Player1")}">${esc(p1.name||"Player1")}</span><strong>${Number(p1.score)||0}<small>—</small>${Number(p2.score)||0}</strong><span title="${esc(p2.name||"Player2")}">${esc(p2.name||"Player2")}</span></div>
           <p class="match-sharing-condition-v1">${esc(matchSharingConditionV1(record))}</p>
@@ -26631,12 +26631,12 @@ html.cue-iphone-landscape-v1 body{overflow:hidden!important;overscroll-behavior:
         <h1 class="settings-formal-section-title-v1">${window.cueT("settings.section.appInfo")}</h1>
         <section class="settings-data-card-v1 settings-app-info-card-v1" aria-label="${window.cueT("settings.section.appInfo")}">
           <button class="settings-info-link-v1" type="button" data-settings-open-language aria-haspopup="true"><span>${window.cueT("settings.language.row.title")}</span><span class="settings-data-chevron-v1" aria-hidden="true">›</span></button>
-          <button class="settings-info-link-v1" type="button" data-cuescore-about><span>About CueScore</span><span class="settings-data-chevron-v1" aria-hidden="true">›</span></button>
+          <button class="settings-info-link-v1" type="button" data-cuescore-about><span>About Polyscias</span><span class="settings-data-chevron-v1" aria-hidden="true">›</span></button>
           <button class="settings-info-link-v1" type="button" data-settings-legal="terms.html"><span>${window.cueT("settings.legal.terms")}</span><span class="settings-data-chevron-v1" aria-hidden="true">›</span></button>
           <button class="settings-info-link-v1" type="button" data-settings-legal="privacy.html"><span>${window.cueT("settings.legal.privacy")}</span><span class="settings-data-chevron-v1" aria-hidden="true">›</span></button>
           ${window.CueScoreI18n && window.CueScoreI18n.language !== "ja" ? `<p class="settings-legal-note-v1">${window.cueT("p3.61b05c7d")}</p>` : ""}
         </section>
-        <div class="settings-copyright-v1">© ${new Date().getFullYear()} CueScore Apps</div>
+        <div class="settings-copyright-v1">© ${new Date().getFullYear()} Polyscias</div>
       </main>
     </div>`;
   screen.appendChild(root);
@@ -28884,10 +28884,10 @@ body.cue-in-progress-choice-visible-v1 .cue-phase1-tab-bar *{pointer-events:none
 (() => {
   if (window.CueScoreLogo) return;
   const sources = Object.freeze({
-    "horizontal-black":"src/assets/logo/CueScore_Logo_Horizontal_Black.svg",
-    "horizontal-white":"src/assets/logo/CueScore_Logo_Horizontal_White.svg",
-    "mark-black":"src/assets/logo/CueScore_LogoMark_Black.svg",
-    "mark-white":"src/assets/logo/CueScore_LogoMark_White.svg",
+    "horizontal-black":"src/assets/logo/Polyscias_Wordmark_DeepGreen.png",
+    "horizontal-white":"src/assets/logo/Polyscias_Wordmark_DeepGreen.png",
+    "mark-black":"icons/cuescore-app-icon-180.png",
+    "mark-white":"icons/cuescore-app-icon-180.png",
     "polyscias-wordmark":"src/assets/logo/Polyscias_Wordmark_DeepGreen.png"
   });
   const hydrate = root => {
@@ -28896,7 +28896,7 @@ body.cue-in-progress-choice-visible-v1 .cue-phase1-tab-bar *{pointer-events:none
       if (!sources[variant] || host.querySelector("img")) return;
       const image = document.createElement("img");
       image.src = sources[variant];
-      image.alt = host.dataset.cuescoreLogoAlt || "CueScore";
+      image.alt = host.dataset.cuescoreLogoAlt || "Polyscias";
       image.decoding = "async";
       host.appendChild(image);
     });

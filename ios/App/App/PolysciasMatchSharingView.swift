@@ -314,7 +314,7 @@ final class PolysciasSharingModel: ObservableObject {
         func num(_ v: PolysciasJSONValue?) -> String { let n = PolysciasThreeCushion.jsNumber(v); return (n.isFinite && n != 0) ? PolysciasInProgressSnapshot.jsNumberToString(n) : "0" }
         func goal(_ v: PolysciasJSONValue?) -> String { let n = PolysciasThreeCushion.jsNumber(v); return (n.isFinite && n != 0) ? PolysciasInProgressSnapshot.jsNumberToString(n) : "—" }
         let condition = (PolysciasThreeCushion.jsTruthy(p1?["goal"]) || PolysciasThreeCushion.jsTruthy(p2?["goal"])) ? "Race to \(goal(p1?["goal"]))-\(goal(p2?["goal"]))" : ""
-        return (labels[PolysciasThreeCushion.jsStringOrEmpty(logical?["gameType"])] ?? "CueScore", date, PolysciasThreeCushion.jsStringOrEmpty(p1?["name"]),
+        return (labels[PolysciasThreeCushion.jsStringOrEmpty(logical?["gameType"])] ?? "Polyscias", date, PolysciasThreeCushion.jsStringOrEmpty(p1?["name"]),
                 PolysciasThreeCushion.jsStringOrEmpty(p2?["name"]), num(p1?["score"]), num(p2?["score"]), condition)
     }
 }

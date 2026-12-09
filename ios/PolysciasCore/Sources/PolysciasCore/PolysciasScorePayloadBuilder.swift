@@ -52,8 +52,8 @@ public struct PolysciasCatalog {
 
 public enum PolysciasScorePayloadBuilder {
     public static let defaultAvatar = "assets/icons/avatar/default/avatar_default_silhouette.png"
-    static let titles: [String: String] = ["rotation": "Rotation", "nineBall": "9-Ball", "tenBall": "10-Ball", "straightPool": "14-1", "jpa9Ball": "JPA 9-Ball", "threeCushion": "3 Cushion"]
-    static let disciplineIds: [String: String] = ["nineBall": "9ball", "tenBall": "10ball", "jpa9Ball": "jpa9", "straightPool": "straightPool", "threeCushion": "threeCushion"]
+    static let titles: [String: String] = ["rotation": "Rotation", "eightBall": "8-Ball", "nineBall": "9-Ball", "tenBall": "10-Ball", "straightPool": "14-1", "jpa9Ball": "JPA 9-Ball", "threeCushion": "3 Cushion"]
+    static let disciplineIds: [String: String] = ["eightBall": "8ball", "nineBall": "9ball", "tenBall": "10ball", "jpa9Ball": "jpa9", "straightPool": "straightPool", "threeCushion": "threeCushion"]
 
     /// - Parameters:
     ///   - canMarkDead: whether the JPA dead action would apply now (`canMarkJPADeadV1()`), computed by the session on a copy of the engine.
@@ -108,7 +108,7 @@ public enum PolysciasScorePayloadBuilder {
             return threeCushionPayload(snapshot: s, undoDepth: undoDepth, players: players, current: current, name: name, t: t, str: str,
                                        review: review, gameEnded: gameEnded, catalog: catalog, startTime: t("p3.768d7954", ["cueDate": startedAt(s, timeZone)]))
         }
-        let status: PolysciasJSONValue = type == "jpa9Ball" ? .object([
+        let status: PolysciasJSONValue = type == "eightBall" ? .object(["rackLabel": .string(t("p3.e03b7761")), "rack": .string(str(s["rack"])), "inningLabel": .string(t("p3.36e33545")), "inning": .string(str(s["inning"]))]) : type == "jpa9Ball" ? .object([
             "rackLabel": .string(t("p3.e03b7761")), "rack": .string(str(s["rack"])), "inningLabel": .string(t("p3.36e33545")),
             "inning": .string(str(s["inning"])), "deadLabel": .string(t("p3.393999a9")), "dead": .string(String(deadCount(s)))
         ]) : .null

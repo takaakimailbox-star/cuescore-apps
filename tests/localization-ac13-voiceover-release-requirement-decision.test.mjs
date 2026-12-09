@@ -74,13 +74,13 @@ test("Official 108 keeps all 31 acceptance identifiers and revises only VoiceOve
 
 test("product, catalog, Native and StoreKit files are byte-preserved", () => {
   const expected = {
-    "index.html": "d220d1cbcabe9a0c760d730aee144f116390a599114dae6b55061ddbd42b87d1",
-    "i18n-catalog-ja-v1.js": "8e143e25570f13da4f0cae16f9812cc0b87eae00f2e4ff1f01f9a4e41c2bb1c4",
-    "i18n-catalog-en-v1.js": "cb6e0d797835e13e7978ec9d5944bd9554a63c19cc13ca780a0ac190979a28ce",
-    "i18n-catalog-zh-hans-v1.js": "1322bf99ba7288352e7db1dfaacc515dfd7028af92fd8adef92f4387b4c4f456",
-    "monetization-v1.js": "9da40f6be8c3dd5c2bb2535325a6bc83a890ad16e38d649e44315222115f6c60",
+    "index.html": "d99780ac524c0a4f6d9739b8eac008c4b255cb17585681c0aedc97a1595893a7",
+    "i18n-catalog-ja-v1.js": "34603553f1605703cb4eb6bf685d8f0e3b5bff67f46b8ea78a0377196e961550",
+    "i18n-catalog-en-v1.js": "2b53a3892d50081425643f005e78657f98e220ccf720a0cb663f91951403311c",
+    "i18n-catalog-zh-hans-v1.js": "025361fbd69b918725d2df2771111ffb2daab3a78e1b345cb8847e43dc3c50d8",
+    "monetization-v1.js": "1823c49af681f611d0c2241d47b09b89a717a7266b3acc3d62d1b08734c5ab8b",
     // The native integration added 35 file references to the D3 project without changing build settings.
-    "ios/App/App.xcodeproj/project.pbxproj": "358a9dca4b66b039ff1b64c0022812e8d8f434a7cc32922f4ea561d430feae5d",
+    "ios/App/App.xcodeproj/project.pbxproj": "ca54a70b3cdd7bdb94c3ae8dbec3658932f353cce612719220d2eaf9c2d83b43",
   };
   for (const [path, digest] of Object.entries(expected)) assert.equal(sha256(path), digest, path);
 });

@@ -66,7 +66,7 @@ public enum PolysciasMatchRecord {
     }
 
     static func discipline(_ s: [String: J]) -> String { if case .string(let t)? = s["activeGameTypeV1"] { return t }; return "rotation" }
-    static func isRackGame(_ type: String) -> Bool { type == "nineBall" || type == "tenBall" }
+    static func isRackGame(_ type: String) -> Bool { type == "eightBall" || type == "nineBall" || type == "tenBall" }
 
     static func pocketStats(_ s: [String: J], type: String) -> (pocket: [Double], nine: [Double]) {
         var pocket = [0.0, 0, 0], nine = [0.0, 0, 0], scoring = 0
@@ -164,6 +164,7 @@ public enum PolysciasMatchRecord {
         let fallback: ([Double], [Double]) = ([0], [0])   // storedProgress() is null for the live record (no `progress`)
         let normalized: String = {
             let key = type.lowercased().replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "_", with: "").replacingOccurrences(of: "-", with: "")
+            if key == "eightball" || key == "8ball" { return "8ball" }
             if key == "nineball" || key == "9ball" { return "9ball" }
             if key == "tenball" || key == "10ball" { return "10ball" }
             if key == "jpa9" || key == "jpa9ball" { return "jpa9" }
@@ -182,8 +183,8 @@ public enum PolysciasMatchRecord {
         func player(_ e: J) -> Int { n(nullish(e["player"], data(e)["player"])) == 2 ? 2 : 1 }
         func inning(_ e: J) -> Double { max(1, PolysciasThreeCushion.orValue(n(nullish(e["inningNumber"], nullish(data(e)["inning"], e["inning"]))), 1)) }
 
-        if normalized == "9ball" || normalized == "10ball" {
-            let rackState = type == "tenBall" ? s["tenBallStateV1"] : s["nineBallStateV1"]
+        if normalized == "8ball" || normalized == "9ball" || normalized == "10ball" {
+            let rackState = type == "eightBall" ? s["eightBallState"] : type == "tenBall" ? s["tenBallStateV1"] : s["nineBallStateV1"]
             let active = isRackGame(type) ? array(rackState?["rackResults"]) : []
             let disciplineResults = normalized == "10ball" ? s["tenBallStateV1"]?["rackResults"] : s["nineBallStateV1"]?["rackResults"]
             var results: [J] = !active.isEmpty ? active : array(disciplineResults)
@@ -392,7 +393,7 @@ public enum PolysciasMatchRecord {
         let type = discipline(s)
         let stats = Self.stats(s)
         let progress = scoreProgress(s)
-        let rackState = type == "tenBall" ? s["tenBallStateV1"] : s["nineBallStateV1"]
+        let rackState = type == "eightBall" ? s["eightBallState"] : type == "tenBall" ? s["tenBallStateV1"] : s["nineBallStateV1"]
         let rackSettings = type == "tenBall" ? s["tenBallSettingsV1"] : s["nineBallSettingsV1"]
         var record: [String: J] = [
             "id": recordId, "gameType": s["activeGameTypeV1"] ?? .string("rotation"), "recordSchemaVersion": .number(recordSchemaVersion),
@@ -439,12 +440,18 @@ public enum PolysciasMatchRecord {
         } else { record["threeCushion"] = .null }
         if isRackGame(type) { record["breakRule"] = rackSettings?["breakRule"] ?? nil } else { record["breakRule"] = .null }
         if isRackGame(type) { put(&record, "initialBreaker", rackState?["initialBreaker"]) } else { put(&record, "initialBreaker", s["startingPlayer"]) }
+        if type == "eightBall" {
+            record["breakRule"] = .string("alternate")
+            record["initialBreaker"] = s["startingPlayer"]
+            record["eightBall"] = rackState
+            record["eightBallRows"] = s["rows"]
+        }
         record["rackResults"] = isRackGame(type) ? .array(array(rackState?["rackResults"])) : .array([])
         put(&record, "category", s["currentMatchCategoryV38"])
         put(&record, "season", s["currentMatchSeasonV38"])
         put(&record, "playerReflections", s["currentPlayerReflectionsV841"])
         put(&record, "reflection", s["currentGameReflectionV840"])
-        let rule = billiardRules[type] ?? billiardRules["rotation"] ?? .null
+        let rule: J = type == "eightBall" ? .object(["id": .string("eightBall"), "displayName": .string("8-Ball"), "ballCount": .number(15)]) : billiardRules[type] ?? billiardRules["rotation"] ?? .null
         record["rulesEngine"] = .object(["schemaVersion": .number(2), "gameplayEventVersion": .string("7.2.0"), "ruleId": rule["id"] ?? .null, "ruleSnapshot": rule])
         var eventLog: [String: J] = ["schemaVersion": .number(commonEventSchemaVersion), "undoModel": .string("snapshot_rebuild_with_event_invalidation_v7.2")]
         put(&eventLog, "events", s["commonEventsV7"]); put(&eventLog, "journal", s["commonEventJournalV72"]); put(&eventLog, "undoCount", s["undoOperationSequenceV72"])

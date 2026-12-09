@@ -120,7 +120,7 @@ test("Match Detail exposes adopted sender action while Demo and result mode rema
 
 test("Sender QR screen preserves adopted copy, Back and accessibility contract",()=>{
   assert.match(html,/<h1>試合を共有<\/h1>/);
-  assert.match(html,/相手のCueScoreでこのQRコードを読み取ってください/);
+  assert.match(html,/相手のPolysciasでこのQRコードを読み取ってください/);
   assert.match(senderSource,/label="この試合を共有するQRコード"/);
   assert.match(html,/aria-label="試合詳細へ戻る"/);
   assert.match(html,/openMatchDetailV1\(record\.id,\{restoreScrollTop:returnScrollTop,focusShareAction:true\}\)/);

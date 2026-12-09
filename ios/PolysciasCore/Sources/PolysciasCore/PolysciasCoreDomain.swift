@@ -195,6 +195,7 @@ public enum PolysciasJS {
 // MARK: - Disciplines
 
 public enum PolysciasDisciplineID: String, CaseIterable, Codable {
+    case eightBall = "8ball"
     case nineBall = "9ball"
     case tenBall = "10ball"
     case jpa9 = "jpa9"
@@ -203,12 +204,13 @@ public enum PolysciasDisciplineID: String, CaseIterable, Codable {
     case threeCushion = "threeCushion"
 
     /// Adopted Home order (Official 132/133): 2 columns × 3 rows.
-    public static let homeOrder: [PolysciasDisciplineID] = [.nineBall, .tenBall, .jpa9, .rotation, .straightPool, .threeCushion]
+    public static let homeOrder: [PolysciasDisciplineID] = [.nineBall, .eightBall, .tenBall, .jpa9, .rotation, .straightPool, .threeCushion]
     /// History filter chip order (`recordsDisciplineDefsV2`).
-    public static let historyOrder: [PolysciasDisciplineID] = [.nineBall, .tenBall, .rotation, .straightPool, .jpa9, .threeCushion]
+    public static let historyOrder: [PolysciasDisciplineID] = [.nineBall, .eightBall, .tenBall, .rotation, .straightPool, .jpa9, .threeCushion]
 
     public var displayName: String {
         switch self {
+        case .eightBall: return "8-Ball"
         case .nineBall: return "9-Ball"
         case .tenBall: return "10-Ball"
         case .jpa9: return "JPA 9-Ball"
@@ -225,6 +227,7 @@ public enum PolysciasDisciplineID: String, CaseIterable, Codable {
         let raw = String(folded.unicodeScalars.filter { scalar in
             !(CharacterSet.whitespacesAndNewlines.contains(scalar) || scalar == "_" || scalar == "." || scalar == "-")
         }.map(Character.init))
+        if ["8ball", "eightball", "8"].contains(raw) { return .eightBall }
         if ["9ball", "nineball", "nine", "9"].contains(raw) { return .nineBall }
         if ["10ball", "tenball", "ten", "10"].contains(raw) { return .tenBall }
         if ["jpa9", "jpa9ball", "jpanineball"].contains(raw) { return .jpa9 }
@@ -537,7 +540,7 @@ public enum PolysciasRaceOptions {
 
     public static func presetValues(for discipline: PolysciasDisciplineID) -> [Int] {
         switch discipline {
-        case .nineBall, .tenBall: return Array(1...10)
+        case .eightBall, .nineBall, .tenBall: return Array(1...10)
         case .straightPool: return [30, 60, 90]                 // SCORE-PO-REVIEW-20261130-2358 item 3 (was 25...150 by 25)
         case .threeCushion: return Array(7...40)
         case .rotation: return [61, 120, 180, 300]              // SCORE-PO-REVIEW-20261130-2358 item 2 (was 61/90/120/150/180/240/300)
@@ -574,7 +577,7 @@ public enum PolysciasRaceOptions {
 public enum PolysciasRaceMemory {
     public static let key = "cueScore.raceValues.v1"
     /// Setup discipline ids (cueScore.selectedDiscipline.v1) whose Race to is kept here.
-    public static let disciplines = ["rotation", "9ball", "10ball", "straightPool", "threeCushion"]
+    public static let disciplines = ["rotation", "8ball", "9ball", "10ball", "straightPool", "threeCushion"]
 
     /// The first value of a discipline (also JPA: SL 1): its smallest preset.
     public static func initialValue(_ discipline: String) -> Int? {
@@ -584,7 +587,7 @@ public enum PolysciasRaceMemory {
 
     /// `applyRaceValueV1`'s accepted range for a value of the discipline (9-Ball / 10-Ball / 3 Cushion 1...100, others 1...1000).
     public static func limits(_ discipline: String) -> ClosedRange<Double> {
-        ["9ball", "10ball", "threeCushion"].contains(discipline) ? 1...100 : 1...1000
+        ["8ball", "9ball", "10ball", "threeCushion"].contains(discipline) ? 1...100 : 1...1000
     }
 
     public static func isValid(_ value: Double, _ discipline: String) -> Bool {

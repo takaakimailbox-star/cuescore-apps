@@ -187,6 +187,8 @@ struct PolysciasScorePayload: Decodable, Equatable {
         var name: String
         var avatarSource: String
         var score: String
+        var eightLabel: String?
+        var eightLow: Bool?
         var goalLabel: String
         var goal: String
         var active: Bool
@@ -248,6 +250,7 @@ struct PolysciasScorePayload: Decodable, Equatable {
     }
 
     struct BreakPrompt: Decodable, Equatable {
+        var illegalEight: Bool?
         var lead: String
         var backAccessibility: String
         var breaker: Int

@@ -38,18 +38,18 @@ test("the purchase-terms note is the fact-based plan B (no exaggerated guarantee
     assert.doesNotMatch(cats[l][x], /[¥$￥€]\s*\d|\d+\s*円/, `${x}: price must come from StoreKit displayPrice`);
   }
 });
-test("ja strings are exactly the former literals (ja UI unchanged)", () => {
+test("Japanese plan and purchase wording uses the adopted Polyscias name", () => {
   const ex = { "購入・復元について": 1, "Proを購入・購入を復元": 1, "購入情報を確認中": 1, "価格を取得できません": 1, "復元できる購入は見つかりませんでした。": 1, "{x}はProで利用できます。": 1 };
   const have = new Set(u4Keys.map(k => cats.ja[k]));
   for (const t of Object.keys(ex)) assert.ok(have.has(t), t);
   lang = "ja";
-  assert.deepEqual(diagnostic.planViewState({ status: "ready", isPro: false }), { status: "free", label: "CueScore Free", action: "Proを購入・購入を復元" });
+  assert.deepEqual(diagnostic.planViewState({ status: "ready", isPro: false }), { status: "free", label: "Polyscias Free", action: "Proを購入・購入を復元" });
   assert.deepEqual(diagnostic.productViewState({ status: "loading" }), { text: "価格を確認中…", canPurchase: false });
 });
 test("view states resolve per language; the Pro label and the StoreKit price are language-independent", () => {
   const want = {
-    en: { unknown: ["Checking…", "Checking purchase info…"], free: ["CueScore Free", "Buy Pro / Restore purchase"], pro: ["CueScore Pro ✓", "About purchase & restore"], load: "Checking price…", fail: "Price unavailable" },
-    "zh-Hans": { unknown: ["确认中…", "正在确认购买信息…"], free: ["CueScore Free", "购买 Pro／恢复购买"], pro: ["CueScore Pro ✓", "关于购买与恢复"], load: "正在确认价格…", fail: "无法获取价格" },
+    en: { unknown: ["Checking…", "Checking purchase info…"], free: ["Polyscias Free", "Buy Pro / Restore purchase"], pro: ["Polyscias Pro ✓", "About purchase & restore"], load: "Checking price…", fail: "Price unavailable" },
+    "zh-Hans": { unknown: ["确认中…", "正在确认购买信息…"], free: ["Polyscias Free", "购买 Pro／恢复购买"], pro: ["Polyscias Pro ✓", "关于购买与恢复"], load: "正在确认价格…", fail: "无法获取价格" },
   };
   for (const [l, w] of Object.entries(want)) {
     lang = l;

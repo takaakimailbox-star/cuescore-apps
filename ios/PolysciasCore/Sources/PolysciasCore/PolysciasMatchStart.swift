@@ -33,7 +33,7 @@ public struct PolysciasMatchSetup: Equatable {
 public enum PolysciasMatchStart {
     public typealias J = PolysciasJSONValue
     public static let playerNameMaxLength = 20
-    public static let gameTypes = ["rotation", "nineBall", "tenBall", "straightPool", "jpa9Ball", "threeCushion"]
+    public static let gameTypes = ["rotation", "eightBall", "nineBall", "tenBall", "straightPool", "jpa9Ball", "threeCushion"]
 
     /// The page values startProGame keeps (`let` initializers of index.html 9356-9363, 12323).
     public static let pageDefaults: [String: J] = [
@@ -51,7 +51,7 @@ public enum PolysciasMatchStart {
     /// "threeCushion" match their own entry and 9-Ball / 10-Ball fall back to the Rotation limit (1...1000).
     static func goalLimit(_ gameType: String) -> (min: Double, max: Double) {
         switch gameType {
-        case "threeCushion": return (1, 100)
+        case "eightBall", "threeCushion": return (1, 100)
         default: return (1, 1000)
         }
     }
@@ -86,6 +86,10 @@ public enum PolysciasMatchStart {
         let zero = pair(0, 0)
         var s: [String: J] = [:]
         for key in carriedKeys { s[key] = carry?[key] ?? pageDefaults[key] }
+        if type == "eightBall" {
+            s["recordingModeV611"] = .string("detail")
+            s["eightBallState"] = .object(["lowPlayer": .null, "ballInHandFor": .null, "consecutiveFouls": zero, "rackResults": .array([])])
+        }
         if type == "nineBall" { s["nineBallSettingsV1"] = pageDefaults["nineBallSettingsV1"]; s["recordingModeV611"] = .string("detail") }
         if type == "tenBall" { s["tenBallSettingsV1"] = pageDefaults["tenBallSettingsV1"]; s["recordingModeV611"] = .string("detail") }
         if type == "straightPool" { s["straightPoolSettingsV1"] = pageDefaults["straightPoolSettingsV1"]; s["recordingModeV611"] = .string("detail") }

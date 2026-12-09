@@ -1,28 +1,28 @@
-# CueScore Apps Terms of Use
+# Polyscias Terms of Use
 
 - Version: 1.0 Official Revision 2
 - Effective Date: 2026-08-09
 - Revised: 2026-09-20
-- Product: CueScore Apps
-- Document Owner: CueScore Apps
+- Product: Polyscias
+- Document Owner: Polyscias
 
 ## 1. 適用
 
-本利用規約（以下「本規約」）は、CueScore Apps（以下「本アプリ」）の利用条件を定めるものです。利用者は、本アプリを利用することにより、本規約に同意したものとみなされます。
+本利用規約（以下「本規約」）は、Polyscias（以下「本アプリ」）の利用条件を定めるものです。利用者は、本アプリを利用することにより、本規約に同意したものとみなされます。
 
 ## 2. 本アプリの目的
 
 本アプリは、ビリヤード競技における試合進行、スコア記録、プレーヤー管理、試合履歴および統計・分析の補助を目的とするアプリケーションです。
 
-## 3. FreeとCueScore Pro
+## 3. FreeとPolyscias Pro
 
 Freeでは、6競技の試合進行・保存、プレーヤー管理、最新20件の試合履歴および基本統計を利用できます。最新20件より古い記録も端末内に保持され、Freeへの切り替えによって削除されません。
 
-CueScore Proは、一度の購入で利用できるNon-Consumableのアプリ内課金です。CueScore Proでは、保存済みの全履歴、自己ベスト、詳細分析・推移、対戦相手別の振り返り、BackupおよびRestoreを利用できます。
+Polyscias Proは、一度の購入で利用できるNon-Consumableのアプリ内課金です。Polyscias Proでは、保存済みの全履歴、自己ベスト、詳細分析・推移、対戦相手別の振り返り、BackupおよびRestoreを利用できます。
 
 ## 4. 購入・請求・返金
 
-CueScore ProはAppleのIn-App Purchaseを通じて提供します。支払、請求、購入履歴および返金は、Apple AccountとAppleの仕組み・規定に従って処理されます。本アプリは独自の決済方法を提供しません。
+Polyscias ProはAppleのIn-App Purchaseを通じて提供します。支払、請求、購入履歴および返金は、Apple AccountとAppleの仕組み・規定に従って処理されます。本アプリは独自の決済方法を提供しません。
 
 商品価格は利用するApp StoreのstorefrontやAppleの設定に基づいて表示されます。購入を確定する前にAppleの購入確認画面で最終価格を確認してください。
 
@@ -46,7 +46,7 @@ StoreKit、ネットワーク、Apple Account、App StoreのstorefrontまたはA
 
 ## 9. BackupとRestore
 
-BackupおよびRestoreはCueScore Pro機能です。重要なデータについては、利用者自身で定期的にバックアップを作成し、バックアップデータを安全に管理してください。
+BackupおよびRestoreはPolyscias Pro機能です。重要なデータについては、利用者自身で定期的にバックアップを作成し、バックアップデータを安全に管理してください。
 
 ## 10. データ消失等
 
@@ -67,7 +67,7 @@ BackupおよびRestoreはCueScore Pro機能です。重要なデータについ�
 
 ## 12. 知的財産権
 
-本アプリに関するプログラム、デザイン、ロゴ、文章、画像その他の知的財産権は、CueScore Appsまたは正当な権利者に帰属します。
+本アプリに関するプログラム、デザイン、ロゴ、文章、画像その他の知的財産権は、Polysciasまたは正当な権利者に帰属します。
 
 ## 13. 機能の変更・停止
 
@@ -87,15 +87,15 @@ BackupおよびRestoreはCueScore Pro機能です。重要なデータについ�
 
 ## 17. お問い合わせ
 
-本規約または本アプリに関するお問い合わせは、[CueScore Apps 公式サポートページ](https://takaakimailbox-star.github.io/cuescore-apps/support.html)に記載する連絡先からお問い合わせください。
+本規約または本アプリに関するお問い合わせは、[Polyscias 公式サポートページ](https://takaakimailbox-star.github.io/cuescore-apps/support.html)に記載する連絡先からお問い合わせください。
 
 ## Revision History
 
 | Revision | Date | Status | Summary | Approval |
 |---|---|---|---|---|
-| 1 | 2026-08-09 | Official Release | Initial terms of use | CueScore Apps |
+| 1 | 2026-08-09 | Official Release | Initial terms of use | Polyscias |
 | 2 | 2026-09-20 | Official Release | Add Free and Pro, Non-Consumable purchase, Apple billing and refund, restore, and StoreKit availability terms | Product Owner Decision `CUESCORE-V1-FINAL-SUBMISSION-FIX-JP-20260920` |
 
 ---
 
-© 2026 CueScore Apps. All Rights Reserved.
+© 2026 Polyscias. All Rights Reserved.

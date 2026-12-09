@@ -139,6 +139,17 @@ struct PolysciasScoreView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .monospacedDigit()
+            if let label = player.eightLabel {
+                HStack(spacing: 4) {
+                    if let low = player.eightLow {
+                        Circle().fill(low ? Color.primary : Color.white)
+                            .overlay { if !low { Rectangle().fill(Color.primary).frame(height: 3) } }
+                            .clipShape(Circle()).overlay(Circle().stroke(Color.primary))
+                            .frame(width: 11, height: 11)
+                    }
+                    Text(label).font(.system(size: 13, weight: .bold))
+                }
+            }
             Text("\(player.goalLabel) \(player.goal)")
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundColor(PolysciasTheme.secondary)
@@ -154,7 +165,7 @@ struct PolysciasScoreView: View {
                 .stroke(player.active ? accent : PolysciasTheme.cardLine, lineWidth: player.active ? 2 : 1)
         )
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(player.name), \(player.score), \(player.goalLabel) \(player.goal)")
+        .accessibilityLabel("\(player.name), \(player.score), \(player.goalLabel) \(player.goal) \(player.eightLabel ?? "")")
         .accessibilityAddTraits(player.active ? .isSelected : [])
         .accessibilityIdentifier("polyscias.score.player.\(slot)")
     }
@@ -445,6 +456,12 @@ struct PolysciasScoreView: View {
                     .buttonStyle(PolysciasPressStyle())
                     .padding(.top, 10)
                     .accessibilityIdentifier("polyscias.break.pushout")
+                }
+                if let selected = prompt.illegalEight {
+                    Button { onBreak("illegal", nil) } label: {
+                        Label("入球なし・クッションに届いた的球が4球未満", systemImage: selected ? "checkmark.square.fill" : "square")
+                    }
+                    .font(.subheadline).accessibilityAddTraits(selected ? .isSelected : [])
                 }
                 Button { onBreak("save", nil) } label: {
                     Text(prompt.saveLabel)

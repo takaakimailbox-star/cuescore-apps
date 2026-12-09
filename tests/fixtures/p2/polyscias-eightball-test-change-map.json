@@ -1,0 +1,17 @@
+{
+  "decision": "SCORE-8BALL-INTEGRATION-20261209-01",
+  "assertions": {
+    "polyscias-swiftui-home-gate.test.mjs": {
+      "before": "00744b41d1216ba886f166955a1949d0ab249ad9e83be005277cbaf6636521e0",
+      "after": "483a0cf88cae5f78a46857b42d4dbd3da3ac67c51dabc420f34bfb80e726ea7c",
+      "previousExpectation": "Six home disciplines in their adopted order",
+      "adoptedExpectation": "Seven home disciplines, inserting 8-Ball after 9-Ball and retaining the order of the other six"
+    },
+    "polyscias-swiftui-core-parity.test.mjs": {
+      "before": "7cf84545ed26b9b41152abd1ea67b155e4ac2b44e9077d5d2dd68361a467591f",
+      "after": "af830cb40417a6ea8ca54279a9bbf7dde5f1b151e14f155eab2b10a5b9774d68",
+      "previousExpectation": "9-Ball and 10-Ball offer race presets 1 through 10",
+      "adoptedExpectation": "8-Ball, 9-Ball and 10-Ball offer race presets 1 through 10"
+    }
+  }
+}

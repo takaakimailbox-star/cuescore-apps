@@ -49,7 +49,7 @@ test("purchase UX blocks duplicate actions and acknowledges verified success", (
   assert.match(web, /buyButton\.disabled=operationInFlight/);
   assert.match(web, /restoreButton\.disabled=operationInFlight/);
   assert.match(web, /購入処理中です…/);
-  assert.match(web, /✓ CueScore Proが有効になりました/);
+  assert.match(web, /✓ Polyscias Proが有効になりました/);
   assert.match(web, /await new Promise\(resolve=>setTimeout\(resolve,900\)\)/);
   assert.match(web, /return close\(true\)/);
   assert.match(css, /data-busy="true"/);
@@ -69,7 +69,7 @@ test("verified Pro removes lock badges and prevents MutationObserver re-decorati
 });
 
 test("existing Pro sees active state and never a repurchase button", () => {
-  assert.match(web, /data-pro-active hidden>✓ CueScore Pro 有効/);
+  assert.match(web, /data-pro-active hidden>✓ Polyscias Pro 有効/);
   assert.match(web, /buyButton\.hidden=s\.isPro/);
   assert.match(web, /if\(entitlement\.isPro\(\)\|\|bypass\)return false/);
 });

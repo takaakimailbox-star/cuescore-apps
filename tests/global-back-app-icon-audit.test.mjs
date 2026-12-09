@@ -9,7 +9,7 @@ const revision=readFileSync(new URL("../ui-revision-v12.js",import.meta.url),"ut
 const manifest=JSON.parse(readFileSync(new URL("../manifest.webmanifest",import.meta.url),"utf8"));
 const appIcon=readFileSync(new URL("../ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",import.meta.url));
 const oldCapacitorIconSha256="29e4777e319de3ee5a52c3a8004ec19d0568414004257e36d7c94a077d71c93b";
-const adoptedIosIconSha256="49b2aa25427930af44eb9f4d90fe00265c0396fe3af6f81e8d05ef7571b072d3";
+const adoptedIosIconSha256="f5009eeac0be44730b0a778bdbe3ea2e1dd4a8f8b62f815b7324849a53974c30";
 
 test("global edge tracking and its pointer-event interception are removed",()=>{
   assert.doesNotMatch(html,/CueScoreEdgeBack|cue-edge-back|interactiveTargetSelector/);
@@ -24,7 +24,7 @@ test("all current full-screen Back controls participate in the common contract",
   assert.match(revision,/pd12-trends-back[\s\S]*closeTrends/);
 });
 
-test("Web, Home Screen and iOS use the adopted CueScore icon family",()=>{
+test("Web, Home Screen and iOS use the adopted Polyscias icon family",()=>{
   assert.equal(manifest.icons[0].src,"./icons/cuescore-app-icon-192.png");
   assert.equal(manifest.icons[1].src,"./icons/cuescore-app-icon-512.png");
   assert.match(html,/apple-touch-icon[^>]+cuescore-app-icon-180\.png/);

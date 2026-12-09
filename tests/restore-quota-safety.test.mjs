@@ -121,7 +121,7 @@ test("legacy snapshot retention stays bounded and scoped away from formal data k
 
 test("parse, unsupported format, quota, and rollback messages remain distinct", () => {
   assert.match(html, /JSONファイルが破損している可能性があります。/);
-  assert.match(html, /このバックアップファイルはCueScore Appsで復元できる形式ではありません。/);
+  assert.match(html, /このバックアップファイルはPolysciasで復元できる形式ではありません。/);
   assert.match(html, /端末の保存容量が不足しているため、データを復元できませんでした。/);
   assert.match(html, /元のデータへ完全に戻せたことを確認できません。/);
   assert.doesNotMatch(html, /バックアップファイルを読み込めませんでした。ファイルが破損している可能性があります。/);

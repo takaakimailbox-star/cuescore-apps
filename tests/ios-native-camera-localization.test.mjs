@@ -46,8 +46,8 @@ test("U11 language values, production and RC identities, signing team, version a
   assert.match(pb, /knownRegions = \(\s*ja,\s*en,\s*"zh-Hans",\s*Base,\s*\);/);
   assert.equal((pb.match(/PRODUCT_BUNDLE_IDENTIFIER = com\.takaakimailboxstar\.cuescoreapps;/g) || []).length, 2);
   assert.equal((pb.match(/DEVELOPMENT_TEAM = U26DF88PRW;/g) || []).length, 6);
-  assert.equal((pb.match(/CURRENT_PROJECT_VERSION = 99;/g) || []).length, 2);
-  assert.equal((pb.match(/MARKETING_VERSION = 1\.4;/g) || []).length, 2);
+  assert.equal((pb.match(/CURRENT_PROJECT_VERSION = 101;/g) || []).length, 2);
+  assert.equal((pb.match(/MARKETING_VERSION = 1\.5;/g) || []).length, 2);
   assert.match(read("ios/App/ScoreRC.xcconfig"), /PRODUCT_BUNDLE_IDENTIFIER = com\.takaakimailboxstar\.cuescoreapps\.rc12/);
   assert.match(read("ios/App/ScoreRC.xcconfig"), /INFOPLIST_FILE = App\/Info-ScoreRC\.plist/);
 });
@@ -57,7 +57,7 @@ test("camera / QR implementation, plist bases, RC configuration and data-contrac
   assert.equal(sha("ios/App/App/Info.plist"), "fb3e7ff1919209f2fa0e03b9d9993eb0d242fab5cc12aaf15ea6f5c1f59a67fd");
   assert.equal(sha("ios/App/App/Info-ScoreRC.plist"), "d88d48616c0c55645c1ca38914a6220baa23b770c5f69d212b74f58ab1a025de");
   assert.equal(sha("ios/App/ScoreRC.xcconfig"), "f60ea263b19f84cd3c8bc13f1a18a56b53b5728e363adc5c1a022e09704aa2c2");
-  assert.equal(sha("monetization-v1.js"), "9da40f6be8c3dd5c2bb2535325a6bc83a890ad16e38d649e44315222115f6c60");
+  assert.equal(sha("monetization-v1.js"), "1823c49af681f611d0c2241d47b09b89a717a7266b3acc3d62d1b08734c5ab8b");
   assert.equal(sha("domain-constants-v1.js"), "234d235b30c3aa144e4af9e6a647f746d94a0c9f9c0e3761356d1da9235f9c76");
 });
 

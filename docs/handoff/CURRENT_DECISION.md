@@ -1,5 +1,9 @@
 # CueScore Current Decision
 
+## 2026年12月9日　8ボールをiOS正式版の次回更新用ソースに採用
+
+SCORE-8BALL-INTEGRATION-20261209-01。iPhone 16eの確認版で受入したWPA方式の8ボールを、既存6種目と共通のレイアウトで製品ターゲットに取り込む。ブレイクではグループ未決定、通常の指定入球でロー・ハイを割り当て、⑧の結果は獲得者を表示してから確定する。今回の承認はローカル統合・ビルド・検証まで。配布番号の決定と外部への反映は別工程。
+
 > **Current-state sync note (Docs-only Gate 001, 2026-10-22; this is NOT a new Decision).** The Decision recorded below is the Decision 043 snapshot and is kept unchanged as history. Later formal state of record (see `docs/CURRENT_STATUS.md`, `docs/CURRENT_STATE.md`):
 > - Latest formal Decision: Decision 044 / Official 131 / Official Design Decision Log v2.20 (iOS first-entry `navigator.languages` note; documentation only).
 > - Localization P6: formally accepted, PASS 31/31 (commander judgement, 2026-10-21; recorded in main `bfdd4e1`). The sentence below that says P6 as a whole is not PASS is **superseded** by this record.
